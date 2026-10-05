@@ -22,6 +22,10 @@
                 <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" required>
             </div>
 
+            <div class="text-right">
+                <a href="<?= base_url('forgot-password') ?>" class="link-inline">Lupa password?</a>
+            </div>
+
             <button type="submit" class="btn btn-primary auth-submit">Masuk</button>
         </form>
 

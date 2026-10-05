@@ -12,11 +12,18 @@ $routes->get('/login', 'Auth::login');
 $routes->post('/login', 'Auth::processLogin');
 $routes->get('/register', 'Auth::register');
 $routes->post('/register', 'Auth::processRegister');
+$routes->get('/register/success', 'Auth::registrationSuccess');
+$routes->get('/forgot-password', 'Auth::forgotPassword');
+$routes->post('/forgot-password', 'Auth::processForgotPassword');
+$routes->get('/reset-password', 'Auth::resetPassword');
+$routes->post('/reset-password', 'Auth::processResetPassword');
 $routes->get('/logout', 'Auth::logout');
 
 // Candidate Routes
 $routes->group('candidate', static function ($routes) {
     $routes->get('/', 'Candidate::index');
+    $routes->get('documents', 'Candidate::documents');
+    $routes->post('documents', 'Candidate::processDocuments');
 });
 
 // Admin Routes
