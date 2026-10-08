@@ -5,94 +5,140 @@
 <?= $this->section('content') ?>
 <div class="dashboard-shell">
     <header class="page-header">
-        <span class="eyebrow eyebrow-dark">Panel Admin</span>
-        <h1>Dashboard Seleksi</h1>
-        <p>Kelola pendaftar, verifikasi persyaratan, dan pengumuman kegiatan seleksi.</p>
+        <span class="eyebrow eyebrow-dark">Panel Panitia</span>
+        <h1>Verifikasi Kandidat</h1>
+        <p>Periksa dokumen persyaratan yang dikirim kandidat dan berikan hasil review per dokumen.</p>
     </header>
 
-    <section class="summary-grid">
-        <article class="summary-card">
-            <span class="label">Total Pendaftar</span>
-            <span class="value">356</span>
-            <div class="meta">Seluruh peserta aktif</div>
+    <section class="summary-grid modern-grid">
+        <article class="summary-card summary-highlight">
+            <span class="label">Jumlah Kandidat</span>
+            <span class="value"><?= (int) $totals['candidates'] ?></span>
+            <div class="meta">Akun kandidat terdaftar</div>
         </article>
-
         <article class="summary-card">
-            <span class="label">Perlu Verifikasi</span>
-            <span class="value">45</span>
-            <div class="meta">Dokumen belum diperiksa</div>
+            <span class="label">Menunggu Review</span>
+            <span class="value"><?= (int) $totals['pending'] ?></span>
+            <div class="meta">Dokumen baru diunggah</div>
         </article>
-
         <article class="summary-card">
-            <span class="label">Pengumuman</span>
-            <span class="value">12</span>
-            <div class="meta">Item aktif</div>
+            <span class="label">Perlu Revisi</span>
+            <span class="value"><?= (int) $totals['revision'] ?></span>
+            <div class="meta">Dokumen menunggu perbaikan kandidat</div>
         </article>
     </section>
 
-    <section class="dashboard-panel">
-        <div class="panel-header">
-            <h3>Aktivitas Terbaru</h3>
-            <span class="status-pill success">Online</span>
-        </div>
+    <div class="admin-review-layout">
+        <section class="dashboard-panel">
+            <div class="panel-header">
+                <h3>Daftar Kandidat</h3>
+                <span class="status-pill info"><?= count($candidates) ?> kandidat</span>
+            </div>
 
-        <table class="table-card">
-            <thead>
-                <tr>
-                    <th>Nama</th>
-                    <th>Jenis</th>
-                    <th>Status</th>
-                    <th>Waktu</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Andi Pratama</td>
-                    <td>Dokumen</td>
-                    <td><span class="status-pill info">Review</span></td>
-                    <td>09.15</td>
-                </tr>
-                <tr>
-                    <td>Siti Rahma</td>
-                    <td>Administrasi</td>
-                    <td><span class="status-pill success">Diterima</span></td>
-                    <td>08.40</td>
-                </tr>
-                <tr>
-                    <td>Rizki Fadli</td>
-                    <td>Pengumuman</td>
-                    <td><span class="status-pill">Draft</span></td>
-                    <td>07.55</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+            <?php if ($candidates === []): ?>
+                <div class="empty-state">Belum ada kandidat yang mendaftar.</div>
+            <?php else: ?>
+                <div class="admin-candidate-list">
+                    <?php foreach ($candidates as $candidate): ?>
+                        <a class="admin-candidate-card <?= $selected && $selected['id'] === $candidate['id'] ? 'selected' : '' ?>"
+                           href="<?= base_url('admin?candidate=' . $candidate['id']) ?>">
+                            <div class="admin-candidate-heading">
+                                <strong><?= esc($candidate['fullname']) ?></strong>
+                                <span class="status-pill <?= $candidate['revision_count'] > 0 ? 'warning' : ($candidate['progress'] === 100 ? 'success' : 'info') ?>">
+                                    <?= $candidate['revision_count'] > 0 ? 'Perlu Revisi' : ($candidate['progress'] === 100 ? 'Lengkap' : 'Belum Lengkap') ?>
+                                </span>
+                            </div>
+                            <span><?= esc($candidate['email']) ?></span>
+                            <small>NIK <?= esc($candidate['nik']) ?> · <?= $candidate['uploaded_count'] ?>/6 dokumen</small>
+                            <div class="progress-track"><span class="progress-fill" style="width: <?= $candidate['progress'] ?>%"></span></div>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
 
-    <section class="dashboard-panel">
-        <div class="panel-header">
-            <h3>Manajemen</h3>
-            <span class="status-pill info">Tersedia</span>
-        </div>
+        <section class="dashboard-panel admin-document-panel">
+            <?php if (! $selected): ?>
+                <div class="panel-header">
+                    <h3>Detail Review</h3>
+                </div>
+                <div class="empty-state">Pilih kandidat untuk melihat dokumen dan memberikan hasil review.</div>
+            <?php else: ?>
+                <div class="panel-header">
+                    <div>
+                        <h3><?= esc($selected['fullname']) ?></h3>
+                        <p><?= esc($selected['email']) ?> · NIK <?= esc($selected['nik']) ?></p>
+                    </div>
+                    <span class="status-pill info"><?= $selected['uploaded_count'] ?>/6 dokumen</span>
+                </div>
 
-        <ul class="admin-list">
-            <li>
-                <span>Verifikasi pendaftar</span>
-                <small>45 data menunggu</small>
-            </li>
-            <li>
-                <span>Kelola pengumuman</span>
-                <small>12 item diterbitkan</small>
-            </li>
-            <li>
-                <span>Jadwal seleksi</span>
-                <small>Siap dilakukan</small>
-            </li>
-        </ul>
+                <div class="admin-document-list">
+                    <?php foreach ($selectedDocuments as $document): ?>
+                        <?php
+                            $statusLabel = match ($document['review_status']) {
+                                'approved' => 'Valid',
+                                'revision' => 'Perlu Revisi',
+                                'pending' => 'Menunggu Review',
+                                default => 'Belum Diunggah',
+                            };
+                            $statusClass = match ($document['review_status']) {
+                                'approved' => 'success',
+                                'revision' => 'warning',
+                                'pending' => 'info',
+                                default => 'status-muted',
+                            };
+                        ?>
+                        <article class="admin-document-card">
+                            <div class="admin-document-heading">
+                                <div>
+                                    <strong><?= esc($document['name']) ?></strong>
+                                    <?php if ($document['uploaded']): ?>
+                                        <small><?= esc($document['filename']) ?> · <?= esc($document['uploaded_at']) ?></small>
+                                    <?php else: ?>
+                                        <small>Kandidat belum mengunggah dokumen ini.</small>
+                                    <?php endif; ?>
+                                </div>
+                                <span class="status-pill <?= $statusClass ?>"><?= $statusLabel ?></span>
+                            </div>
 
-        <div class="action-row">
-            <button type="button" class="btn btn-primary">Verifikasi Sekarang</button>
-            <button type="button" class="btn btn-outline">Tambah Pengumuman</button>
-        </div>
-    </section>
+                            <?php if ($document['uploaded']): ?>
+                                <div class="admin-document-controls">
+                                    <a href="<?= esc($document['view_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file</a>
+                                    <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form">
+                                        <input type="hidden" name="candidate_id" value="<?= (int) $selected['id'] ?>">
+                                        <input type="hidden" name="document_key" value="<?= (int) $document['id'] ?>">
+                                        <label class="sr-only" for="review-action-<?= (int) $document['id'] ?>">Keputusan review</label>
+                                        <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" required>
+                                            <option value="" <?= in_array($document['review_status'], ['pending', 'not_uploaded'], true) ? 'selected' : '' ?> disabled>Pilih hasil review</option>
+                                            <option value="approved" <?= $document['review_status'] === 'approved' ? 'selected' : '' ?>>Tandai valid</option>
+                                            <option value="revision" <?= $document['review_status'] === 'revision' ? 'selected' : '' ?>>Minta revisi</option>
+                                        </select>
+                                        <label class="sr-only" for="review-note-<?= (int) $document['id'] ?>">Catatan untuk kandidat</label>
+                                        <textarea id="review-note-<?= (int) $document['id'] ?>" name="review_note" class="form-control review-note" rows="2" placeholder="Alasan revisi wajib diisi"><?= esc($document['review_status'] === 'revision' ? $document['review_note'] : '') ?></textarea>
+                                        <button type="submit" class="btn btn-primary btn-small">Simpan Review</button>
+                                    </form>
+                                </div>
+                                <?php if ($document['review_status'] === 'revision' && $document['review_note']): ?>
+                                    <p class="doc-review-note"><strong>Catatan tersimpan:</strong> <?= esc($document['review_note']) ?></p>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
+    </div>
 </div>
+
+<script>
+    document.querySelectorAll('.admin-review-form').forEach((form) => {
+        const action = form.querySelector('.review-action');
+        const note = form.querySelector('.review-note');
+        const updateRequirement = () => {
+            note.required = action.value === 'revision';
+        };
+        action.addEventListener('change', updateRequirement);
+        updateRequirement();
+    });
+</script>
 <?= $this->endSection() ?>

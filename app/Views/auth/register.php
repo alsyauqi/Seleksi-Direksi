@@ -32,7 +32,7 @@
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Buat password" required>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Buat password (minimal 12 karakter)" minlength="12" required>
                 </div>
             </div>
 

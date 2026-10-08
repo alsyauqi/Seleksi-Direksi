@@ -6,10 +6,10 @@
 <section class="hero hero-banner">
     <div class="hero-copy">
         <span class="eyebrow">Panitia Seleksi</span>
-        <h1>Seleksi Calon Anggota Dewan Pengawas<br>LPP RRI Tahun 2026-2031</h1>
+        <h1>Seleksi Calon Dewan Direksi<br>LPP RRI Tahun 2026-2031</h1>
         <p>
             Panitia Seleksi membuka pendaftaran bagi warga negara Republik Indonesia yang memenuhi persyaratan.
-            Masa pendaftaran dimulai pada <strong>22 April s.d. 5 Mei 2026</strong>.
+            Masa pendaftaran dimulai pada <strong>15 September s.d. 20 Oktober 2026</strong>.
         </p>
         <div class="hero-actions">
             <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
@@ -23,11 +23,11 @@
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
-                <strong>05 Mei 2026</strong>
+                <strong>20 Oktober 2026</strong>
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
-                <strong>-</strong>
+                <strong><?= (int) $totals['candidates'] ?></strong>
             </li>
         </ul>
     </div>
@@ -38,17 +38,21 @@
         <h3>Status Seleksi</h3>
         <ul class="meta-list">
             <li><span>Status</span><strong>Aktif</strong></li>
-            <li><span>Pendaftaran Terakhir</span><strong>05 Mei 2026</strong></li>
-            <li><span>Jumlah Pendaftar</span><strong>-</strong></li>
+            <li><span>Pendaftaran Terakhir</span><strong>20 Oktober 2026</strong></li>
+            <li><span>Jumlah Pendaftar</span><strong><?= (int) $totals['candidates'] ?></strong></li>
         </ul>
     </article>
 
     <article class="info-card" id="pengumuman">
         <h3>Pengumuman Terbaru</h3>
         <ul class="link-list">
+            <li>
+                <a href="<?= base_url('Pengumuman Seleksi.pdf') ?>" target="_blank" rel="noopener noreferrer" download>
+                    Pengumuman Seleksi Calon Dewan Direksi LPP RRI 2026-2031
+                </a>
+            </li>
             <li><a href="#">Pemanggilan Seleksi Wawancara</a></li>
             <li><a href="#">Penerimaan Masukan Rekam Jejak</a></li>
-            <li><a href="#">Hasil Seleksi Makalah</a></li>
         </ul>
     </article>
 
@@ -91,13 +95,34 @@
                 <p>Penilaian substansi, kemampuan komunikasi, serta kesesuaian profil kandidat.</p>
             </div>
         </div>
+        <div class="timeline-item">
+            <span class="timeline-step">04</span>
+            <div>
+                <h4>Tes Asesmen</h4>
+                <p>detail </p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-step">05</span>
+            <div>
+                <h4>Tes Kesehatan</h4>
+                <p>detail </p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-step">06</span>
+            <div>
+                <h4>Uji Kelayakan dan Kepatutan</h4>
+                <p>detail </p>
+            </div>
+        </div>
     </div>
 </section>
 
 <footer class="site-footer">
     <div>
         <strong>Panitia Seleksi</strong>
-        <p>Calon Anggota Dewan Pengawas LPP RRI 2026-2031</p>
+        <p>Calon Dewan Direksi LPP RRI 2026-2031</p>
     </div>
     <div>
         <strong>Kontak</strong>

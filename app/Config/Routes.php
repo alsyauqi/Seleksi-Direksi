@@ -23,10 +23,13 @@ $routes->get('/logout', 'Auth::logout');
 $routes->group('candidate', static function ($routes) {
     $routes->get('/', 'Candidate::index');
     $routes->get('documents', 'Candidate::documents');
+    $routes->get('view-upload/(:num)', 'Candidate::viewUploadedDocument/$1');
     $routes->post('documents', 'Candidate::processDocuments');
 });
 
 // Admin Routes
 $routes->group('admin', static function ($routes) {
     $routes->get('/', 'Admin::index');
+    $routes->post('review', 'Admin::reviewDocument');
+    $routes->get('view-upload/(:num)/(:num)', 'Admin::viewCandidateDocument/$1/$2');
 });

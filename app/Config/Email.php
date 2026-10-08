@@ -7,7 +7,7 @@ use CodeIgniter\Config\BaseConfig;
 class Email extends BaseConfig
 {
     public string $fromEmail  = '';
-    public string $fromName   = '';
+    public string $fromName   = 'Panitia Seleksi LPP RRI';
     public string $recipients = '';
 
     /**
@@ -18,7 +18,7 @@ class Email extends BaseConfig
     /**
      * The mail sending protocol: mail, sendmail, smtp
      */
-    public string $protocol = 'mail';
+    public string $protocol = 'smtp';
 
     /**
      * The server path to Sendmail.
@@ -28,7 +28,7 @@ class Email extends BaseConfig
     /**
      * SMTP Server Hostname
      */
-    public string $SMTPHost = '';
+    public string $SMTPHost = 'mail.rri.go.id';
 
     /**
      * SMTP Username
@@ -43,7 +43,7 @@ class Email extends BaseConfig
     /**
      * SMTP Port
      */
-    public int $SMTPPort = 25;
+    public int $SMTPPort = 587;
 
     /**
      * SMTP Timeout (in seconds)
@@ -118,4 +118,19 @@ class Email extends BaseConfig
      * Enable notify message from server
      */
     public bool $DSN = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->fromEmail = (string) env('FROM_EMAIL', env('email.fromEmail', ''));
+        $this->fromName = (string) env('email.fromName', 'Panitia Seleksi LPP RRI');
+        $this->protocol = (string) env('email.protocol', 'smtp');
+        $this->SMTPHost = (string) env('SMTP_SERVER', env('email.SMTPHost', 'mail.rri.go.id'));
+        $this->SMTPUser = (string) env('SMTP_USERNAME', env('email.SMTPUser', ''));
+        $this->SMTPPass = (string) env('SMTP_PASSWORD', env('email.SMTPPass', ''));
+        $this->SMTPPort = (int) env('SMTP_PORT', env('email.SMTPPort', 587));
+        $this->SMTPTimeout = (int) env('email.SMTPTimeout', 10);
+        $this->SMTPCrypto = (string) env('email.SMTPCrypto', 'tls');
+    }
 }

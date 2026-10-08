@@ -6,6 +6,13 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        return view('landing');
+        $candidateCount = db_connect()
+            ->table('portal_users')
+            ->where('role', 'candidate')
+            ->countAllResults();
+
+        return view('landing', [
+            'totals' => ['candidates' => $candidateCount],
+        ]);
     }
 }
