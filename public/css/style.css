@@ -2915,3 +2915,260 @@ textarea {
         text-align: center;
     }
 }
+
+/* Candidate dashboard forms: shared look with the registration form */
+.drh-tabs {
+    position: relative;
+    gap: 10px;
+}
+
+.drh-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-color: #d6dfeb;
+    border-radius: var(--radius-md);
+    background: #fff;
+    text-align: left;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drh-tab:hover {
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+.drh-tab.active {
+    border-color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.drh-tab:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.2);
+}
+
+.drh-tab-step {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e3eaf3;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.drh-tab.active .drh-tab-step {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.drh-tab[data-completion="complete"] .drh-tab-step {
+    background: #d9f2e5;
+    color: #047857;
+}
+
+.drh-tab.active[data-completion="complete"] .drh-tab-step {
+    background: #047857;
+    color: #fff;
+}
+
+.drh-tab-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.drh-tab-title {
+    color: var(--text-main);
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+
+.drh-tab-status {
+    margin-left: 0;
+}
+
+.drh-section {
+    padding: 20px 22px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: #fbfdff;
+}
+
+.drh-section legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.drh-field-grid {
+    gap: 14px 18px;
+    margin-top: 6px;
+}
+
+.drh-field-grid .form-group,
+.drh-repeater-row .form-group {
+    margin-bottom: 0;
+}
+
+.drh-repeater {
+    counter-reset: drh-row;
+}
+
+.drh-repeater-row {
+    display: grid;
+    gap: 14px;
+    padding: 14px 16px 16px;
+    border: 1px solid #e1e8f1;
+    border-radius: var(--radius-md);
+    background: #fff;
+    counter-increment: drh-row;
+}
+
+.drh-repeater-row::before {
+    content: "Data " counter(drh-row);
+    color: var(--primary-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.drh-repeater-row .remove-repeater-row {
+    justify-self: end;
+}
+
+.drh-repeater .add-repeater-row {
+    justify-self: start;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-actions p {
+    flex: 1 1 320px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.form-actions-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-actions-buttons .btn {
+    padding: 12px 22px;
+}
+
+.doc-upload-item {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doc-upload-item:hover {
+    border-color: #c4d4e6;
+    box-shadow: 0 8px 20px rgba(18, 52, 91, 0.06);
+}
+
+.doc-upload-item[data-review="approved"] {
+    box-shadow: inset 3px 0 #10b981;
+}
+
+.doc-upload-item[data-review="pending"] {
+    box-shadow: inset 3px 0 var(--primary-color);
+}
+
+.doc-upload-item[data-review="revision"] {
+    border-color: #f2cf95;
+    box-shadow: inset 3px 0 #d78a0b;
+}
+
+.doc-upload-item .document-file-picker {
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.document-file-picker input[type="file"] {
+    padding: 8px;
+    border: 1px dashed #b9c9dc;
+    border-radius: var(--radius-md);
+    background: #fbfdff;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.document-file-picker input[type="file"]:hover,
+.document-file-picker input[type="file"]:focus-visible {
+    border-color: var(--primary-color);
+    background: var(--primary-soft);
+    outline: none;
+}
+
+.document-file-picker input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .drh-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -4px;
+        padding: 2px 4px 14px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+    }
+
+    .drh-tab {
+        flex: 0 0 auto;
+        flex-basis: auto;
+        max-width: 230px;
+        scroll-snap-align: start;
+    }
+
+    .drh-section {
+        padding: 16px 14px 18px;
+    }
+
+    .doc-upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions-buttons,
+    .form-actions-buttons .btn {
+        width: 100%;
+    }
+
+    .form-actions-buttons .btn {
+        justify-content: center;
+        text-align: center;
+    }
+}

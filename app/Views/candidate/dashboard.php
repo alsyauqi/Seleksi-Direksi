@@ -172,6 +172,11 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <h3>Dokumen Identitas</h3>
                 <p>Unggah KTP, KK, NPWP, foto, ijazah, surat kesehatan, dan SKCK Polres. Maksimum setiap berkas 2 MB.</p>
             </div>
+            <?php
+                $personalDocuments = array_filter($documents, static fn ($doc) => $doc['group'] === 'personal');
+                $personalUploaded = count(array_filter($personalDocuments, static fn ($doc) => $doc['uploaded']));
+            ?>
+            <span class="status-pill <?= $personalUploaded === count($personalDocuments) ? 'success' : 'status-muted' ?>"><?= $personalUploaded ?>/<?= count($personalDocuments) ?> diunggah</span>
         </div>
 
         <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form">
@@ -186,7 +191,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                 ? 'Menunggu review'
                                 : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
                     ?>
-                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>">
+                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
                         <div class="doc-header-row">
                             <span class="doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
                         </div>
@@ -210,8 +215,11 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     </div>
                 <?php endforeach; ?>
             </div>
-            <div class="action-row">
-                <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
+            <div class="form-actions">
+                <p>Hanya berkas yang Anda pilih yang akan diunggah. Berkas lama diganti bila Anda memilih file baru.</p>
+                <div class="form-actions-buttons">
+                    <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
+                </div>
             </div>
         </form>
     </section>
@@ -247,7 +255,11 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                         id="drh-tab-<?= esc($tabKey) ?>" role="tab"
                         aria-selected="<?= $tabKey === 'personal' ? 'true' : 'false' ?>"
                         aria-controls="drh-panel-<?= esc($tabKey) ?>"
-                        data-drh-tab="<?= esc($tabKey) ?>"><?= esc($tab['title']) ?> <span class="drh-tab-status" data-drh-tab-status="<?= esc($tabKey) ?>"></span></button>
+                        data-drh-tab="<?= esc($tabKey) ?>">
+                        <?php $tabTitle = preg_match('/^([A-Z])\.\s*(.+)$/u', $tab['title'], $tabMatch) ? [$tabMatch[1], $tabMatch[2]] : [null, $tab['title']]; ?>
+                        <?php if ($tabTitle[0]): ?><span class="drh-tab-step" aria-hidden="true"><?= esc($tabTitle[0]) ?></span><?php endif; ?>
+                        <span class="drh-tab-text"><span class="drh-tab-title"><?= esc($tabTitle[1]) ?></span><span class="drh-tab-status" data-drh-tab-status="<?= esc($tabKey) ?>"></span></span>
+                    </button>
                 <?php endforeach; ?>
             </nav>
 
@@ -259,7 +271,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     <?php foreach ($tab['sections'] as $sectionKey): ?>
                         <?php $section = $drhSchema[$sectionKey]; ?>
                         <fieldset class="drh-section">
-                            <legend><?= esc($section['title']) ?></legend>
+                            <?php $sectionTitle = preg_match('/^([A-Z])\.\s*(.+)$/u', $section['title'], $sectionMatch) ? [$sectionMatch[1], $sectionMatch[2]] : [null, $section['title']]; ?>
+                            <legend><?php if ($sectionTitle[0]): ?><span class="registration-step" aria-hidden="true"><?= esc($sectionTitle[0]) ?></span><span class="sr-only"><?= esc($sectionTitle[0]) ?>. </span><?php endif; ?><?= esc($sectionTitle[1]) ?></legend>
                     <?php if (empty($section['repeater'])): ?>
                         <div class="drh-field-grid">
                             <?php foreach ($section['fields'] as $field): ?>
@@ -373,15 +386,20 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                         </fieldset>
                     <?php endforeach; ?>
 
-                    <div class="action-row drh-step-actions">
-                        <?php if ($drhTabIndex > 0): ?>
-                            <button type="button" class="btn btn-outline" data-drh-previous>Sebelumnya</button>
-                        <?php endif; ?>
-                        <?php if ($drhTabIndex < count($drhTabs) - 1): ?>
-                            <button type="button" class="btn btn-primary" data-drh-next>Lanjut</button>
-                        <?php else: ?>
-                            <button type="submit" class="btn btn-primary">Simpan Daftar Riwayat Hidup</button>
-                        <?php endif; ?>
+                    <div class="form-actions drh-step-actions">
+                        <p><?= $drhTabIndex < count($drhTabs) - 1
+                            ? 'Langkah ' . ($drhTabIndex + 1) . ' dari ' . count($drhTabs) . '. Draf tersimpan otomatis, Anda dapat melanjutkan kapan saja.'
+                            : 'Langkah terakhir. Setelah disimpan, PDF Daftar Riwayat Hidup dibuat otomatis pada Dokumen Wajib nomor 9.' ?></p>
+                        <div class="form-actions-buttons">
+                            <?php if ($drhTabIndex > 0): ?>
+                                <button type="button" class="btn btn-outline" data-drh-previous>Sebelumnya</button>
+                            <?php endif; ?>
+                            <?php if ($drhTabIndex < count($drhTabs) - 1): ?>
+                                <button type="button" class="btn btn-primary" data-drh-next>Lanjut</button>
+                            <?php else: ?>
+                                <button type="submit" class="btn btn-primary">Simpan Daftar Riwayat Hidup</button>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
                 <?php $drhTabIndex++; ?>
@@ -416,7 +434,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                 ? 'Menunggu review'
                                 : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
                     ?>
-                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>">
+                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
                         <div class="doc-header-row">
                             <span class="doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
                             <?php if ($document['download_url']): ?>
@@ -465,8 +483,11 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     </div>
                 <?php endforeach; ?>
             </div>
-            <div class="action-row">
-                <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
+            <div class="form-actions">
+                <p>Hanya berkas yang Anda pilih yang akan diunggah. Berkas lama diganti bila Anda memilih file baru.</p>
+                <div class="form-actions-buttons">
+                    <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
+                </div>
             </div>
         </form>
     </section>
@@ -660,6 +681,9 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             tab.classList.toggle('active', active);
             tab.setAttribute('aria-selected', active ? 'true' : 'false');
             tab.tabIndex = active ? 0 : -1;
+            if (active && tab.parentElement.scrollWidth > tab.parentElement.clientWidth) {
+                tab.parentElement.scrollTo({ left: tab.offsetLeft - 12, behavior: 'smooth' });
+            }
         });
         drhPanels.forEach((panel) => {
             panel.hidden = panel.dataset.drhPanel !== tabKey;
