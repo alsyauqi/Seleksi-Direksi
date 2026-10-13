@@ -60,9 +60,10 @@ class CandidateRegistrationPdfGenerator
     {
         $this->writeText($pdf, 24.0, 26.0, 'Lampiran 1:', 60);
 
-        $logoPath = FCPATH . 'Logo_RRI.png';
+        // JPEG avoids TCPDF's GD/Imagick requirement for PNG images with an alpha channel.
+        $logoPath = FCPATH . 'Logo_RRI_pdf.jpg';
         if (is_file($logoPath)) {
-            $pdf->Image($logoPath, 82.5, 33.0, 45.0, 30.0, 'PNG', '', '', false, 300, '', false, false, 0, 'CM');
+            $pdf->Image($logoPath, 82.5, 33.0, 45.0, 30.0, 'JPG', '', '', false, 300, '', false, false, 0, 'CM');
         }
 
         $pdf->SetFont(self::FONT, 'B', self::SZ_BODY);
