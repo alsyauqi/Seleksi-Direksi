@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Libraries\CandidateDocumentCatalog;
+use App\Libraries\CandidateDrhPdfGenerator;
+use App\Libraries\CandidatePosition;
 use CodeIgniter\Config\Services;
 
 class Candidate extends BaseController
@@ -12,21 +14,98 @@ class Candidate extends BaseController
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
 
-        $documents = $this->buildDocumentList();
+        $applicationPosition = (string) session()->get('applied_position');
+        $documents = $this->buildDocumentList($applicationPosition);
         $uploadedCount = count(array_filter($documents, static fn ($document) => $document['uploaded']));
         $revisionCount = count(array_filter($documents, static fn ($document) => $document['review_status'] === 'revision'));
-
+        $approvedCount = count(array_filter($documents, static fn ($document) => $document['review_status'] === 'approved'));
+        $birthPlaceRegions = $this->birthPlaceRegions();
+        $profile = db_connect()->table('candidate_profile_data')
+            ->where('candidate_id', (int) session()->get('user_id'))
+            ->get()->getRowArray();
+        $drhData = [];
+        $drhSavedAt = null;
+        if ($profile) {
+            $decodedProfile = json_decode($profile['drh_data'], true);
+            $drhData = is_array($decodedProfile) ? $decodedProfile : [];
+            $drhSavedAt = $profile['updated_at'];
+        }
+        $drhData = $this->migrateBirthPlaceData($drhData, $birthPlaceRegions);
         return view('candidate/dashboard', [
             'documents' => $documents,
+            'drhData' => $drhData,
+            'drhSavedAt' => $drhSavedAt,
+            'drhSchema' => $this->drhSchema(CandidatePosition::requiresNip($applicationPosition)),
+            'nipRequired' => CandidatePosition::requiresNip($applicationPosition),
+            'birthPlaceRegions' => $birthPlaceRegions,
             'candidate' => [
                 'name' => session()->get('fullname'),
                 'email' => session()->get('email'),
+                'position' => $applicationPosition,
             ],
             'uploadedCount' => $uploadedCount,
             'revisionCount' => $revisionCount,
+            'approvedCount' => $approvedCount,
             'progressPercent' => count($documents) ? (int) round(($uploadedCount / count($documents)) * 100) : 0,
         ]);
+    }
+
+    public function selectPosition()
+    {
+        if (! $this->requireCandidate()) {
+            return redirect()->to('/login');
+        }
+        if ($this->hasCandidatePosition()) {
+            return redirect()->to('/candidate');
+        }
+
+        return view('candidate/select_position', [
+            'positions' => CandidatePosition::all(),
+        ]);
+    }
+
+    public function savePosition()
+    {
+        if (! $this->requireCandidate()) {
+            return redirect()->to('/login');
+        }
+        if ($this->hasCandidatePosition()) {
+            return redirect()->to('/candidate');
+        }
+
+        $position = trim((string) $this->request->getPost('applied_position'));
+        if (! CandidatePosition::isValid($position)) {
+            session()->setFlashdata('error', 'Pilih jabatan yang tersedia untuk melanjutkan.');
+            return redirect()->to('/candidate/position')->withInput();
+        }
+
+        $candidateId = (int) session()->get('user_id');
+        $db = db_connect();
+        try {
+            $saved = $db->table('portal_users')
+                ->where('id', $candidateId)
+                ->where('role', 'candidate')
+                ->update([
+                    'applied_position' => $position,
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+            if (! $saved) {
+                throw new \RuntimeException('Database rejected candidate position.');
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to save candidate position: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Pilihan jabatan gagal disimpan. Silakan coba kembali.');
+            return redirect()->to('/candidate/position')->withInput();
+        }
+
+        session()->set('applied_position', $position);
+        session()->setFlashdata('success', 'Pilihan jabatan berhasil disimpan.');
+
+        return redirect()->to('/candidate');
     }
 
     public function documents()
@@ -34,8 +113,11 @@ class Candidate extends BaseController
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
 
-        $documents = $this->buildDocumentList();
+        $documents = $this->buildDocumentList((string) session()->get('applied_position'));
         $completedCount = count(array_filter($documents, static fn ($document) => $document['uploaded']));
 
         return view('candidate/upload_documents', [
@@ -50,8 +132,12 @@ class Candidate extends BaseController
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
 
         $candidateId = (int) session()->get('user_id');
+        $returnTab = $this->request->getPost('return_tab') === 'required' ? 'required' : 'personal';
         $files = $this->request->getFiles()['documents'] ?? [];
         $uploadedFiles = [];
         $errors = [];
@@ -60,19 +146,23 @@ class Candidate extends BaseController
         if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
             log_message('error', 'Unable to create candidate upload directory for candidate {candidateId}.', ['candidateId' => $candidateId]);
             session()->setFlashdata('error', 'Penyimpanan dokumen sedang bermasalah. Silakan coba lagi nanti.');
-            return redirect()->to('/candidate');
+            return redirect()->to('/candidate#' . $returnTab);
         }
 
-        foreach (CandidateDocumentCatalog::all() as $documentKey => $definition) {
+        foreach (CandidateDocumentCatalog::forPosition((string) session()->get('applied_position')) as $documentKey => $definition) {
             $file = $files[$documentKey] ?? null;
             if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
                 continue;
             }
 
             $extension = strtolower($file->getClientExtension());
-            if (! $file->isValid() || $file->hasMoved() || $file->getSize() > 10 * 1024 * 1024
-                || ! in_array($extension, ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'], true)) {
-                $errors[] = $definition['name'] . ': file tidak valid (format yang diizinkan PDF, DOC, DOCX, JPG, atau PNG; maksimum 10 MB).';
+            $allowedExtensions = $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'];
+            $maximumBytes = $definition['max_size_mb'] * 1024 * 1024;
+            if (! $file->isValid() || $file->hasMoved() || $file->getSize() > $maximumBytes
+                || ! in_array($extension, $allowedExtensions, true)) {
+                $allowedText = implode(', ', array_map('strtoupper', $allowedExtensions));
+                $errors[] = $definition['name'] . ': file tidak valid (format yang diizinkan ' . $allowedText
+                    . '; maksimum ' . $definition['max_size_mb'] . ' MB).';
                 continue;
             }
 
@@ -132,7 +222,7 @@ class Candidate extends BaseController
 
         if ($uploadedFiles !== []) {
             $this->sendUploadThankYouEmail($uploadedFiles);
-            session()->setFlashdata('success', count($uploadedFiles) . ' dokumen berhasil diunggah dan menunggu verifikasi admin.');
+            session()->setFlashdata('success', count($uploadedFiles) . ' dokumen berhasil diunggah dengan status Sudah Upload dan menunggu verifikasi admin.');
         }
 
         if ($errors !== []) {
@@ -141,13 +231,284 @@ class Candidate extends BaseController
             session()->setFlashdata('error', 'Pilih setidaknya satu dokumen untuk diunggah.');
         }
 
-        return redirect()->to('/candidate');
+        return redirect()->to('/candidate#' . $returnTab);
+    }
+
+    public function saveDrh()
+    {
+        if (! $this->requireCandidate()) {
+            return redirect()->to('/login');
+        }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
+
+        $candidateId = (int) session()->get('user_id');
+        $applicationPosition = (string) session()->get('applied_position');
+        $submitted = $this->request->getPost('drh');
+        if (! is_array($submitted)) {
+            session()->setFlashdata('error', 'Data DRH tidak valid.');
+            return redirect()->to('/candidate#drh');
+        }
+
+        if (! isset($submitted['personal']) || ! is_array($submitted['personal'])) {
+            $submitted['personal'] = [];
+        }
+        $submitted['personal']['position'] = $applicationPosition;
+
+        $schema = $this->drhSchema(CandidatePosition::requiresNip($applicationPosition));
+        $birthPlaceRegions = $this->birthPlaceRegions();
+        $provincesByName = [];
+        foreach ($birthPlaceRegions['provinces'] as $province) {
+            $provincesByName[$province['name']] = $province;
+        }
+        $clean = [];
+        $firstMissing = null;
+        foreach ($schema as $sectionKey => $section) {
+            $input = $submitted[$sectionKey] ?? [];
+            if (! is_array($input)) {
+                $input = [];
+            }
+
+            if (! empty($section['repeater'])) {
+                $clean[$sectionKey] = [];
+                $hasData = false;
+                foreach (array_slice($input, 0, 40, true) as $row) {
+                    if (! is_array($row)) {
+                        continue;
+                    }
+                    $cleanRow = [];
+                    foreach ($section['fields'] as $field) {
+                        $value = $row[$field['key']] ?? '';
+                        $cleanRow[$field['key']] = is_scalar($value)
+                            ? mb_substr(trim((string) $value), 0, 2000)
+                            : '';
+                    }
+
+                    if (implode('', $cleanRow) === '') {
+                        continue;
+                    }
+
+                    $hasData = true;
+                    foreach ($section['fields'] as $field) {
+                        $fieldRequired = empty($section['optional']) && ($field['required'] ?? true);
+                        if ($fieldRequired && $cleanRow[$field['key']] === '' && $firstMissing === null) {
+                            $tabKey = in_array($sectionKey, ['spouse', 'children'], true) ? 'family' : $sectionKey;
+                            $firstMissing = [
+                                'tab' => $tabKey,
+                                'message' => $field['label'] . ' pada ' . $section['title'] . ' wajib diisi.',
+                            ];
+                        }
+                    }
+                    $clean[$sectionKey][] = $cleanRow;
+                }
+                if (empty($section['optional']) && ! $hasData && $firstMissing === null) {
+                    $tabKey = in_array($sectionKey, ['spouse', 'children'], true) ? 'family' : $sectionKey;
+                    $firstMissing = [
+                        'tab' => $tabKey,
+                        'message' => $section['title'] . ' wajib diisi. Tambahkan minimal satu baris data.',
+                    ];
+                }
+            } else {
+                $clean[$sectionKey] = [];
+                foreach ($section['fields'] as $field) {
+                    $value = $input[$field['key']] ?? '';
+                    $clean[$sectionKey][$field['key']] = $sectionKey === 'personal' && $field['key'] === 'age'
+                        ? $this->ageFromBirthDate((string) ($clean[$sectionKey]['birth_date'] ?? ''))
+                        : (is_scalar($value) ? mb_substr(trim((string) $value), 0, 2000) : '');
+                    $fieldRequired = empty($section['optional']) && ($field['required'] ?? true);
+                    if ($fieldRequired && $clean[$sectionKey][$field['key']] === '' && $firstMissing === null) {
+                        $tabKey = in_array($sectionKey, ['spouse', 'children'], true) ? 'family' : $sectionKey;
+                        $firstMissing = [
+                            'tab' => $tabKey,
+                            'message' => $field['label'] . ' pada ' . $section['title'] . ' wajib diisi.',
+                        ];
+                    }
+                }
+            }
+        }
+
+        foreach (['personal', 'spouse'] as $sectionKey) {
+            $locationError = null;
+            $provinceName = $clean[$sectionKey]['birth_province'] ?? '';
+            $cityValue = $clean[$sectionKey]['birth_city'] ?? '';
+            if ($provinceName === '' || $cityValue === '') {
+                continue;
+            }
+
+            $province = $provincesByName[$provinceName] ?? null;
+            if ($province === null) {
+                $locationError = 'Provinsi tempat lahir tidak valid.';
+            } elseif ($cityValue === 'other') {
+                $submittedSection = $submitted[$sectionKey] ?? [];
+                $submittedSection = is_array($submittedSection) ? $submittedSection : [];
+                $otherCity = $submittedSection['birth_city_other'] ?? '';
+                $otherCity = is_scalar($otherCity) ? mb_substr(trim((string) $otherCity), 0, 2000) : '';
+                if ($otherCity === '') {
+                    $locationError = 'Nama kota/tempat lahir lainnya wajib diisi.';
+                } else {
+                    $clean[$sectionKey]['birth_city'] = $otherCity;
+                    $locationError = null;
+                }
+            } else {
+                $selectedCity = null;
+                foreach ($province['cities'] as $city) {
+                    if ($city['code'] === $cityValue || $city['name'] === $cityValue) {
+                        $selectedCity = $city;
+                        break;
+                    }
+                }
+                if ($selectedCity === null) {
+                    $locationError = 'Kota/kabupaten tidak sesuai dengan provinsi yang dipilih.';
+                } else {
+                    $clean[$sectionKey]['birth_city'] = $selectedCity['name'];
+                    $locationError = null;
+                }
+            }
+
+            if ($locationError !== null && $firstMissing === null) {
+                $firstMissing = [
+                    'tab' => $sectionKey === 'spouse' ? 'family' : 'personal',
+                    'message' => $locationError,
+                ];
+            }
+        }
+
+        if ($firstMissing !== null) {
+            session()->setFlashdata('error', $firstMissing['message']);
+            return redirect()->to('/candidate#drh-' . $firstMissing['tab'])->withInput();
+        }
+
+        $db = db_connect();
+        $record = [
+            'candidate_id' => $candidateId,
+            'drh_data' => json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            'updated_at' => date('Y-m-d H:i:s'),
+        ];
+        $existing = $db->table('candidate_profile_data')
+            ->where('candidate_id', $candidateId)
+            ->get()->getRowArray();
+
+        try {
+            $saved = $existing
+                ? $db->table('candidate_profile_data')->where('candidate_id', $candidateId)->update($record)
+                : $db->table('candidate_profile_data')->insert($record);
+            if (! $saved) {
+                throw new \RuntimeException('Database rejected DRH data.');
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to save candidate DRH data: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Data DRH gagal disimpan. Silakan coba kembali.');
+            return redirect()->to('/candidate#drh');
+        }
+
+        try {
+            $this->saveGeneratedDrhDocument($candidateId, $clean);
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to generate candidate DRH PDF: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Data DRH tersimpan, tetapi PDF Daftar Riwayat Hidup gagal dibuat. Silakan simpan kembali atau hubungi admin.');
+            return redirect()->to('/candidate#drh-personal');
+        }
+
+        session()->setFlashdata('success', 'Data DRH berhasil disimpan dan PDF Daftar Riwayat Hidup terisi otomatis pada Dokumen Wajib.');
+        return redirect()->to('/candidate#drh-personal');
+    }
+
+    public function saveDrhDraft()
+    {
+        if (! $this->requireCandidate()) {
+            return $this->response->setStatusCode(401)->setJSON(['message' => 'Sesi berakhir. Silakan masuk kembali.']);
+        }
+        if (! $this->hasCandidatePosition()) {
+            return $this->response->setStatusCode(403)->setJSON(['message' => 'Pilih jabatan sebelum menyimpan draf.']);
+        }
+
+        $submitted = $this->request->getPost('drh');
+        if (! is_array($submitted)) {
+            return $this->response->setStatusCode(400)->setJSON(['message' => 'Data draf tidak valid. Muat ulang halaman dan coba kembali.']);
+        }
+
+        $applicationPosition = (string) session()->get('applied_position');
+        $schema = $this->drhSchema(CandidatePosition::requiresNip($applicationPosition));
+        $clean = [];
+        foreach ($schema as $sectionKey => $section) {
+            $input = $submitted[$sectionKey] ?? [];
+            if (! is_array($input)) {
+                $input = [];
+            }
+
+            if (! empty($section['repeater'])) {
+                $clean[$sectionKey] = [];
+                foreach (array_slice($input, 0, 40, true) as $row) {
+                    if (! is_array($row)) {
+                        continue;
+                    }
+
+                    $cleanRow = [];
+                    foreach ($section['fields'] as $field) {
+                        $value = $row[$field['key']] ?? '';
+                        $cleanRow[$field['key']] = is_scalar($value)
+                            ? mb_substr(trim((string) $value), 0, 2000)
+                            : '';
+                    }
+                    if (implode('', $cleanRow) !== '') {
+                        $clean[$sectionKey][] = $cleanRow;
+                    }
+                }
+                continue;
+            }
+
+            $clean[$sectionKey] = [];
+            foreach ($section['fields'] as $field) {
+                $value = $input[$field['key']] ?? '';
+                $clean[$sectionKey][$field['key']] = $sectionKey === 'personal' && $field['key'] === 'age'
+                    ? $this->ageFromBirthDate((string) ($clean[$sectionKey]['birth_date'] ?? ''))
+                    : (is_scalar($value) ? mb_substr(trim((string) $value), 0, 2000) : '');
+            }
+            if (in_array($sectionKey, ['personal', 'spouse'], true)) {
+                $otherCity = $input['birth_city_other'] ?? '';
+                $clean[$sectionKey]['birth_city_other'] = is_scalar($otherCity)
+                    ? mb_substr(trim((string) $otherCity), 0, 2000)
+                    : '';
+            }
+        }
+        $clean['personal']['position'] = $applicationPosition;
+
+        $candidateId = (int) session()->get('user_id');
+        $db = db_connect();
+        try {
+            $record = [
+                'candidate_id' => $candidateId,
+                'drh_data' => json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ];
+            $existing = $db->table('candidate_profile_data')
+                ->where('candidate_id', $candidateId)
+                ->get()->getRowArray();
+            $saved = $existing
+                ? $db->table('candidate_profile_data')->where('candidate_id', $candidateId)->update($record)
+                : $db->table('candidate_profile_data')->insert($record);
+            if (! $saved) {
+                throw new \RuntimeException('Database rejected candidate DRH draft.');
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to save candidate DRH draft: {exception}', ['exception' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON(['message' => 'Draf gagal disimpan. Periksa koneksi, lalu coba kembali.']);
+        }
+
+        return $this->response->setJSON([
+            'message' => 'Draf tersimpan.',
+            'saved_at' => date('Y-m-d H:i:s'),
+        ]);
     }
 
     public function viewUploadedDocument(int $documentKey)
     {
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
+        }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
         }
 
         $candidateId = (int) session()->get('user_id');
@@ -163,7 +524,28 @@ class Candidate extends BaseController
         return $this->streamDocument($candidateId, $document['stored_filename']);
     }
 
-    protected function buildDocumentList(): array
+    public function downloadDrhPdf()
+    {
+        if (! $this->requireCandidate()) {
+            return redirect()->to('/login');
+        }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
+
+        $candidateId = (int) session()->get('user_id');
+        $document = db_connect()->table('candidate_documents')
+            ->where('candidate_id', $candidateId)
+            ->where('document_key', CandidateDocumentCatalog::DRH_DOCUMENT_KEY)
+            ->get()->getRowArray();
+        if (! $document) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        return $this->streamDocument($candidateId, $document['stored_filename'], true);
+    }
+
+    protected function buildDocumentList(string $position): array
     {
         $candidateId = (int) session()->get('user_id');
         $storedRows = db_connect()->table('candidate_documents')
@@ -175,13 +557,25 @@ class Candidate extends BaseController
         }
 
         $documents = [];
-        foreach (CandidateDocumentCatalog::all() as $documentKey => $definition) {
+        foreach (CandidateDocumentCatalog::forPosition($position) as $documentKey => $definition) {
             $upload = $stored[$documentKey] ?? null;
+            $isGeneratedDrh = $documentKey === CandidateDocumentCatalog::DRH_DOCUMENT_KEY
+                && str_starts_with((string) ($upload['original_name'] ?? ''), 'Daftar Riwayat Hidup Terisi');
             $documents[] = [
                 'id' => $documentKey,
                 'name' => $definition['name'],
                 'file' => $definition['file'],
-                'download_url' => base_url(rawurlencode($definition['file'])),
+                'download_url' => $isGeneratedDrh
+                    ? base_url('candidate/download-drh')
+                    : ($definition['file'] ? base_url(rawurlencode($definition['file'])) : null),
+                'generated' => $isGeneratedDrh,
+                'group' => $definition['group'],
+                'max_size_mb' => $definition['max_size_mb'],
+                'accept' => implode(',', array_map(
+                    static fn (string $extension): string => '.' . $extension,
+                    $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png']
+                )),
+                'extensions' => $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'],
                 'preview_url' => $upload ? base_url('candidate/view-upload/' . $documentKey) : null,
                 'status' => $upload ? 'Selesai' : 'Belum',
                 'uploaded' => $upload !== null,
@@ -196,6 +590,253 @@ class Candidate extends BaseController
         return $documents;
     }
 
+    protected function loadDrhData(int $candidateId): array
+    {
+        $record = db_connect()->table('candidate_profile_data')
+            ->where('candidate_id', $candidateId)
+            ->get()->getRowArray();
+        if (! $record) {
+            return [];
+        }
+
+        $decoded = json_decode($record['drh_data'], true);
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    protected function saveGeneratedDrhDocument(int $candidateId, array $drhData): void
+    {
+        $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
+        if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
+            throw new \RuntimeException('Unable to create candidate PDF directory.');
+        }
+
+        $storedFilename = bin2hex(random_bytes(16)) . '.pdf';
+        $newPath = $targetDir . DIRECTORY_SEPARATOR . $storedFilename;
+        $temporaryPath = $targetDir . DIRECTORY_SEPARATOR . '.' . bin2hex(random_bytes(16)) . '.tmp.pdf';
+
+        try {
+            (new CandidateDrhPdfGenerator())->generate($drhData, $temporaryPath);
+            if (! is_file($temporaryPath) || filesize($temporaryPath) === 0) {
+                throw new \RuntimeException('Generated candidate DRH PDF could not be stored.');
+            }
+            if (filesize($temporaryPath) > 2 * 1024 * 1024) {
+                throw new \RuntimeException('Generated candidate DRH PDF exceeds the 2 MB document limit.');
+            }
+            if (! rename($temporaryPath, $newPath)) {
+                throw new \RuntimeException('Generated candidate DRH PDF could not be stored.');
+            }
+
+            $db = db_connect();
+            $existing = $db->table('candidate_documents')
+                ->where('candidate_id', $candidateId)
+                ->where('document_key', CandidateDocumentCatalog::DRH_DOCUMENT_KEY)
+                ->get()->getRowArray();
+            $record = [
+                'candidate_id' => $candidateId,
+                'document_key' => CandidateDocumentCatalog::DRH_DOCUMENT_KEY,
+                'original_name' => 'Daftar Riwayat Hidup Terisi Otomatis.pdf',
+                'stored_filename' => $storedFilename,
+                'review_status' => 'pending',
+                'review_note' => null,
+                'uploaded_at' => date('Y-m-d H:i:s'),
+                'reviewed_at' => null,
+            ];
+
+            try {
+                $saved = $existing
+                    ? $db->table('candidate_documents')->where('id', $existing['id'])->update($record)
+                    : $db->table('candidate_documents')->insert($record);
+                if (! $saved) {
+                    throw new \RuntimeException('Database rejected generated DRH PDF metadata.');
+                }
+            } catch (\Throwable $e) {
+                if (is_file($newPath) && ! unlink($newPath)) {
+                    log_message('error', 'Unable to clean up a failed generated DRH PDF: {path}', ['path' => $newPath]);
+                }
+                throw $e;
+            }
+
+            if ($existing && ! empty($existing['stored_filename'])) {
+                $oldPath = $targetDir . DIRECTORY_SEPARATOR . basename($existing['stored_filename']);
+                if ($oldPath !== $newPath && is_file($oldPath) && ! unlink($oldPath)) {
+                    log_message('error', 'Unable to remove replaced DRH PDF: {path}', ['path' => $oldPath]);
+                }
+            }
+        } finally {
+            if (is_file($temporaryPath) && ! unlink($temporaryPath)) {
+                log_message('error', 'Unable to clean up temporary DRH PDF: {path}', ['path' => $temporaryPath]);
+            }
+        }
+    }
+
+    protected function birthPlaceRegions(): array
+    {
+        $path = FCPATH . 'data' . DIRECTORY_SEPARATOR . 'indonesia-regions.json';
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            throw new \RuntimeException('Unable to read Indonesian province and city data.');
+        }
+
+        $regions = json_decode($contents, true);
+        if (! is_array($regions) || count($regions['provinces'] ?? []) !== 38) {
+            throw new \RuntimeException('Indonesian province and city data is invalid.');
+        }
+
+        return $regions;
+    }
+
+    protected function migrateBirthPlaceData(array $drhData, array $regions): array
+    {
+        foreach (['personal', 'spouse'] as $sectionKey) {
+            $section = $drhData[$sectionKey] ?? null;
+            if (! is_array($section) || ! empty($section['birth_city'])) {
+                continue;
+            }
+
+            $legacyPlace = trim((string) ($section['birth_place'] ?? ''));
+            if ($legacyPlace === '') {
+                continue;
+            }
+
+            foreach ($regions['provinces'] as $province) {
+                foreach ($province['cities'] as $city) {
+                    $cityName = preg_replace('/^(Kabupaten|Kota)\\s+/u', '', $city['name']);
+                    if (strcasecmp($cityName, $legacyPlace) === 0) {
+                        $drhData[$sectionKey]['birth_province'] = $province['name'];
+                        $drhData[$sectionKey]['birth_city'] = $city['name'];
+                        continue 3;
+                    }
+                }
+            }
+
+            $drhData[$sectionKey]['birth_city'] = 'other';
+            $drhData[$sectionKey]['birth_city_other'] = $legacyPlace;
+        }
+
+        return $drhData;
+    }
+
+    private function ageFromBirthDate(string $birthDate): string
+    {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $birthDate);
+        $errors = \DateTimeImmutable::getLastErrors();
+        if ($date === false
+            || $date->format('Y-m-d') !== $birthDate
+            || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))
+            || $date > new \DateTimeImmutable('today')) {
+            return '';
+        }
+
+        $age = $date->diff(new \DateTimeImmutable('today'));
+
+        return sprintf('%d tahun %d bulan', $age->y, $age->m);
+    }
+
+    protected function drhSchema(bool $nipRequired = false): array
+    {
+        return [
+            'personal' => [
+                'title' => 'A. Data Pribadi Pelamar',
+                'fields' => [
+                    ['key' => 'full_name', 'label' => 'Nama Lengkap', 'type' => 'text'],
+                    ['key' => 'nip', 'label' => 'NIP', 'type' => 'text', 'required' => $nipRequired],
+                    ['key' => 'birth_province', 'label' => 'Provinsi Tempat Lahir', 'type' => 'province'],
+                    ['key' => 'birth_city', 'label' => 'Kabupaten/Kota Tempat Lahir', 'type' => 'city'],
+                    ['key' => 'birth_date', 'label' => 'Tanggal Lahir', 'type' => 'date'],
+                    ['key' => 'age', 'label' => 'Umur', 'type' => 'text'],
+                    ['key' => 'gender', 'label' => 'Jenis Kelamin', 'type' => 'select', 'options' => ['laki-laki', 'perempuan']],
+                    ['key' => 'religion', 'label' => 'Agama', 'type' => 'text'],
+                    ['key' => 'marital_status', 'label' => 'Status Perkawinan', 'type' => 'select', 'options' => ['Belum kawin', 'Kawin', 'Janda', 'Duda']],
+                    ['key' => 'position', 'label' => 'Jabatan', 'type' => 'text'],
+                    ['key' => 'organization', 'label' => 'Organisasi', 'type' => 'text'],
+                    ['key' => 'home_address', 'label' => 'Alamat Rumah', 'type' => 'textarea'],
+                    ['key' => 'home_phone', 'label' => 'Nomor Telepon Rumah', 'type' => 'tel'],
+                    ['key' => 'mobile_phone', 'label' => 'Nomor HP', 'type' => 'tel'],
+                    ['key' => 'home_fax', 'label' => 'Nomor Fax Rumah', 'type' => 'tel', 'required' => false],
+                    ['key' => 'personal_email', 'label' => 'E-mail Pribadi', 'type' => 'email'],
+                    ['key' => 'office_address', 'label' => 'Alamat Kantor', 'type' => 'textarea'],
+                    ['key' => 'office_phone', 'label' => 'Nomor Telepon Kantor', 'type' => 'tel'],
+                    ['key' => 'office_fax', 'label' => 'Nomor Fax Kantor', 'type' => 'tel', 'required' => false],
+                    ['key' => 'office_email', 'label' => 'E-mail Kantor', 'type' => 'email'],
+                ],
+            ],
+            'spouse' => [
+                'title' => 'B. Keterangan Keluarga - Istri/Suami',
+                'fields' => [
+                    ['key' => 'name', 'label' => 'Nama Lengkap', 'type' => 'text'],
+                    ['key' => 'birth_province', 'label' => 'Provinsi Tempat Lahir', 'type' => 'province'],
+                    ['key' => 'birth_city', 'label' => 'Kabupaten/Kota Tempat Lahir', 'type' => 'city'],
+                    ['key' => 'birth_date', 'label' => 'Tanggal Lahir', 'type' => 'date'],
+                    ['key' => 'occupation', 'label' => 'Pekerjaan', 'type' => 'text'],
+                ],
+            ],
+            'children' => [
+                'title' => 'B. Daftar Anak',
+                'optional' => true,
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'name', 'label' => 'Nama', 'type' => 'text'],
+                    ['key' => 'birth_date', 'label' => 'Tanggal Lahir', 'type' => 'date'],
+                    ['key' => 'gender', 'label' => 'L/P', 'type' => 'text'],
+                    ['key' => 'status', 'label' => 'Status Anak', 'type' => 'text'],
+                ],
+            ],
+            'education' => [
+                'title' => 'C. Riwayat Pendidikan Formal',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'level', 'label' => 'Jenjang Pendidikan', 'type' => 'text'],
+                    ['key' => 'major', 'label' => 'Jurusan', 'type' => 'text'],
+                    ['key' => 'institution', 'label' => 'Nama Sekolah/Perguruan Tinggi', 'type' => 'text'],
+                    ['key' => 'entry_year', 'label' => 'Tahun Masuk', 'type' => 'number'],
+                    ['key' => 'graduation_year', 'label' => 'Tahun Lulus', 'type' => 'number'],
+                ],
+            ],
+            'training' => [
+                'title' => 'D. Pendidikan dan Pelatihan',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'name', 'label' => 'Pendidikan dan Pelatihan', 'type' => 'text'],
+                    ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
+                    ['key' => 'organizer', 'label' => 'Penyelenggara', 'type' => 'text'],
+                ],
+            ],
+            'work' => [
+                'title' => 'E. Pengalaman Kerja',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'institution', 'label' => 'Instansi', 'type' => 'text'],
+                    ['key' => 'position', 'label' => 'Jabatan', 'type' => 'text'],
+                    ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
+                ],
+            ],
+            'public_activity' => [
+                'title' => 'F. Pengalaman Aktivitas Badan Publik',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'activity', 'label' => 'Aktivitas Badan Publik', 'type' => 'text'],
+                    ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
+                ],
+            ],
+            'awards' => [
+                'title' => 'G. Penghargaan/Prestasi yang Dicapai',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'award', 'label' => 'Penghargaan/Prestasi', 'type' => 'text'],
+                    ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
+                ],
+            ],
+            'organizations' => [
+                'title' => 'H. Pengalaman Organisasi Kemasyarakatan',
+                'repeater' => true,
+                'fields' => [
+                    ['key' => 'name', 'label' => 'Nama Organisasi Kemasyarakatan', 'type' => 'text'],
+                    ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
+                ],
+            ],
+        ];
+    }
+
     protected function requireCandidate(): bool
     {
         if (session()->get('role') !== 'candidate' || ! session()->get('user_id')) {
@@ -206,7 +847,30 @@ class Candidate extends BaseController
         return true;
     }
 
-    protected function streamDocument(int $candidateId, string $filename)
+    protected function hasCandidatePosition(): bool
+    {
+        $position = (string) session()->get('applied_position');
+        if (CandidatePosition::isValid($position)) {
+            return true;
+        }
+
+        $user = db_connect()->table('portal_users')
+            ->select('applied_position')
+            ->where('id', (int) session()->get('user_id'))
+            ->where('role', 'candidate')
+            ->get()
+            ->getRowArray();
+        $position = (string) ($user['applied_position'] ?? '');
+        if (! CandidatePosition::isValid($position)) {
+            session()->remove('applied_position');
+            return false;
+        }
+
+        session()->set('applied_position', $position);
+        return true;
+    }
+
+    protected function streamDocument(int $candidateId, string $filename, bool $asAttachment = false)
     {
         $safeName = basename($filename);
         $filePath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate'
@@ -225,7 +889,7 @@ class Candidate extends BaseController
         }
 
         return $this->response
-            ->setHeader('Content-Disposition', (in_array($mime, $inlineTypes, true) ? 'inline' : 'attachment') . '; filename="' . $safeName . '"')
+            ->setHeader('Content-Disposition', (in_array($mime, $inlineTypes, true) && ! $asAttachment ? 'inline' : 'attachment') . '; filename="' . $safeName . '"')
             ->setHeader('X-Content-Type-Options', 'nosniff')
             ->setContentType(in_array($mime, $inlineTypes, true) ? $mime : 'application/octet-stream')
             ->setBody($body);
@@ -238,10 +902,10 @@ class Candidate extends BaseController
             $emailConfig = config('Email');
             $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
             $email->setTo((string) session()->get('email'));
-            $email->setSubject('Terima kasih, dokumen seleksi Anda telah berhasil diunggah');
+            $email->setSubject('Status dokumen seleksi: Sudah Upload');
             $email->setMessage(
                 "Yth. " . session()->get('fullname') . ",\n\n"
-                . "Dokumen berikut telah berhasil diterima dan menunggu verifikasi:\n\n"
+                . "Dokumen berikut berhasil diterima dengan status Sudah Upload dan sedang menunggu verifikasi admin:\n\n"
                 . implode("\n", array_map(
                     static fn ($document) => '- ' . $document['name'] . ' (' . $document['original_name'] . ')',
                     $uploadedFiles

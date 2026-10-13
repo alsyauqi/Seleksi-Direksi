@@ -9,7 +9,10 @@
         <h1>Seleksi Calon Dewan Direksi<br>LPP RRI Tahun 2026-2031</h1>
         <p>
             Panitia Seleksi membuka pendaftaran bagi warga negara Republik Indonesia yang memenuhi persyaratan.
-            Masa pendaftaran dimulai pada <strong>15 September s.d. 20 Oktober 2026</strong>.
+            Masa pendaftaran dimulai pada
+        </p>
+         <p class="hero-date">
+            <strong>15 September s.d. 20 Oktober 2026</strong>.
         </p>
         <div class="hero-actions">
             <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
@@ -19,7 +22,7 @@
 
     <div class="hero-panel">
         <div class="status-badge">Status Seleksi</div>
-        <div class="status-value">Open</div>
+        <div class="status-value">Dibuka</div>
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
@@ -48,12 +51,13 @@
         <ul class="link-list">
             <li>
                 <a href="<?= base_url('Pengumuman Seleksi.pdf') ?>" target="_blank" rel="noopener noreferrer" download>
-                    Pengumuman Seleksi Calon Dewan Direksi LPP RRI 2026-2031
+                    Unduh pengumuman resmi seleksi (PDF)
                 </a>
             </li>
-            <li><a href="#">Pemanggilan Seleksi Wawancara</a></li>
-            <li><a href="#">Penerimaan Masukan Rekam Jejak</a></li>
+            <li><span>Pemanggilan Seleksi Wawancara <small>Belum tersedia</small></span></li>
+            <li><span>Penerimaan Masukan Rekam Jejak <small>Belum tersedia</small></span></li>
         </ul>
+        <p class="info-card-note">Periksa halaman ini secara berkala untuk pengumuman dan perubahan jadwal.</p>
     </article>
 
     <article class="info-card">
@@ -78,7 +82,7 @@
             <span class="timeline-step">01</span>
             <div>
                 <h4>Pendaftaran</h4>
-                <p>Dokumen dan data peserta dapat disampaikan sesuai tata cara yang ditentukan.</p>
+                <p>Buat akun, pilih jabatan, lalu lengkapi data pribadi dan berkas persyaratan sebelum batas pendaftaran.</p>
             </div>
         </div>
         <div class="timeline-item">
@@ -99,21 +103,21 @@
             <span class="timeline-step">04</span>
             <div>
                 <h4>Tes Asesmen</h4>
-                <p>detail </p>
+                <p>Mengukur kompetensi teknis, kemampuan analitis, serta potensi kepemimpinan melalui simulasi, studi kasus, atau psikotes.</p>
             </div>
         </div>
         <div class="timeline-item">
             <span class="timeline-step">05</span>
             <div>
                 <h4>Tes Kesehatan</h4>
-                <p>detail </p>
+                <p>Pemeriksaan kondisi fisik dan mental untuk memastikan kandidat mampu menjalankan tugas secara optimal. </p>
             </div>
         </div>
         <div class="timeline-item">
             <span class="timeline-step">06</span>
             <div>
                 <h4>Uji Kelayakan dan Kepatutan</h4>
-                <p>detail </p>
+                <p>Evaluasi integritas, rekam jejak, serta komitmen moral kandidat terhadap nilai-nilai organisasi dan jabatan yang dilamar. </p>
             </div>
         </div>
     </div>

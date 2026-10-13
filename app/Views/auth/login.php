@@ -7,19 +7,19 @@
     <div class="auth-card">
         <div class="auth-header">
             <span class="eyebrow eyebrow-dark">Akses Portal</span>
-            <h2>Masuk</h2>
+            <h1>Masuk</h1>
             <p>Silakan masuk untuk melanjutkan proses pendaftaran seleksi.</p>
         </div>
 
         <form action="<?= base_url('login') ?>" method="POST" class="auth-form">
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" required>
+                <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" autocomplete="email" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" required>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
             </div>
 
             <div class="text-right">

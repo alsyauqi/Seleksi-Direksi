@@ -7,14 +7,14 @@
     <div class="auth-card">
         <div class="auth-header">
             <span class="eyebrow eyebrow-dark">Akun</span>
-            <h2>Lupa Password</h2>
-            <p>Masukkan alamat email Anda untuk menerima tautan reset password.</p>
+            <h1>Lupa Password</h1>
+            <p>Masukkan alamat email yang terhubung dengan akun. Jika terdaftar, kami akan mengirimkan tautan yang berlaku selama 60 menit.</p>
         </div>
 
         <form action="<?= base_url('forgot-password') ?>" method="POST" class="auth-form">
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" required>
+                <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" autocomplete="email" required>
             </div>
 
             <button type="submit" class="btn btn-primary auth-submit">Kirim Tautan Reset</button>

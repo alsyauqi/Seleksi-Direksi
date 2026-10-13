@@ -29,33 +29,41 @@
             <div class="progress-track"><span class="progress-fill" style="width: <?= $progressPercent ?>%"></span></div>
         </div>
 
-        <div class="status-tabs" aria-label="Filter dokumen">
-            <button type="button" class="status-tab active" data-filter="all">Semua</button>
-            <button type="button" class="status-tab" data-filter="pending">Belum Upload</button>
-            <button type="button" class="status-tab" data-filter="uploaded">Sudah Upload</button>
+        <div class="status-tabs" role="group" aria-label="Filter dokumen">
+            <button type="button" class="status-tab active" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum Upload</button>
+            <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Sudah Upload</button>
         </div>
 
         <form action="<?= base_url('candidate/documents') ?>" method="POST" enctype="multipart/form-data" class="formal-doc-form">
             <?php foreach ($documents as $document): ?>
-                <?php $docFile = rawurlencode($document['file']); ?>
                 <div class="formal-doc-row" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>">
                     <div class="formal-doc-left">
                         <div class="formal-doc-label-wrap">
-                            <span class="formal-doc-label"><?= esc($document['name']) ?></span>
-                            <small class="formal-doc-note">Surat wajib yang harus diunggah</small>
+                            <span class="formal-doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
+                            <small class="formal-doc-note">Dokumen wajib · Maks. <?= (int) $document['max_size_mb'] ?> MB</small>
                         </div>
                         <div class="formal-doc-meta">
-                            <span class="upload-status <?= $document['uploaded'] ? 'status-success' : 'status-pending' ?>" data-saved-status="<?= esc($document['review_status']) ?>">
-                                        <?= $document['uploaded'] ? esc(ucfirst($document['review_status'] === 'pending' ? 'menunggu review' : ($document['review_status'] === 'approved' ? 'valid' : ($document['review_status'] === 'revision' ? 'perlu revisi' : 'selesai')))) : 'Belum' ?>
+                            <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-status="<?= esc($document['review_status']) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
+                                        <?= $document['uploaded'] ? esc($document['review_status'] === 'pending' ? 'Sudah Upload' : ($document['review_status'] === 'approved' ? 'Memenuhi Syarat' : ($document['review_status'] === 'revision' ? 'Tidak Memenuhi Syarat' : 'Selesai'))) : 'Belum' ?>
                             </span>
                             <span class="selected-file-name" data-saved-name="<?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?>"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                         </div>
                     </div>
 
                     <div class="formal-doc-actions">
-                        <a href="<?= base_url($docFile) ?>" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
-                            Unduh Form
-                        </a>
+                        <?php if ($document['generated']): ?>
+                            <a href="<?= base_url('candidate/download-drh') ?>" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                                Unduh PDF Terisi Otomatis
+                            </a>
+                            <a href="<?= base_url(rawurlencode($document['file'])) ?>" class="btn btn-outline" target="_blank" rel="noopener noreferrer" download>
+                                Unduh Form Kosong
+                            </a>
+                        <?php elseif ($document['file']): ?>
+                            <a href="<?= base_url(rawurlencode($document['file'])) ?>" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" download>
+                                Unduh Form
+                            </a>
+                        <?php endif; ?>
                         <?php if ($document['uploaded'] && ! empty($document['preview_url'])): ?>
                             <a href="<?= $document['preview_url'] ?>" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
                                 Lihat file
@@ -66,7 +74,7 @@
                             <strong><?= esc($document['original_name'] ?? 'Belum pilih file') ?></strong>
                         </div>
                         <label class="file-picker">
-                            <input type="file" class="file-input" name="documents[<?= (int) $document['id'] ?>]" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                            <input type="file" class="file-input" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
                             <span>Pilih file</span>
                         </label>
                     </div>
@@ -90,7 +98,10 @@
     statusTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
             const filter = tab.dataset.filter;
-            statusTabs.forEach((item) => item.classList.toggle('active', item === tab));
+            statusTabs.forEach((item) => {
+                item.classList.toggle('active', item === tab);
+                item.setAttribute('aria-pressed', item === tab ? 'true' : 'false');
+            });
 
             docRows.forEach((row) => {
                 const status = row.dataset.status;
@@ -110,18 +121,31 @@
             const status = row.querySelector('.upload-status');
             const selectedName = row.querySelector('.selected-file-name');
             if (this.files && this.files.length) {
+                const maxSizeMb = Number(this.dataset.maxSize);
+                if (this.files[0].size > maxSizeMb * 1024 * 1024) {
+                    this.setCustomValidity('Ukuran file melewati batas ' + maxSizeMb + ' MB.');
+                    status.textContent = 'File terlalu besar';
+                    status.classList.remove('status-success', 'status-warning', 'status-review');
+                    status.classList.add('status-pending');
+                    this.reportValidity();
+                    return;
+                }
+                this.setCustomValidity('');
                 status.textContent = 'Siap diunggah';
                 status.classList.add('status-success');
-                status.classList.remove('status-pending');
+                status.classList.remove('status-pending', 'status-warning', 'status-review');
                 selectedName.textContent = fileName;
             } else {
+                this.setCustomValidity('');
                 const isUploaded = row.dataset.uploaded === '1';
                 const savedStatus = status.dataset.savedStatus;
                 status.textContent = isUploaded
-                    ? (savedStatus === 'approved' ? 'Valid' : (savedStatus === 'revision' ? 'Perlu Revisi' : 'Menunggu Review'))
+                    ? (savedStatus === 'approved' ? 'Memenuhi Syarat' : (savedStatus === 'revision' ? 'Tidak Memenuhi Syarat' : 'Sudah Upload'))
                     : 'Belum';
-                status.classList.toggle('status-success', isUploaded);
-                status.classList.toggle('status-pending', !isUploaded);
+                status.classList.toggle('status-success', status.dataset.savedState === 'approved');
+                status.classList.toggle('status-warning', status.dataset.savedState === 'revision');
+                status.classList.toggle('status-review', isUploaded && status.dataset.savedState === 'pending');
+                status.classList.toggle('status-pending', status.dataset.savedState === 'not_uploaded');
                 selectedName.textContent = selectedName.dataset.savedName;
             }
         });

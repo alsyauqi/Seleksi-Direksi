@@ -6,7 +6,7 @@
 <div class="success-page">
     <div class="success-card">
         <div class="success-icon">✓</div>
-        <h2>Pendaftaran Berhasil</h2>
+        <h1>Pendaftaran Berhasil</h1>
         <p>
             Akun Anda telah berhasil dibuat. Silakan masuk ke portal untuk melanjutkan proses pengisian dokumen dan verifikasi data.
         </p>

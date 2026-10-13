@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CandidateDrhPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="0.174028">
+    <testcase name="testGenerateCreatesValidPdfUsingArialFont" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="11" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="14" time="0.174028"/>
+  </testsuite>
+</testsuites>

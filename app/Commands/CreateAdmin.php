@@ -19,8 +19,8 @@ class CreateAdmin extends BaseCommand
         $email = strtolower(trim((string) env('ADMIN_EMAIL')));
         $password = (string) env('ADMIN_PASSWORD');
 
-        if ($nik === '' || $name === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 12) {
-            CLI::error('Set ADMIN_NIK, ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD (minimum 12 characters) in the local environment.');
+        if ($nik === '' || $name === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($password, 'UTF-8') < 8) {
+            CLI::error('Set ADMIN_NIK, ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD (minimum 8 characters) in the local environment.');
             return EXIT_ERROR;
         }
 

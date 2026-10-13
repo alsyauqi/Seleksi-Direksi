@@ -22,9 +22,14 @@ $routes->get('/logout', 'Auth::logout');
 // Candidate Routes
 $routes->group('candidate', static function ($routes) {
     $routes->get('/', 'Candidate::index');
+    $routes->get('position', 'Candidate::selectPosition');
+    $routes->post('position', 'Candidate::savePosition');
     $routes->get('documents', 'Candidate::documents');
     $routes->get('view-upload/(:num)', 'Candidate::viewUploadedDocument/$1');
+    $routes->get('download-drh', 'Candidate::downloadDrhPdf');
     $routes->post('documents', 'Candidate::processDocuments');
+    $routes->post('drh/draft', 'Candidate::saveDrhDraft');
+    $routes->post('drh', 'Candidate::saveDrh');
 });
 
 // Admin Routes

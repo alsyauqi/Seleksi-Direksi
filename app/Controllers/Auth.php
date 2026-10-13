@@ -27,6 +27,7 @@ class Auth extends BaseController
             'fullname' => $user['fullname'],
             'email' => $user['email'],
             'role' => $user['role'],
+            'applied_position' => $user['applied_position'] ?? null,
             'isLoggedIn' => true,
         ]);
 
@@ -51,7 +52,7 @@ class Auth extends BaseController
             'nik' => 'required|min_length[8]|max_length[32]',
             'fullname' => 'required|min_length[2]|max_length[160]',
             'email' => 'required|valid_email|max_length[190]',
-            'password' => 'required|min_length[12]|max_length[255]',
+            'password' => 'required|min_length[8]|max_length[255]',
         ]);
 
         if (! $validation->run($data)) {
@@ -103,18 +104,126 @@ class Auth extends BaseController
 
     public function processForgotPassword()
     {
-        // Placeholder for password recovery logic
-        return redirect()->to('/reset-password');
+        $emailAddress = strtolower(trim((string) $this->request->getPost('email')));
+        $validation = service('validation');
+        $validation->setRules(['email' => 'required|valid_email|max_length[190]']);
+        if (! $validation->run(['email' => $emailAddress])) {
+            session()->setFlashdata('error', 'Masukkan alamat email dengan format yang benar.');
+            return redirect()->to('/forgot-password')->withInput();
+        }
+
+        $genericMessage = 'Jika alamat email terdaftar, tautan untuk mengatur ulang password akan dikirim. Tautan berlaku selama 60 menit.';
+        $db = db_connect();
+
+        try {
+            $user = $db->table('portal_users')
+                ->select('id, fullname, email')
+                ->where('email', $emailAddress)
+                ->get()->getRowArray();
+
+            if ($user) {
+                $now = time();
+                $requestedAt = date('Y-m-d H:i:s', $now);
+                $recentRequest = $db->table('password_reset_tokens')
+                    ->where('user_id', $user['id'])
+                    ->where('requested_at >', date('Y-m-d H:i:s', $now - 60))
+                    ->countAllResults();
+
+                if ($recentRequest === 0) {
+                    $token = bin2hex(random_bytes(32));
+                    $db->transBegin();
+                    $db->table('password_reset_tokens')->where('user_id', $user['id'])->delete();
+                    $inserted = $db->table('password_reset_tokens')->insert([
+                        'user_id' => $user['id'],
+                        'token_hash' => hash('sha256', $token),
+                        'expires_at' => date('Y-m-d H:i:s', $now + 3600),
+                        'requested_at' => $requestedAt,
+                    ]);
+                    if (! $inserted || $db->transStatus() === false) {
+                        throw new \RuntimeException('Unable to persist password reset token.');
+                    }
+                    $db->transCommit();
+
+                    $this->sendPasswordResetEmail($user, $token);
+                }
+            }
+        } catch (\Throwable $e) {
+            if ($db->transStatus() !== false) {
+                $db->transRollback();
+            }
+            log_message('error', 'Unable to process password reset request: {exception}', ['exception' => $e->getMessage()]);
+        }
+
+        session()->setFlashdata('success', $genericMessage);
+        return redirect()->to('/forgot-password');
     }
 
     public function resetPassword()
     {
-        return view('auth/reset_password');
+        $token = trim((string) $this->request->getGet('token'));
+        return view('auth/reset_password', [
+            'token' => $token,
+            'tokenValid' => $this->findValidPasswordResetToken($token) !== null,
+        ]);
     }
 
     public function processResetPassword()
     {
-        // Placeholder for password reset logic
+        $token = trim((string) $this->request->getPost('token'));
+        $password = (string) $this->request->getPost('password');
+        $confirmPassword = (string) $this->request->getPost('confirm_password');
+        $validation = service('validation');
+        $validation->setRules([
+            'password' => 'required|min_length[8]|max_length[255]',
+            'confirm_password' => 'required|matches[password]',
+        ]);
+
+        if (! $validation->run([
+            'password' => $password,
+            'confirm_password' => $confirmPassword,
+        ])) {
+            session()->setFlashdata('error', implode(' ', $validation->getErrors()));
+            return redirect()->to('/reset-password?token=' . rawurlencode($token));
+        }
+
+        $resetToken = $this->findValidPasswordResetToken($token);
+        if ($resetToken === null) {
+            session()->setFlashdata('error', 'Tautan reset tidak valid atau sudah kedaluwarsa. Minta tautan baru untuk melanjutkan.');
+            return redirect()->to('/forgot-password');
+        }
+
+        $db = db_connect();
+        try {
+            $db->transBegin();
+            $db->table('password_reset_tokens')
+                ->where('token_hash', hash('sha256', $token))
+                ->where('expires_at >', date('Y-m-d H:i:s'))
+                ->delete();
+            if ($db->affectedRows() !== 1) {
+                $db->transRollback();
+                session()->setFlashdata('error', 'Tautan reset sudah digunakan atau kedaluwarsa. Minta tautan baru untuk melanjutkan.');
+                return redirect()->to('/forgot-password');
+            }
+
+            $updated = $db->table('portal_users')
+                ->where('id', $resetToken['user_id'])
+                ->update([
+                    'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+            $db->table('password_reset_tokens')->where('user_id', $resetToken['user_id'])->delete();
+            if (! $updated || $db->transStatus() === false) {
+                throw new \RuntimeException('Unable to update account password.');
+            }
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Unable to reset account password: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Password gagal diperbarui karena terjadi kendala. Silakan coba kembali.');
+            return redirect()->to('/reset-password?token=' . rawurlencode($token));
+        }
+
+        session()->setFlashdata('success', 'Password berhasil diperbarui. Silakan masuk dengan password baru.');
         return redirect()->to('/login');
     }
 
@@ -122,5 +231,49 @@ class Auth extends BaseController
     {
         session()->destroy();
         return redirect()->to('/login');
+    }
+
+    private function findValidPasswordResetToken(string $token): ?array
+    {
+        if (! preg_match('/^[a-f0-9]{64}$/', $token)) {
+            return null;
+        }
+
+        $record = db_connect()->table('password_reset_tokens')
+            ->where('token_hash', hash('sha256', $token))
+            ->where('expires_at >', date('Y-m-d H:i:s'))
+            ->get()->getRowArray();
+
+        return $record ?: null;
+    }
+
+    private function sendPasswordResetEmail(array $user, string $token): void
+    {
+        try {
+            $email = service('email');
+            $emailConfig = config('Email');
+            $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
+            $email->setTo($user['email']);
+            $email->setSubject('Tautan untuk mengatur ulang password Seleksi RRI');
+            $email->setMessage(
+                "Yth. " . $user['fullname'] . ",\n\n"
+                . "Kami menerima permintaan untuk mengatur ulang password akun Seleksi Calon Dewan Direksi LPP RRI.\n"
+                . "Gunakan tautan berikut dalam 60 menit. Tautan hanya dapat digunakan satu kali:\n\n"
+                . base_url('reset-password?token=' . rawurlencode($token)) . "\n\n"
+                . "Jika Anda tidak meminta pengaturan ulang password, abaikan email ini.\n\n"
+                . "Salam,\nPanitia Seleksi LPP RRI"
+            );
+
+            if (! $email->send()) {
+                log_message('error', 'Password reset email delivery failed for account ID {userId}.', [
+                    'userId' => $user['id'],
+                ]);
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Password reset email delivery failed for account ID {userId}: {exception}', [
+                'userId' => $user['id'],
+                'exception' => $e->getMessage(),
+            ]);
+        }
     }
 }

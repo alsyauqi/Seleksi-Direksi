@@ -1,0 +1,1549 @@
+INFO - 2026-10-13 00:30:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:31:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:33:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:33:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-10-13 00:42:13 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+ERROR - 2026-10-13 00:42:13 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+INFO - 2026-10-13 00:52:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-10-13 00:52:22 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:186
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php(186): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'seleksi_rri', 3306, '', 0)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(377): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(17): App\Controllers\Candidate->buildDocumentList()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Candidate->index()
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(377): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(17): App\Controllers\Candidate->buildDocumentList()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Candidate->index()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#12 {main}
+CRITICAL - 2026-10-13 00:52:22 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: candidate]
+in SYSTEMPATH\Database\BaseConnection.php on line 457.
+ 1 SYSTEMPATH\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `candidate_documents`
+WHERE `candidate_id` = :candidate_id:', [...], false)
+ 3 APPPATH\Controllers\Candidate.php(377): CodeIgniter\Database\BaseBuilder->get()
+ 4 APPPATH\Controllers\Candidate.php(17): App\Controllers\Candidate->buildDocumentList()
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->index()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 00:52:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:52:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:52:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:52:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 00:52:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:31:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:33:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:34:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:38:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:38:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:38:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:45:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:47:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:48:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:52:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:52:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:52:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:52:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:52:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:53:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:53:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:54:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 01:54:27 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(14): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\5\\.d9236168c5f16fe46eab1e117a7792dd.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(5, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 01:54:27 --> [DEPRECATED] Implicit conversion from float 701.62 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\5\\.d9236168c5f16fe46eab1e117a7792dd.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(5, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 01:54:27 --> [DEPRECATED] Implicit conversion from float 676.06 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\5\\.d9236168c5f16fe46eab1e117a7792dd.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(5, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 01:54:27 --> [DEPRECATED] Implicit conversion from float 650.38 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\5\\.d9236168c5f16fe46eab1e117a7792dd.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(5, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 01:54:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:54:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:54:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:59:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:59:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 01:59:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:00:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 02:02:37 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(14): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.1eb110e58403ab39238028ef1cff0bd2.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 02:02:37 --> [DEPRECATED] Implicit conversion from float 701.62 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.1eb110e58403ab39238028ef1cff0bd2.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 02:02:37 --> [DEPRECATED] Implicit conversion from float 676.06 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.1eb110e58403ab39238028ef1cff0bd2.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 02:02:37 --> [DEPRECATED] Implicit conversion from float 650.38 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 86.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(24): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 2)
+ 2 APPPATH\Controllers\Candidate.php(437): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.1eb110e58403ab39238028ef1cff0bd2.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(324): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 02:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:02:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:31:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:36:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:36:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:36:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:36:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:36:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:39:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:39:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:39:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:39:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 02:39:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-10-13 03:15:10 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+ERROR - 2026-10-13 03:15:10 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+INFO - 2026-10-13 04:41:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:41:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:42:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:42:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:48:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:48:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:49:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:54:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:54:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:55:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:56:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:57:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:57:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:57:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:57:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 04:57:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:03:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:03:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:21:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:21:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:21:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:21:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:21:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:22:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:23:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:34:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:35:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:36:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:38:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:38:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:38:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:39:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:39:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:39:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:39:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:41:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:41:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:41:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:42:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:44:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:47:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:47:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:47:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:47:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:47:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:48:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:53:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-10-13 05:54:21 --> ErrorException: Undefined array key "opcache.enable"
+[Method: CLI, Route: phpini:check]
+in SYSTEMPATH\Security\CheckPhpIni.php on line 145.
+ 1 SYSTEMPATH\Security\CheckPhpIni.php(145): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "opcache.enable"', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\system\\Security\\CheckPhpIni.php', 145)
+ 2 SYSTEMPATH\Security\CheckPhpIni.php(34): CodeIgniter\Security\CheckPhpIni::checkIni()
+ 3 SYSTEMPATH\Commands\Utilities\PhpIniCheck.php(73): CodeIgniter\Security\CheckPhpIni::run()
+ 4 SYSTEMPATH\CLI\Commands.php(70): CodeIgniter\Commands\Utilities\PhpIniCheck->run([])
+ 5 SYSTEMPATH\CLI\Console.php(48): CodeIgniter\CLI\Commands->run('phpini:check', [])
+ 6 SYSTEMPATH\Boot.php(338): CodeIgniter\CLI\Console->run()
+ 7 SYSTEMPATH\Boot.php(104): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 8 ROOTPATH\spark(84): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:54:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-10-13 05:54:54 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+ERROR - 2026-10-13 05:54:54 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:55:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-10-13 05:56:15 --> ErrorException: Undefined array key "opcache.enable"
+[Method: CLI, Route: phpini:check]
+in SYSTEMPATH\Security\CheckPhpIni.php on line 145.
+ 1 SYSTEMPATH\Security\CheckPhpIni.php(145): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "opcache.enable"', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\system\\Security\\CheckPhpIni.php', 145)
+ 2 SYSTEMPATH\Security\CheckPhpIni.php(34): CodeIgniter\Security\CheckPhpIni::checkIni()
+ 3 SYSTEMPATH\Commands\Utilities\PhpIniCheck.php(73): CodeIgniter\Security\CheckPhpIni::run()
+ 4 SYSTEMPATH\CLI\Commands.php(70): CodeIgniter\Commands\Utilities\PhpIniCheck->run([])
+ 5 SYSTEMPATH\CLI\Console.php(48): CodeIgniter\CLI\Commands->run('phpini:check', [])
+ 6 SYSTEMPATH\Boot.php(338): CodeIgniter\CLI\Console->run()
+ 7 SYSTEMPATH\Boot.php(104): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 8 ROOTPATH\spark(84): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+INFO - 2026-10-13 05:56:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 05:56:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:01:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:01:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:02:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:03:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:03:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:03:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:03:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:03:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:04:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:05:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:06:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:07:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:07:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 06:07:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:25:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:26:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:27:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:28:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:28:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:28:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:29:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:47:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:49:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:50:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:50:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:50:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:50:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:52:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:53:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:53:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:53:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:53:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:53:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:54:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:54:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:55:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:55:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:55:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:58:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 07:58:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:09:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:11:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:11:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:11:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:11:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:12:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:12:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:12:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:12:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:12:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:13:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:13:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:13:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:13:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:13:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:17:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:17:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:20:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:20:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:20:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:23:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:23:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:25:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:25:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:27:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:30:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:30:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:30:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:31:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:33:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:33:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:33:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 08:45:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:01:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:01:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:01:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:01:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:02:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:02:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-10-13 09:07:25 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+ERROR - 2026-10-13 09:07:25 --> Error connecting to the database: Error: Class "SQLite3" not found in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:90
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\SQLite3\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php(60): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(82): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php(58): ExampleDatabaseTest->loadDependencies()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php(251): ExampleDatabaseTest->setUpDatabase()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2181): CodeIgniter\Test\CIUnitTestCase->setUp()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(2091): PHPUnit\Framework\TestCase->invokeHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMetho...', 'beforeTestMetho...', 'beforeTestMetho...')
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(678): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods(Array, Object(PHPUnit\Event\DispatchingEmitter))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(ExampleDatabaseTest))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#13 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#14 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#15 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#16 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\vendor\bin\phpunit(122): include('C:\\Users\\Ali Sy...')
+#17 {main}
+INFO - 2026-10-13 09:18:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 09:28:48 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:28:57 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+11 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+12 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+13 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:29:28 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+INFO - 2026-10-13 09:29:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:29:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:29:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:29:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:30:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 09:30:02 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.165b84701711465ba8b2c4f92729ac06.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 09:30:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:30:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 09:41:13 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_calibri.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingCalibriFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:41:22 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_calibri.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingCalibriFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+11 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+12 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+13 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:47:45 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+INFO - 2026-10-13 09:48:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 09:48:15 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(16): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.c534ccf1cf539e18fbc95973a24af215.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 09:48:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 09:48:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(43): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 614.02 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 588.31 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 562.63 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 537.07 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 511.39 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 485.71 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 460.15 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 434.45 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 408.89 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:57:58 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(43): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+12 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 614.02 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 588.31 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 562.63 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 537.07 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 511.39 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 485.71 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 460.15 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 434.45 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 408.89 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+WARNING - 2026-10-13 09:58:37 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(89): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 3 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 8 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+10 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+11 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+INFO - 2026-10-13 10:13:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:14:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(43): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 614.02 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 588.31 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 562.63 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 537.07 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 511.39 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 485.71 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 460.15 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 434.45 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 408.89 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:14:07 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.180b1f8b95bd46ef855ef1df82cf779e.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 10:14:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:14:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:22:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(43): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 112.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 614.02 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 588.31 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 562.63 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 537.07 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 511.39 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 485.71 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 460.15 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 434.45 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 408.89 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 383.21 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 138.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+WARNING - 2026-10-13 10:22:05 --> [DEPRECATED] Implicit conversion from float 229.34 to int loses precision in APPPATH\Libraries\CandidateDrhPdfGenerator.php on line 139.
+ 1 APPPATH\Libraries\CandidateDrhPdfGenerator.php(57): App\Libraries\CandidateDrhPdfGenerator->drawPageLayout(Object(TCPDF), 1)
+ 2 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.f7f6d0d69a046dede28ece3fb7eca7bb.tmp.pdf')
+ 3 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 10:22:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:22:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 10:31:27 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(45): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(90): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+WARNING - 2026-10-13 10:34:30 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(45): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateDrhPdfGeneratorTest.php(90): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_drh_arial.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateDrhPdfGeneratorTest->testGenerateCreatesValidPdfUsingArialFont()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateDrhPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+11 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+INFO - 2026-10-13 10:36:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:36:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-13 10:36:11 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(45): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(618): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.7e4b1b4bee698664aea8623058bd16b4.tmp.pdf')
+ 4 APPPATH\Controllers\Candidate.php(406): App\Controllers\Candidate->saveGeneratedDrhDocument(2, [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-13 10:36:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-13 10:36:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

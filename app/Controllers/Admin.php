@@ -25,19 +25,29 @@ class Admin extends BaseController
         }
 
         $candidates = [];
+        $totalPending = 0;
+        $totalRevisions = 0;
+        $totalUploaded = 0;
         foreach ($users as $user) {
-            $docs = $documentsByCandidate[(int) $user['id']] ?? [];
+            $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''));
+            $applicableKeys = array_fill_keys(array_keys($catalog), true);
+            $docs = array_intersect_key($documentsByCandidate[(int) $user['id']] ?? [], $applicableKeys);
             $uploaded = count($docs);
             $revisions = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'revision'));
             $pending = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'pending'));
+            $totalUploaded += count(array_filter($docs, static fn ($doc) => $doc['review_status'] !== 'revision'));
+            $totalRevisions += $revisions;
+            $totalPending += $pending;
             $candidates[] = [
                 'id' => (int) $user['id'],
                 'nik' => $user['nik'],
                 'fullname' => $user['fullname'],
                 'email' => $user['email'],
+                'position' => (string) ($user['applied_position'] ?? ''),
                 'created_at' => $user['created_at'],
                 'uploaded_count' => $uploaded,
-                'progress' => (int) round(($uploaded / count(CandidateDocumentCatalog::all())) * 100),
+                'document_total' => count($catalog),
+                'progress' => count($catalog) ? (int) round(($uploaded / count($catalog)) * 100) : 0,
                 'revision_count' => $revisions,
                 'pending_count' => $pending,
             ];
@@ -53,12 +63,15 @@ class Admin extends BaseController
         }
 
         $selectedDocuments = [];
+        $drhData = [];
+        $documentTotal = $selected ? count(CandidateDocumentCatalog::forPosition($selected['position'])) : count(CandidateDocumentCatalog::all());
         if ($selected) {
-            foreach (CandidateDocumentCatalog::all() as $key => $definition) {
+            foreach (CandidateDocumentCatalog::forPosition($selected['position']) as $key => $definition) {
                 $record = $documentsByCandidate[$selectedId][$key] ?? null;
                 $selectedDocuments[] = [
                     'id' => $key,
                     'name' => $definition['name'],
+                    'group' => $definition['group'],
                     'uploaded' => $record !== null,
                     'filename' => $record['original_name'] ?? null,
                     'review_status' => $record['review_status'] ?? 'not_uploaded',
@@ -67,17 +80,27 @@ class Admin extends BaseController
                     'view_url' => $record ? base_url('admin/view-upload/' . $selectedId . '/' . $key) : null,
                 ];
             }
+
+            $profile = $db->table('candidate_profile_data')
+                ->where('candidate_id', $selectedId)
+                ->get()->getRowArray();
+            if ($profile) {
+                $decodedProfile = json_decode($profile['drh_data'], true);
+                $drhData = is_array($decodedProfile) ? $decodedProfile : [];
+            }
         }
 
         return view('admin/dashboard', [
             'candidates' => $candidates,
             'selected' => $selected,
             'selectedDocuments' => $selectedDocuments,
+            'drhData' => $drhData,
+            'documentTotal' => $documentTotal,
             'totals' => [
                 'candidates' => count($candidates),
-                'uploaded' => count(array_filter($allDocuments, static fn ($doc) => $doc['review_status'] !== 'revision')),
-                'revision' => count(array_filter($allDocuments, static fn ($doc) => $doc['review_status'] === 'revision')),
-                'pending' => count(array_filter($allDocuments, static fn ($doc) => $doc['review_status'] === 'pending')),
+                'uploaded' => $totalUploaded,
+                'revision' => $totalRevisions,
+                'pending' => $totalPending,
             ],
         ]);
     }
@@ -92,22 +115,33 @@ class Admin extends BaseController
         $documentKey = (int) $this->request->getPost('document_key');
         $action = (string) $this->request->getPost('action');
         $note = trim((string) $this->request->getPost('review_note'));
-        $catalog = CandidateDocumentCatalog::all();
+        $returnTab = (string) $this->request->getPost('return_tab');
+        if (! in_array($returnTab, ['personal', 'drh', 'required'], true)) {
+            $returnTab = 'personal';
+        }
+        $returnUrl = '/admin?candidate=' . $candidateId . '#admin-' . $returnTab;
+        $db = db_connect();
+        $candidate = $db->table('portal_users')
+            ->where('id', $candidateId)
+            ->where('role', 'candidate')
+            ->get()->getRowArray();
+        $catalog = $candidate
+            ? CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''))
+            : [];
 
         if (! isset($catalog[$documentKey]) || ! in_array($action, ['approved', 'revision'], true)
             || ($action === 'revision' && $note === '')) {
-            session()->setFlashdata('error', 'Keputusan review tidak valid. Permintaan revisi wajib disertai alasan.');
-            return redirect()->to('/admin?candidate=' . $candidateId);
+            session()->setFlashdata('error', 'Keputusan review tidak valid. Dokumen Tidak Memenuhi Syarat wajib disertai alasan.');
+            return redirect()->to($returnUrl);
         }
 
-        $db = db_connect();
         $document = $db->table('candidate_documents')
             ->where('candidate_id', $candidateId)
             ->where('document_key', $documentKey)
             ->get()->getRowArray();
         if (! $document) {
             session()->setFlashdata('error', 'Dokumen tidak ditemukan atau belum diunggah.');
-            return redirect()->to('/admin?candidate=' . $candidateId);
+            return redirect()->to($returnUrl);
         }
 
         $updated = $db->table('candidate_documents')->where('id', $document['id'])->update([
@@ -121,18 +155,19 @@ class Admin extends BaseController
                 'documentKey' => $documentKey,
             ]);
             session()->setFlashdata('error', 'Hasil review gagal disimpan. Silakan coba lagi.');
-            return redirect()->to('/admin?candidate=' . $candidateId);
+            return redirect()->to($returnUrl);
         }
 
         if ($action === 'revision') {
-            $candidate = $db->table('portal_users')->where('id', $candidateId)->get()->getRowArray();
             if ($candidate) {
                 $this->sendRevisionEmail($candidate, $catalog[$documentKey]['name'], $note);
             }
         }
 
-        session()->setFlashdata('success', $action === 'approved' ? 'Dokumen ditandai valid.' : 'Permintaan revisi telah dikirim kepada kandidat.');
-        return redirect()->to('/admin?candidate=' . $candidateId);
+        session()->setFlashdata('success', $action === 'approved'
+            ? 'Dokumen ditandai Memenuhi Syarat.'
+            : 'Dokumen ditandai Tidak Memenuhi Syarat dan catatan telah dikirim kepada kandidat.');
+        return redirect()->to($returnUrl);
     }
 
     public function viewCandidateDocument(int $candidateId, int $documentKey)
@@ -188,10 +223,10 @@ class Admin extends BaseController
             $emailConfig = config('Email');
             $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
             $email->setTo($candidate['email']);
-            $email->setSubject('Perlu perbaikan dokumen seleksi');
+            $email->setSubject('Status dokumen seleksi: Tidak Memenuhi Syarat');
             $email->setMessage(
                 "Yth. " . $candidate['fullname'] . ",\n\n"
-                . "Dokumen \"" . $documentName . "\" perlu diperbaiki sebelum dapat dinyatakan valid.\n\n"
+                . "Dokumen \"" . $documentName . "\" berstatus Tidak Memenuhi Syarat setelah diverifikasi admin dan perlu diperbaiki.\n\n"
                 . "Catatan admin: " . $note . "\n\n"
                 . "Silakan masuk ke dashboard kandidat dan unggah kembali dokumen tersebut.\n\n"
                 . "Salam hangat,\nPanitia Seleksi LPP RRI"
