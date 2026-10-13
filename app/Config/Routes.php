@@ -31,7 +31,6 @@ $routes->group('candidate', static function ($routes) {
     $routes->post('documents', 'Candidate::processDocuments');
     $routes->post('drh/draft', 'Candidate::saveDrhDraft');
     $routes->post('drh', 'Candidate::saveDrh');
-    $routes->post('registration-form', 'Candidate::saveRegistrationForm');
 });
 
 // Admin Routes

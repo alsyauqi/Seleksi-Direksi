@@ -36,24 +36,10 @@ class Candidate extends BaseController
             $drhSavedAt = $profile['updated_at'];
         }
         $drhData = $this->migrateBirthPlaceData($drhData, $birthPlaceRegions);
-        $registrationRecord = db_connect()->table('candidate_registration_forms')
-            ->where('candidate_id', (int) session()->get('user_id'))
-            ->get()->getRowArray();
-        $registrationData = [];
-        if ($registrationRecord) {
-            $decodedRegistration = json_decode($registrationRecord['form_data'], true);
-            $registrationData = is_array($decodedRegistration) ? $decodedRegistration : [];
-        }
         return view('candidate/dashboard', [
             'documents' => $documents,
             'drhData' => $drhData,
             'drhSavedAt' => $drhSavedAt,
-            'registrationData' => $registrationData !== []
-                ? $registrationData
-                : $this->registrationFormDefaults($drhData),
-            'registrationSavedAt' => $registrationRecord['updated_at'] ?? null,
-            'registrationSchema' => $this->registrationFormSchema(),
-            'positions' => CandidatePosition::all(),
             'drhSchema' => $this->drhSchema(CandidatePosition::requiresNip($applicationPosition)),
             'nipRequired' => CandidatePosition::requiresNip($applicationPosition),
             'birthPlaceRegions' => $birthPlaceRegions,
@@ -74,12 +60,28 @@ class Candidate extends BaseController
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
-        if ($this->hasCandidatePosition()) {
-            return redirect()->to('/candidate');
+
+        $candidateId = (int) session()->get('user_id');
+        $hasPosition = $this->hasCandidatePosition();
+        $registrationRecord = db_connect()->table('candidate_registration_forms')
+            ->where('candidate_id', $candidateId)
+            ->get()->getRowArray();
+        $registrationData = $registrationRecord ? json_decode($registrationRecord['form_data'], true) : null;
+        if (! is_array($registrationData)) {
+            $profile = db_connect()->table('candidate_profile_data')
+                ->where('candidate_id', $candidateId)
+                ->get()->getRowArray();
+            $drhData = $profile ? json_decode($profile['drh_data'], true) : [];
+            $registrationData = $this->registrationFormDefaults(is_array($drhData) ? $drhData : []);
         }
 
         return view('candidate/select_position', [
             'positions' => CandidatePosition::all(),
+            'appliedPosition' => $hasPosition ? (string) session()->get('applied_position') : '',
+            'isEdit' => $hasPosition,
+            'registrationData' => $registrationData,
+            'registrationSavedAt' => $registrationRecord['updated_at'] ?? null,
+            'registrationSchema' => $this->registrationFormSchema(),
         ]);
     }
 
@@ -88,39 +90,77 @@ class Candidate extends BaseController
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
-        if ($this->hasCandidatePosition()) {
-            return redirect()->to('/candidate');
-        }
 
-        $position = trim((string) $this->request->getPost('applied_position'));
+        $candidateId = (int) session()->get('user_id');
+        $hadPosition = $this->hasCandidatePosition();
+        $position = $hadPosition
+            ? (string) session()->get('applied_position')
+            : trim((string) $this->request->getPost('applied_position'));
         if (! CandidatePosition::isValid($position)) {
             session()->setFlashdata('error', 'Pilih jabatan yang tersedia untuk melanjutkan.');
             return redirect()->to('/candidate/position')->withInput();
         }
 
-        $candidateId = (int) session()->get('user_id');
+        $submitted = $this->request->getPost('registration');
+        [$clean, $error] = $this->validateRegistrationForm(is_array($submitted) ? $submitted : []);
+        if ($error !== null) {
+            session()->setFlashdata('error', $error);
+            return redirect()->to('/candidate/position')->withInput();
+        }
+
+        $now = date('Y-m-d H:i:s');
+        $clean['position'] = $position;
+        $clean['signed_at'] = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
+        $record = [
+            'candidate_id' => $candidateId,
+            'form_data' => json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            'updated_at' => $now,
+        ];
+
         $db = db_connect();
         try {
-            $saved = $db->table('portal_users')
-                ->where('id', $candidateId)
-                ->where('role', 'candidate')
-                ->update([
-                    'applied_position' => $position,
-                    'updated_at' => date('Y-m-d H:i:s'),
-                ]);
-            if (! $saved) {
-                throw new \RuntimeException('Database rejected candidate position.');
+            $db->transException(true)->transStart();
+            if (! $hadPosition) {
+                $db->table('portal_users')
+                    ->where('id', $candidateId)
+                    ->where('role', 'candidate')
+                    ->update(['applied_position' => $position, 'updated_at' => $now]);
             }
+            $existing = $db->table('candidate_registration_forms')
+                ->where('candidate_id', $candidateId)
+                ->countAllResults();
+            if ($existing) {
+                $db->table('candidate_registration_forms')->where('candidate_id', $candidateId)->update($record);
+            } else {
+                $db->table('candidate_registration_forms')->insert($record);
+            }
+            $db->transComplete();
         } catch (\Throwable $e) {
-            log_message('error', 'Unable to save candidate position: {exception}', ['exception' => $e->getMessage()]);
-            session()->setFlashdata('error', 'Pilihan jabatan gagal disimpan. Silakan coba kembali.');
+            log_message('error', 'Unable to save candidate registration: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Data pendaftaran gagal disimpan. Silakan coba kembali.');
             return redirect()->to('/candidate/position')->withInput();
         }
 
         session()->set('applied_position', $position);
-        session()->setFlashdata('success', 'Pilihan jabatan berhasil disimpan.');
 
-        return redirect()->to('/candidate');
+        try {
+            $this->saveGeneratedDocument(
+                $candidateId,
+                CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY,
+                'Form Pendaftaran Terisi Otomatis.pdf',
+                static fn (string $path) => (new CandidateRegistrationPdfGenerator())->generate($clean, $path)
+            );
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to generate candidate registration form PDF: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Data pendaftaran tersimpan, tetapi PDF Form Pendaftaran gagal dibuat. Buka kembali Form Pendaftaran lalu simpan ulang.');
+            return redirect()->to('/candidate#required');
+        }
+
+        session()->setFlashdata('success', $hadPosition
+            ? 'Form Pendaftaran berhasil diperbarui. PDF pada Dokumen Wajib nomor 8 sudah diperbarui.'
+            : 'Pendaftaran berhasil disimpan. PDF Form Pendaftaran terisi otomatis pada Dokumen Wajib nomor 8.');
+
+        return redirect()->to($hadPosition ? '/candidate#required' : '/candidate');
     }
 
     public function documents()
@@ -522,98 +562,6 @@ class Candidate extends BaseController
         ]);
     }
 
-    public function saveRegistrationForm()
-    {
-        if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
-        }
-        if (! $this->hasCandidatePosition()) {
-            return redirect()->to('/candidate/position');
-        }
-
-        $submitted = $this->request->getPost('registration');
-        if (! is_array($submitted)) {
-            session()->setFlashdata('error', 'Data Form Pendaftaran tidak valid.');
-            return redirect()->to('/candidate#registration');
-        }
-
-        $clean = [];
-        $error = null;
-        foreach ($this->registrationFormSchema() as $field) {
-            $value = $submitted[$field['key']] ?? '';
-            $value = is_scalar($value) ? trim((string) $value) : '';
-            $value = mb_substr($value, 0, $field['type'] === 'textarea' ? 2000 : 255);
-            $clean[$field['key']] = $value;
-            if ($error !== null) {
-                continue;
-            }
-
-            if ($value === '') {
-                if ($field['required'] ?? true) {
-                    $error = $field['label'] . ' wajib diisi.';
-                }
-                continue;
-            }
-            if ($field['type'] === 'select' && ! in_array($value, $field['options'], true)) {
-                $error = $field['label'] . ' tidak valid.';
-            } elseif ($field['type'] === 'email' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
-                $error = 'Format ' . $field['label'] . ' tidak valid.';
-            } elseif ($field['type'] === 'date' && $this->ageFromBirthDate($value) === '') {
-                $error = $field['label'] . ' tidak valid.';
-            } elseif ($field['key'] === 'npwp' && ! preg_match('/^(\d{15}|\d{16})$/', preg_replace('/[\s.\-]/', '', $value))) {
-                $error = 'NPWP harus terdiri dari 15 atau 16 digit angka.';
-            }
-        }
-
-        if ($error !== null) {
-            session()->setFlashdata('error', $error);
-            return redirect()->to('/candidate#registration')->withInput();
-        }
-
-        $candidateId = (int) session()->get('user_id');
-        $clean['position'] = (string) session()->get('applied_position');
-        $clean['signed_at'] = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
-
-        $db = db_connect();
-        $record = [
-            'candidate_id' => $candidateId,
-            'form_data' => json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-            'updated_at' => date('Y-m-d H:i:s'),
-        ];
-        $existing = $db->table('candidate_registration_forms')
-            ->where('candidate_id', $candidateId)
-            ->get()->getRowArray();
-
-        try {
-            $saved = $existing
-                ? $db->table('candidate_registration_forms')->where('candidate_id', $candidateId)->update($record)
-                : $db->table('candidate_registration_forms')->insert($record);
-            if (! $saved) {
-                throw new \RuntimeException('Database rejected registration form data.');
-            }
-        } catch (\Throwable $e) {
-            log_message('error', 'Unable to save candidate registration form: {exception}', ['exception' => $e->getMessage()]);
-            session()->setFlashdata('error', 'Form Pendaftaran gagal disimpan. Silakan coba kembali.');
-            return redirect()->to('/candidate#registration')->withInput();
-        }
-
-        try {
-            $this->saveGeneratedDocument(
-                $candidateId,
-                CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY,
-                'Form Pendaftaran Terisi Otomatis.pdf',
-                static fn (string $path) => (new CandidateRegistrationPdfGenerator())->generate($clean, $path)
-            );
-        } catch (\Throwable $e) {
-            log_message('error', 'Unable to generate candidate registration form PDF: {exception}', ['exception' => $e->getMessage()]);
-            session()->setFlashdata('error', 'Form Pendaftaran tersimpan, tetapi PDF gagal dibuat. Silakan simpan kembali atau hubungi admin.');
-            return redirect()->to('/candidate#registration');
-        }
-
-        session()->setFlashdata('success', 'Form Pendaftaran berhasil disimpan dan PDF terisi otomatis pada Dokumen Wajib nomor 8.');
-        return redirect()->to('/candidate#registration');
-    }
-
     public function viewUploadedDocument(int $documentKey)
     {
         if (! $this->requireCandidate()) {
@@ -985,6 +933,42 @@ class Candidate extends BaseController
             ['key' => 'email', 'label' => 'Email', 'type' => 'email'],
             ['key' => 'sign_city', 'label' => 'Kota tempat penandatanganan', 'type' => 'text'],
         ];
+    }
+
+    /**
+     * @return array{0: array<string, string>, 1: string|null}
+     */
+    protected function validateRegistrationForm(array $submitted): array
+    {
+        $clean = [];
+        $error = null;
+        foreach ($this->registrationFormSchema() as $field) {
+            $value = $submitted[$field['key']] ?? '';
+            $value = is_scalar($value) ? trim((string) $value) : '';
+            $value = mb_substr($value, 0, $field['type'] === 'textarea' ? 2000 : 255);
+            $clean[$field['key']] = $value;
+            if ($error !== null) {
+                continue;
+            }
+
+            if ($value === '') {
+                if ($field['required'] ?? true) {
+                    $error = $field['label'] . ' wajib diisi.';
+                }
+                continue;
+            }
+            if ($field['type'] === 'select' && ! in_array($value, $field['options'], true)) {
+                $error = $field['label'] . ' tidak valid.';
+            } elseif ($field['type'] === 'email' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+                $error = 'Format ' . $field['label'] . ' tidak valid.';
+            } elseif ($field['type'] === 'date' && $this->ageFromBirthDate($value) === '') {
+                $error = $field['label'] . ' tidak valid.';
+            } elseif ($field['key'] === 'npwp' && ! preg_match('/^(\d{15}|\d{16})$/', preg_replace('/[\s.\-]/', '', $value))) {
+                $error = 'NPWP harus terdiri dari 15 atau 16 digit angka.';
+            }
+        }
+
+        return [$clean, $error];
     }
 
     protected function registrationFormDefaults(array $drhData): array
