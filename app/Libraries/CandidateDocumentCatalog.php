@@ -4,6 +4,7 @@ namespace App\Libraries;
 
 class CandidateDocumentCatalog
 {
+    public const REGISTRATION_FORM_DOCUMENT_KEY = 7;
     public const DRH_DOCUMENT_KEY = 8;
 
     public static function all(): array

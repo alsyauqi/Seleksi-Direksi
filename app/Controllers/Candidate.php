@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Libraries\CandidateDocumentCatalog;
 use App\Libraries\CandidateDrhPdfGenerator;
 use App\Libraries\CandidatePosition;
+use App\Libraries\CandidateRegistrationPdfGenerator;
 use CodeIgniter\Config\Services;
 
 class Candidate extends BaseController
@@ -35,10 +36,24 @@ class Candidate extends BaseController
             $drhSavedAt = $profile['updated_at'];
         }
         $drhData = $this->migrateBirthPlaceData($drhData, $birthPlaceRegions);
+        $registrationRecord = db_connect()->table('candidate_registration_forms')
+            ->where('candidate_id', (int) session()->get('user_id'))
+            ->get()->getRowArray();
+        $registrationData = [];
+        if ($registrationRecord) {
+            $decodedRegistration = json_decode($registrationRecord['form_data'], true);
+            $registrationData = is_array($decodedRegistration) ? $decodedRegistration : [];
+        }
         return view('candidate/dashboard', [
             'documents' => $documents,
             'drhData' => $drhData,
             'drhSavedAt' => $drhSavedAt,
+            'registrationData' => $registrationData !== []
+                ? $registrationData
+                : $this->registrationFormDefaults($drhData),
+            'registrationSavedAt' => $registrationRecord['updated_at'] ?? null,
+            'registrationSchema' => $this->registrationFormSchema(),
+            'positions' => CandidatePosition::all(),
             'drhSchema' => $this->drhSchema(CandidatePosition::requiresNip($applicationPosition)),
             'nipRequired' => CandidatePosition::requiresNip($applicationPosition),
             'birthPlaceRegions' => $birthPlaceRegions,
@@ -403,7 +418,12 @@ class Candidate extends BaseController
         }
 
         try {
-            $this->saveGeneratedDrhDocument($candidateId, $clean);
+            $this->saveGeneratedDocument(
+                $candidateId,
+                CandidateDocumentCatalog::DRH_DOCUMENT_KEY,
+                'Daftar Riwayat Hidup Terisi Otomatis.pdf',
+                static fn (string $path) => (new CandidateDrhPdfGenerator())->generate($clean, $path)
+            );
         } catch (\Throwable $e) {
             log_message('error', 'Unable to generate candidate DRH PDF: {exception}', ['exception' => $e->getMessage()]);
             session()->setFlashdata('error', 'Data DRH tersimpan, tetapi PDF Daftar Riwayat Hidup gagal dibuat. Silakan simpan kembali atau hubungi admin.');
@@ -502,6 +522,98 @@ class Candidate extends BaseController
         ]);
     }
 
+    public function saveRegistrationForm()
+    {
+        if (! $this->requireCandidate()) {
+            return redirect()->to('/login');
+        }
+        if (! $this->hasCandidatePosition()) {
+            return redirect()->to('/candidate/position');
+        }
+
+        $submitted = $this->request->getPost('registration');
+        if (! is_array($submitted)) {
+            session()->setFlashdata('error', 'Data Form Pendaftaran tidak valid.');
+            return redirect()->to('/candidate#registration');
+        }
+
+        $clean = [];
+        $error = null;
+        foreach ($this->registrationFormSchema() as $field) {
+            $value = $submitted[$field['key']] ?? '';
+            $value = is_scalar($value) ? trim((string) $value) : '';
+            $value = mb_substr($value, 0, $field['type'] === 'textarea' ? 2000 : 255);
+            $clean[$field['key']] = $value;
+            if ($error !== null) {
+                continue;
+            }
+
+            if ($value === '') {
+                if ($field['required'] ?? true) {
+                    $error = $field['label'] . ' wajib diisi.';
+                }
+                continue;
+            }
+            if ($field['type'] === 'select' && ! in_array($value, $field['options'], true)) {
+                $error = $field['label'] . ' tidak valid.';
+            } elseif ($field['type'] === 'email' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+                $error = 'Format ' . $field['label'] . ' tidak valid.';
+            } elseif ($field['type'] === 'date' && $this->ageFromBirthDate($value) === '') {
+                $error = $field['label'] . ' tidak valid.';
+            } elseif ($field['key'] === 'npwp' && ! preg_match('/^(\d{15}|\d{16})$/', preg_replace('/[\s.\-]/', '', $value))) {
+                $error = 'NPWP harus terdiri dari 15 atau 16 digit angka.';
+            }
+        }
+
+        if ($error !== null) {
+            session()->setFlashdata('error', $error);
+            return redirect()->to('/candidate#registration')->withInput();
+        }
+
+        $candidateId = (int) session()->get('user_id');
+        $clean['position'] = (string) session()->get('applied_position');
+        $clean['signed_at'] = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
+
+        $db = db_connect();
+        $record = [
+            'candidate_id' => $candidateId,
+            'form_data' => json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            'updated_at' => date('Y-m-d H:i:s'),
+        ];
+        $existing = $db->table('candidate_registration_forms')
+            ->where('candidate_id', $candidateId)
+            ->get()->getRowArray();
+
+        try {
+            $saved = $existing
+                ? $db->table('candidate_registration_forms')->where('candidate_id', $candidateId)->update($record)
+                : $db->table('candidate_registration_forms')->insert($record);
+            if (! $saved) {
+                throw new \RuntimeException('Database rejected registration form data.');
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to save candidate registration form: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Form Pendaftaran gagal disimpan. Silakan coba kembali.');
+            return redirect()->to('/candidate#registration')->withInput();
+        }
+
+        try {
+            $this->saveGeneratedDocument(
+                $candidateId,
+                CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY,
+                'Form Pendaftaran Terisi Otomatis.pdf',
+                static fn (string $path) => (new CandidateRegistrationPdfGenerator())->generate($clean, $path)
+            );
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to generate candidate registration form PDF: {exception}', ['exception' => $e->getMessage()]);
+            session()->setFlashdata('error', 'Form Pendaftaran tersimpan, tetapi PDF gagal dibuat. Silakan simpan kembali atau hubungi admin.');
+            return redirect()->to('/candidate#registration');
+        }
+
+        session()->setFlashdata('success', 'Form Pendaftaran berhasil disimpan dan PDF terisi otomatis pada Dokumen Wajib nomor 8.');
+        return redirect()->to('/candidate#registration');
+    }
+
     public function viewUploadedDocument(int $documentKey)
     {
         if (! $this->requireCandidate()) {
@@ -526,6 +638,16 @@ class Candidate extends BaseController
 
     public function downloadDrhPdf()
     {
+        return $this->downloadGeneratedDocument(CandidateDocumentCatalog::DRH_DOCUMENT_KEY);
+    }
+
+    public function downloadRegistrationFormPdf()
+    {
+        return $this->downloadGeneratedDocument(CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY);
+    }
+
+    protected function downloadGeneratedDocument(int $documentKey)
+    {
         if (! $this->requireCandidate()) {
             return redirect()->to('/login');
         }
@@ -536,7 +658,7 @@ class Candidate extends BaseController
         $candidateId = (int) session()->get('user_id');
         $document = db_connect()->table('candidate_documents')
             ->where('candidate_id', $candidateId)
-            ->where('document_key', CandidateDocumentCatalog::DRH_DOCUMENT_KEY)
+            ->where('document_key', $documentKey)
             ->get()->getRowArray();
         if (! $document) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
@@ -559,16 +681,21 @@ class Candidate extends BaseController
         $documents = [];
         foreach (CandidateDocumentCatalog::forPosition($position) as $documentKey => $definition) {
             $upload = $stored[$documentKey] ?? null;
-            $isGeneratedDrh = $documentKey === CandidateDocumentCatalog::DRH_DOCUMENT_KEY
-                && str_starts_with((string) ($upload['original_name'] ?? ''), 'Daftar Riwayat Hidup Terisi');
+            $generatedDownloads = [
+                CandidateDocumentCatalog::DRH_DOCUMENT_KEY => ['Daftar Riwayat Hidup Terisi', 'candidate/download-drh'],
+                CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY => ['Form Pendaftaran Terisi', 'candidate/download-registration-form'],
+            ];
+            $generatedDownload = $generatedDownloads[$documentKey] ?? null;
+            $isGenerated = $generatedDownload !== null
+                && str_starts_with((string) ($upload['original_name'] ?? ''), $generatedDownload[0]);
             $documents[] = [
                 'id' => $documentKey,
                 'name' => $definition['name'],
                 'file' => $definition['file'],
-                'download_url' => $isGeneratedDrh
-                    ? base_url('candidate/download-drh')
+                'download_url' => $isGenerated
+                    ? base_url($generatedDownload[1])
                     : ($definition['file'] ? base_url(rawurlencode($definition['file'])) : null),
-                'generated' => $isGeneratedDrh,
+                'generated' => $isGenerated,
                 'group' => $definition['group'],
                 'max_size_mb' => $definition['max_size_mb'],
                 'accept' => implode(',', array_map(
@@ -603,7 +730,10 @@ class Candidate extends BaseController
         return is_array($decoded) ? $decoded : [];
     }
 
-    protected function saveGeneratedDrhDocument(int $candidateId, array $drhData): void
+    /**
+     * @param callable(string): void $generate Writes the PDF to the given path.
+     */
+    protected function saveGeneratedDocument(int $candidateId, int $documentKey, string $originalName, callable $generate): void
     {
         $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
         if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
@@ -615,26 +745,26 @@ class Candidate extends BaseController
         $temporaryPath = $targetDir . DIRECTORY_SEPARATOR . '.' . bin2hex(random_bytes(16)) . '.tmp.pdf';
 
         try {
-            (new CandidateDrhPdfGenerator())->generate($drhData, $temporaryPath);
+            $generate($temporaryPath);
             if (! is_file($temporaryPath) || filesize($temporaryPath) === 0) {
-                throw new \RuntimeException('Generated candidate DRH PDF could not be stored.');
+                throw new \RuntimeException('Generated candidate PDF could not be stored.');
             }
             if (filesize($temporaryPath) > 2 * 1024 * 1024) {
-                throw new \RuntimeException('Generated candidate DRH PDF exceeds the 2 MB document limit.');
+                throw new \RuntimeException('Generated candidate PDF exceeds the 2 MB document limit.');
             }
             if (! rename($temporaryPath, $newPath)) {
-                throw new \RuntimeException('Generated candidate DRH PDF could not be stored.');
+                throw new \RuntimeException('Generated candidate PDF could not be stored.');
             }
 
             $db = db_connect();
             $existing = $db->table('candidate_documents')
                 ->where('candidate_id', $candidateId)
-                ->where('document_key', CandidateDocumentCatalog::DRH_DOCUMENT_KEY)
+                ->where('document_key', $documentKey)
                 ->get()->getRowArray();
             $record = [
                 'candidate_id' => $candidateId,
-                'document_key' => CandidateDocumentCatalog::DRH_DOCUMENT_KEY,
-                'original_name' => 'Daftar Riwayat Hidup Terisi Otomatis.pdf',
+                'document_key' => $documentKey,
+                'original_name' => $originalName,
                 'stored_filename' => $storedFilename,
                 'review_status' => 'pending',
                 'review_note' => null,
@@ -647,11 +777,11 @@ class Candidate extends BaseController
                     ? $db->table('candidate_documents')->where('id', $existing['id'])->update($record)
                     : $db->table('candidate_documents')->insert($record);
                 if (! $saved) {
-                    throw new \RuntimeException('Database rejected generated DRH PDF metadata.');
+                    throw new \RuntimeException('Database rejected generated PDF metadata.');
                 }
             } catch (\Throwable $e) {
                 if (is_file($newPath) && ! unlink($newPath)) {
-                    log_message('error', 'Unable to clean up a failed generated DRH PDF: {path}', ['path' => $newPath]);
+                    log_message('error', 'Unable to clean up a failed generated PDF: {path}', ['path' => $newPath]);
                 }
                 throw $e;
             }
@@ -659,12 +789,12 @@ class Candidate extends BaseController
             if ($existing && ! empty($existing['stored_filename'])) {
                 $oldPath = $targetDir . DIRECTORY_SEPARATOR . basename($existing['stored_filename']);
                 if ($oldPath !== $newPath && is_file($oldPath) && ! unlink($oldPath)) {
-                    log_message('error', 'Unable to remove replaced DRH PDF: {path}', ['path' => $oldPath]);
+                    log_message('error', 'Unable to remove replaced generated PDF: {path}', ['path' => $oldPath]);
                 }
             }
         } finally {
             if (is_file($temporaryPath) && ! unlink($temporaryPath)) {
-                log_message('error', 'Unable to clean up temporary DRH PDF: {path}', ['path' => $temporaryPath]);
+                log_message('error', 'Unable to clean up temporary generated PDF: {path}', ['path' => $temporaryPath]);
             }
         }
     }
@@ -834,6 +964,55 @@ class Candidate extends BaseController
                     ['key' => 'year', 'label' => 'Tahun', 'type' => 'number'],
                 ],
             ],
+        ];
+    }
+
+    protected function registrationFormSchema(): array
+    {
+        return [
+            ['key' => 'full_name', 'label' => 'Nama lengkap sesuai KTP', 'type' => 'text'],
+            ['key' => 'birth_place', 'label' => 'Tempat lahir', 'type' => 'text'],
+            ['key' => 'birth_date', 'label' => 'Tanggal lahir', 'type' => 'date'],
+            ['key' => 'gender', 'label' => 'Jenis kelamin', 'type' => 'select', 'options' => ['laki-laki', 'perempuan']],
+            ['key' => 'occupation', 'label' => 'Pekerjaan', 'type' => 'text'],
+            ['key' => 'job_title', 'label' => 'Jabatan', 'type' => 'text'],
+            ['key' => 'education', 'label' => 'Pendidikan terakhir', 'type' => 'text'],
+            ['key' => 'major', 'label' => 'Jurusan', 'type' => 'text'],
+            ['key' => 'npwp', 'label' => 'NPWP', 'type' => 'text'],
+            ['key' => 'address', 'label' => 'Alamat lengkap', 'type' => 'textarea'],
+            ['key' => 'phone', 'label' => 'No. Telepon', 'type' => 'tel', 'required' => false],
+            ['key' => 'mobile_phone', 'label' => 'No. HP', 'type' => 'tel'],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email'],
+            ['key' => 'sign_city', 'label' => 'Kota tempat penandatanganan', 'type' => 'text'],
+        ];
+    }
+
+    protected function registrationFormDefaults(array $drhData): array
+    {
+        $personal = is_array($drhData['personal'] ?? null) ? $drhData['personal'] : [];
+        $birthPlace = (string) ($personal['birth_city'] ?? '');
+        if ($birthPlace === 'other') {
+            $birthPlace = (string) ($personal['birth_city_other'] ?? '');
+        }
+
+        $latestEducation = [];
+        foreach (is_array($drhData['education'] ?? null) ? $drhData['education'] : [] as $row) {
+            if (is_array($row) && (int) ($row['graduation_year'] ?? 0) >= (int) ($latestEducation['graduation_year'] ?? 0)) {
+                $latestEducation = $row;
+            }
+        }
+
+        return [
+            'full_name' => (string) ($personal['full_name'] ?? session()->get('fullname')),
+            'birth_place' => $birthPlace,
+            'birth_date' => (string) ($personal['birth_date'] ?? ''),
+            'gender' => (string) ($personal['gender'] ?? ''),
+            'education' => (string) ($latestEducation['level'] ?? ''),
+            'major' => (string) ($latestEducation['major'] ?? ''),
+            'address' => (string) ($personal['home_address'] ?? ''),
+            'phone' => (string) ($personal['home_phone'] ?? ''),
+            'mobile_phone' => (string) ($personal['mobile_phone'] ?? ''),
+            'email' => (string) (($personal['personal_email'] ?? '') ?: session()->get('email')),
         ];
     }
 

@@ -1925,6 +1925,35 @@ img {
     grid-column: 1 / -1;
 }
 
+.registration-form {
+    display: grid;
+    gap: 16px;
+}
+
+.registration-position-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-bottom: 10px;
+}
+
+.registration-position-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 10px;
+    background: rgba(248, 250, 252, 0.76);
+    font-weight: 650;
+}
+
+.registration-position-option:has(input:checked) {
+    border-color: rgba(37, 99, 235, 0.35);
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--primary-color);
+}
+
 .drh-repeater {
     display: grid;
     gap: 12px;
@@ -1992,6 +2021,7 @@ img {
 
 @media (max-width: 640px) {
     .drh-field-grid,
+    .registration-position-options,
     .admin-drh-row {
         grid-template-columns: 1fr;
     }

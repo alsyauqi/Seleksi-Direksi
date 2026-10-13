@@ -11,6 +11,10 @@ $submittedDrh = old('drh');
 if (is_array($submittedDrh)) {
     $drhData = $submittedDrh;
 }
+$submittedRegistration = old('registration');
+if (is_array($submittedRegistration)) {
+    $registrationData = $submittedRegistration;
+}
 $drhTabs = [];
 foreach ($drhSchema as $sectionKey => $section) {
     $tabKey = in_array($sectionKey, ['spouse', 'children'], true) ? 'family' : $sectionKey;
@@ -163,6 +167,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 
     <nav class="candidate-tabs" role="tablist" aria-label="Data pendaftaran kandidat">
         <button type="button" class="candidate-tab active" id="tab-drh" role="tab" aria-selected="true" aria-controls="panel-drh" tabindex="0" data-candidate-tab="drh">Data Pribadi &amp; DRH</button>
+        <button type="button" class="candidate-tab" id="tab-registration" role="tab" aria-selected="false" aria-controls="panel-registration" tabindex="-1" data-candidate-tab="registration">Form Pendaftaran</button>
         <button type="button" class="candidate-tab" id="tab-upload" role="tab" aria-selected="false" aria-controls="panel-personal panel-required" tabindex="-1" data-candidate-tab="upload">Unggah Dokumen</button>
     </nav>
 
@@ -389,6 +394,73 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </form>
     </section>
 
+    <section class="candidate-tab-panel dashboard-panel" id="panel-registration" role="tabpanel" aria-labelledby="tab-registration" data-candidate-panel="registration" hidden>
+        <div class="panel-header">
+            <div>
+                <h3>Form Pendaftaran</h3>
+                <p>Lengkapi Formulir Pendaftaran (Lampiran 1). Setelah disimpan, PDF Form Pendaftaran terisi otomatis pada Dokumen Wajib nomor 8. Kolom bertanda * wajib diisi.</p>
+            </div>
+            <span class="status-pill <?= $registrationSavedAt ? 'success' : 'status-muted' ?>"><?= $registrationSavedAt ? 'Tersimpan' : 'Belum Disimpan' ?></span>
+        </div>
+
+        <form action="<?= base_url('candidate/registration-form') ?>" method="post" class="drh-form registration-form">
+            <?php if ($registrationSavedAt): ?>
+                <p class="drh-draft-status" data-save-state="saved">Terakhir disimpan <?= esc(date('d/m/Y H:i', strtotime($registrationSavedAt))) ?>. Simpan kembali untuk memperbarui PDF.</p>
+            <?php endif; ?>
+            <fieldset class="drh-section">
+                <legend>Data Pendaftar</legend>
+                <div class="drh-field-grid">
+                    <?php foreach ($registrationSchema as $field): ?>
+                        <?php
+                            $id = 'registration-' . $field['key'];
+                            $value = (string) ($registrationData[$field['key']] ?? '');
+                            $fieldRequired = $field['required'] ?? true;
+                        ?>
+                        <div class="form-group <?= $field['type'] === 'textarea' ? 'drh-field-wide' : '' ?>">
+                            <label for="<?= esc($id) ?>"><?= esc($field['label']) ?><?= $fieldRequired ? ' <span class="required-mark" aria-hidden="true">*</span>' : '' ?></label>
+                            <?php if ($field['type'] === 'textarea'): ?>
+                                <textarea id="<?= esc($id) ?>" name="registration[<?= esc($field['key']) ?>]" class="form-control" rows="3" maxlength="2000" <?= $fieldRequired ? 'required' : '' ?>><?= esc($value) ?></textarea>
+                            <?php elseif ($field['type'] === 'select'): ?>
+                                <select id="<?= esc($id) ?>" name="registration[<?= esc($field['key']) ?>]" class="form-control" <?= $fieldRequired ? 'required' : '' ?>>
+                                    <option value="">Pilih</option>
+                                    <?php foreach ($field['options'] as $option): ?>
+                                        <option value="<?= esc($option) ?>" <?= $value === $option ? 'selected' : '' ?>><?= esc(ucfirst($option)) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            <?php else: ?>
+                                <input id="<?= esc($id) ?>" type="<?= esc($field['type']) ?>" name="registration[<?= esc($field['key']) ?>]" class="form-control" value="<?= esc($value) ?>" maxlength="255"
+                                    <?= $field['type'] === 'date' ? 'max="' . date('Y-m-d') . '"' : '' ?>
+                                    <?= $field['key'] === 'npwp' ? 'inputmode="numeric" pattern="[0-9.\-\s]{15,20}" placeholder="15 atau 16 digit"' : '' ?>
+                                    <?= $field['key'] === 'sign_city' ? 'placeholder="Contoh: Jakarta"' : '' ?>
+                                    <?= $fieldRequired ? 'required' : '' ?>>
+                            <?php endif; ?>
+                            <?php if ($field['key'] === 'sign_city'): ?>
+                                <small class="form-hint">Tanggal penandatanganan diisi otomatis dengan tanggal penyimpanan.</small>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </fieldset>
+
+            <fieldset class="drh-section">
+                <legend>Posisi yang Dilamar</legend>
+                <div class="registration-position-options">
+                    <?php foreach ($positions as $position): ?>
+                        <label class="registration-position-option">
+                            <input type="radio" value="<?= esc($position) ?>" <?= $position === $candidate['position'] ? 'checked' : '' ?> disabled>
+                            <span><?= esc($position) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+                <small class="form-hint">Posisi mengikuti jabatan yang dipilih saat pendaftaran dan tidak dapat diubah dari formulir ini.</small>
+            </fieldset>
+
+            <div class="action-row">
+                <button type="submit" class="btn btn-primary">Simpan Form Pendaftaran</button>
+            </div>
+        </form>
+    </section>
+
     <section class="candidate-tab-panel dashboard-panel" id="panel-required" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" hidden>
         <div class="panel-header">
             <div>
@@ -434,6 +506,14 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                             </span>
                             <span class="selected-file-name"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                         </div>
+                        <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY): ?>
+                            <p class="doc-review-note">
+                                <?= $document['generated']
+                                    ? 'PDF ini terisi otomatis dari data Form Pendaftaran yang disimpan.'
+                                    : 'Simpan data pada tab Form Pendaftaran untuk mengisi dan menyimpan PDF ini secara otomatis.' ?>
+                                Anda tetap dapat mengunggah salinan yang sudah ditandatangani.
+                            </p>
+                        <?php endif; ?>
                         <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY): ?>
                             <p class="doc-review-note">
                                 <?= $document['generated']
@@ -449,7 +529,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                             <a href="<?= esc($document['preview_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file tersimpan</a>
                         <?php endif; ?>
                         <label class="document-file-picker">
-                            <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                            <span><?= in_array((int) $document['id'], [\App\Libraries\CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY, \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY], true) ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
                             <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
                         </label>
                         <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>

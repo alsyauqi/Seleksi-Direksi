@@ -27,9 +27,11 @@ $routes->group('candidate', static function ($routes) {
     $routes->get('documents', 'Candidate::documents');
     $routes->get('view-upload/(:num)', 'Candidate::viewUploadedDocument/$1');
     $routes->get('download-drh', 'Candidate::downloadDrhPdf');
+    $routes->get('download-registration-form', 'Candidate::downloadRegistrationFormPdf');
     $routes->post('documents', 'Candidate::processDocuments');
     $routes->post('drh/draft', 'Candidate::saveDrhDraft');
     $routes->post('drh', 'Candidate::saveDrh');
+    $routes->post('registration-form', 'Candidate::saveRegistrationForm');
 });
 
 // Admin Routes
