@@ -829,7 +829,7 @@ class Candidate extends BaseController
                     ['key' => 'organization', 'label' => 'Organisasi', 'type' => 'text'],
                     ['key' => 'home_address', 'label' => 'Alamat Rumah', 'type' => 'textarea'],
                     ['key' => 'home_phone', 'label' => 'Nomor Telepon Rumah', 'type' => 'tel'],
-                    ['key' => 'mobile_phone', 'label' => 'Nomor HP', 'type' => 'tel'],
+                    ['key' => 'mobile_phone', 'label' => 'Nomor HP yang terhubung dengan WhatsApp', 'type' => 'tel'],
                     ['key' => 'home_fax', 'label' => 'Nomor Fax Rumah', 'type' => 'tel', 'required' => false],
                     ['key' => 'personal_email', 'label' => 'E-mail Pribadi', 'type' => 'email'],
                     ['key' => 'office_address', 'label' => 'Alamat Kantor', 'type' => 'textarea'],
@@ -929,7 +929,7 @@ class Candidate extends BaseController
             ['key' => 'npwp', 'label' => 'NPWP', 'type' => 'text'],
             ['key' => 'address', 'label' => 'Alamat lengkap', 'type' => 'textarea'],
             ['key' => 'phone', 'label' => 'No. Telepon', 'type' => 'tel', 'required' => false],
-            ['key' => 'mobile_phone', 'label' => 'No. HP', 'type' => 'tel'],
+            ['key' => 'mobile_phone', 'label' => 'Nomor HP yang terhubung dengan WhatsApp', 'type' => 'tel'],
             ['key' => 'email', 'label' => 'Email', 'type' => 'email'],
             ['key' => 'sign_city', 'label' => 'Kota tempat penandatanganan', 'type' => 'text'],
         ];
