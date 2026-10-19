@@ -148,14 +148,14 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             <span class="label">Progress Dokumen Wajib</span>
             <span class="value" data-upload-progress><?= $requiredProgressPercent ?>%</span>
             <div class="meta"><?= $uploadedRequiredDocumentCount ?> dari <?= count($requiredDocuments) ?> dokumen wajib sudah tersimpan</div>
-            <div class="progress-track" role="progressbar" aria-label="Kelengkapan unggah dokumen wajib" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $requiredProgressPercent ?>"><span class="progress-fill" data-upload-fill style="width: <?= $requiredProgressPercent ?>%"></span></div>
+            <div class="progress-track<?= $requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? ' progress-complete' : '' ?>" role="progressbar" aria-label="Kelengkapan unggah dokumen wajib" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $requiredProgressPercent ?>"><span class="progress-fill" data-upload-fill style="width: <?= $requiredProgressPercent ?>%"></span></div>
         </article>
         <article class="summary-card">
             <span class="label">Dokumen Wajib</span>
             <span class="value"><?= count($requiredDocuments) ?></span>
             <div class="meta">Dokumen identitas dan formulir seleksi yang harus diunggah</div>
         </article>
-        <article class="summary-card">
+        <article class="summary-card <?= $revisionCount > 0 ? 'summary-revision-warning' : 'summary-revision-neutral' ?>">
             <span class="label">Perlu Diperbaiki</span>
             <span class="value"><?= $revisionCount ?></span>
             <div class="meta">Berkas yang memiliki catatan dari panitia</div>
@@ -167,7 +167,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         <button type="button" class="candidate-tab" id="tab-upload" role="tab" aria-selected="false" aria-controls="panel-personal panel-required" tabindex="-1" data-candidate-tab="upload">Unggah Dokumen</button>
     </nav>
 
-    <section class="candidate-tab-panel dashboard-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" hidden>
+    <section class="candidate-tab-panel dashboard-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" tabindex="-1" hidden>
         <div class="panel-header">
             <div>
                 <h3>Dokumen Identitas</h3>
@@ -225,7 +225,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </form>
     </section>
 
-    <section class="candidate-tab-panel dashboard-panel" id="panel-drh" role="tabpanel" aria-labelledby="tab-drh" data-candidate-panel="drh">
+    <section class="candidate-tab-panel dashboard-panel" id="panel-drh" role="tabpanel" aria-labelledby="tab-drh" data-candidate-panel="drh" tabindex="-1">
         <div class="panel-header">
             <div>
                 <!-- <span class="eyebrow eyebrow-dark">Lampiran 2</span> -->
@@ -242,7 +242,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     Draf akan tersimpan otomatis saat Anda mengisi data. Simpan Daftar Riwayat Hidup untuk mengirim data dan membuat PDF.
                 <?php endif; ?>
             </p>
-            <button type="button" class="btn btn-outline btn-small drh-retry-save" data-retry-drh-save hidden>Coba simpan lagi</button>
+            <button type="button" class="btn btn-outline btn-small drh-retry-save" data-retry-drh-save aria-label="Coba simpan draf lagi" hidden>Coba simpan lagi</button>
             <div class="drh-progress" data-drh-progress role="progressbar" aria-label="Kelengkapan Daftar Riwayat Hidup" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="drh-progress-heading">
                     <strong>Progres pengisian DRH</strong>
@@ -266,7 +266,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 
             <?php $drhTabIndex = 0; ?>
             <?php foreach ($drhTabs as $tabKey => $tab): ?>
-                <div class="drh-tab-panel" id="drh-panel-<?= esc($tabKey) ?>" role="tabpanel"
+                <div class="drh-tab-panel" id="drh-panel-<?= esc($tabKey) ?>" role="tabpanel" tabindex="-1"
                     aria-labelledby="drh-tab-<?= esc($tabKey) ?>" data-drh-panel="<?= esc($tabKey) ?>"
                     <?= $tabKey === 'personal' ? '' : 'hidden' ?>>
                     <?php foreach ($tab['sections'] as $sectionKey): ?>
@@ -459,7 +459,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </form>
     </section>
 
-    <section class="candidate-tab-panel dashboard-panel" id="panel-required" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" hidden>
+    <section class="candidate-tab-panel dashboard-panel" id="panel-required" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" tabindex="-1" hidden>
         <div class="panel-header">
             <div>
                 <h3>Dokumen Wajib Seleksi</h3>
@@ -561,6 +561,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 
 <script type="application/json" id="birth-place-regions"><?= json_encode($birthPlaceRegions['provinces'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?></script>
 <script src="<?= base_url('js/candidate-drh-age.js') ?>"></script>
+<script src="<?= base_url('js/candidate-drh-photo.js') ?>"></script>
+<script src="<?= base_url('js/candidate-dashboard-tabs.js') ?>"></script>
 <script>
     const birthPlaceRegions = JSON.parse(document.getElementById('birth-place-regions').textContent);
     document.querySelectorAll('[data-birth-place-group]').forEach((group) => {
@@ -626,18 +628,17 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 
     const candidateTabs = document.querySelectorAll('[data-candidate-tab]');
     const candidatePanels = document.querySelectorAll('[data-candidate-panel]');
+    const activateCandidateTab = (tabKey, focusPanel = true, updateHash = true) => {
+        window.activateDashboardTab(Array.from(candidateTabs), Array.from(candidatePanels), tabKey, {
+            tabDataKey: 'candidateTab',
+            panelDataKey: 'candidatePanel',
+            focusPanel,
+            updateHash,
+        });
+    };
     candidateTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-            candidateTabs.forEach((item) => {
-                const active = item === tab;
-                item.classList.toggle('active', active);
-                item.setAttribute('aria-selected', active ? 'true' : 'false');
-                item.tabIndex = active ? 0 : -1;
-            });
-            candidatePanels.forEach((panel) => {
-                panel.hidden = panel.dataset.candidatePanel !== tab.dataset.candidateTab;
-            });
-            history.replaceState(null, '', '#' + tab.dataset.candidateTab);
+            activateCandidateTab(tab.dataset.candidateTab);
         });
         tab.addEventListener('keydown', (event) => {
             const tabs = Array.from(candidateTabs);
@@ -679,7 +680,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         ? 'drh'
         : (['personal', 'required'].includes(initialHash) ? 'upload' : initialHash);
     if (initialTab && document.querySelector('[data-candidate-tab="' + initialTab + '"]')) {
-        document.querySelector('[data-candidate-tab="' + initialTab + '"]').click();
+        activateCandidateTab(initialTab, false, false);
     }
 
     const drhForm = document.querySelector('[data-drh-form]');
@@ -727,21 +728,17 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     let pendingDrhDraftSaves = 0;
     let drhDraftSavePromise = Promise.resolve();
     let submittingDrhForm = false;
-    const activateDrhTab = (tabKey, updateHash = true) => {
-        drhTabs.forEach((tab) => {
-            const active = tab.dataset.drhTab === tabKey;
-            tab.classList.toggle('active', active);
-            tab.setAttribute('aria-selected', active ? 'true' : 'false');
-            tab.tabIndex = active ? 0 : -1;
-            if (active && tab.parentElement.scrollWidth > tab.parentElement.clientWidth) {
-                tab.parentElement.scrollTo({ left: tab.offsetLeft - 12, behavior: 'smooth' });
-            }
+    const activateDrhTab = (tabKey, updateHash = true, focusPanel = false) => {
+        window.activateDashboardTab(drhTabs, drhPanels, tabKey, {
+            tabDataKey: 'drhTab',
+            panelDataKey: 'drhPanel',
+            hashPrefix: 'drh-',
+            updateHash,
+            focusPanel,
         });
-        drhPanels.forEach((panel) => {
-            panel.hidden = panel.dataset.drhPanel !== tabKey;
-        });
-        if (updateHash) {
-            history.replaceState(null, '', '#drh-' + tabKey);
+        const activeTab = drhTabs.find((tab) => tab.dataset.drhTab === tabKey);
+        if (activeTab && activeTab.parentElement.scrollWidth > activeTab.parentElement.clientWidth) {
+            activeTab.parentElement.scrollTo({ left: activeTab.offsetLeft - 12, behavior: 'smooth' });
         }
     };
     const clearDrhFieldError = (field) => {
@@ -910,7 +907,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 if (index > activeIndex && !validateDrhBefore(index)) {
                     return;
                 }
-                activateDrhTab(tab.dataset.drhTab);
+                activateDrhTab(tab.dataset.drhTab, true, true);
             });
             tab.addEventListener('keydown', (event) => {
                 const nextIndex = event.key === 'ArrowRight'
@@ -929,13 +926,11 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         drhPanels.forEach((panel, index) => {
             panel.querySelector('[data-drh-next]')?.addEventListener('click', () => {
                 if (validateDrhBefore(index + 1)) {
-                    activateDrhTab(drhTabs[index + 1].dataset.drhTab);
-                    drhTabs[index + 1].focus();
+                    activateDrhTab(drhTabs[index + 1].dataset.drhTab, true, true);
                 }
             });
             panel.querySelector('[data-drh-previous]')?.addEventListener('click', () => {
-                activateDrhTab(drhTabs[index - 1].dataset.drhTab);
-                drhTabs[index - 1].focus();
+                activateDrhTab(drhTabs[index - 1].dataset.drhTab, true, true);
             });
         });
 
@@ -1041,119 +1036,6 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         });
     });
 
-    const photoInput = document.querySelector('[data-drh-photo-input]');
-    const photoCard = document.querySelector('[data-drh-photo-card]');
-    if (photoInput && photoCard) {
-        const photoPreview = photoCard.querySelector('[data-drh-photo-preview]');
-        const photoPlaceholder = photoCard.querySelector('[data-drh-photo-placeholder]');
-        const photoStatus = photoCard.querySelector('[data-drh-photo-status]');
-        const photoBtnText = photoCard.querySelector('[data-drh-photo-btn-text]');
-        const photoInfo = photoCard.querySelector('[data-drh-photo-info]');
-        const photoFeedback = photoCard.querySelector('[data-drh-photo-feedback]');
-        const uploadUrl = photoCard.dataset.uploadUrl;
-
-        photoInput.addEventListener('change', async () => {
-            const file = photoInput.files && photoInput.files[0];
-            if (!file) return;
-
-            const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-            if (!validTypes.includes(file.type) && !/\.(jpe?g|png)$/i.test(file.name)) {
-                if (photoFeedback) {
-                    photoFeedback.hidden = false;
-                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
-                    photoFeedback.textContent = 'Format berkas tidak valid. Harap pilih gambar JPG atau PNG.';
-                }
-                photoInput.value = '';
-                return;
-            }
-
-            if (file.size > 2 * 1024 * 1024) {
-                const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
-                if (photoFeedback) {
-                    photoFeedback.hidden = false;
-                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
-                    photoFeedback.textContent = 'Ukuran berkas melebihi batas 2 MB (' + sizeMb + ' MB).';
-                }
-                photoInput.value = '';
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                if (photoPreview) {
-                    photoPreview.src = e.target.result;
-                    photoPreview.hidden = false;
-                }
-                if (photoPlaceholder) {
-                    photoPlaceholder.hidden = true;
-                }
-            };
-            reader.readAsDataURL(file);
-
-            if (photoInfo) {
-                photoInfo.textContent = file.name;
-            }
-            if (photoFeedback) {
-                photoFeedback.hidden = false;
-                photoFeedback.className = 'drh-photo-upload-feedback';
-                photoFeedback.textContent = 'Mengunggah pas foto dan memperbarui PDF DRH…';
-            }
-
-            const formData = new FormData();
-            formData.append('pas_foto', file);
-
-            try {
-                const response = await fetch(uploadUrl, {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                    body: formData,
-                });
-                const result = await response.json();
-                if (response.ok && result.success) {
-                    if (photoFeedback) {
-                        photoFeedback.hidden = false;
-                        photoFeedback.className = 'drh-photo-upload-feedback feedback-success';
-                        photoFeedback.textContent = result.message || 'Pas foto berhasil disimpan.';
-                    }
-                    if (photoStatus) {
-                        photoStatus.textContent = 'Foto Tersimpan';
-                        photoStatus.className = 'drh-photo-status status-uploaded';
-                    }
-                    if (photoBtnText) {
-                        photoBtnText.textContent = 'Ganti Pas Foto';
-                    }
-                    if (result.photo_url && photoPreview) {
-                        photoPreview.src = result.photo_url;
-                    }
-                    const doc3 = document.getElementById('candidate-document-3');
-                    if (doc3) {
-                        doc3.dataset.status = 'uploaded';
-                        doc3.dataset.uploaded = '1';
-                        const statusBadge = doc3.querySelector('.upload-status');
-                        if (statusBadge) {
-                            statusBadge.textContent = 'Menunggu review';
-                            statusBadge.className = 'upload-status status-review';
-                        }
-                        const fileNameEl = doc3.querySelector('.selected-file-name');
-                        if (fileNameEl && result.original_name) {
-                            fileNameEl.textContent = result.original_name;
-                        }
-                    }
-                } else {
-                    if (photoFeedback) {
-                        photoFeedback.hidden = false;
-                        photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
-                        photoFeedback.textContent = result.message || 'Gagal mengunggah pas foto.';
-                    }
-                }
-            } catch (err) {
-                if (photoFeedback) {
-                    photoFeedback.hidden = false;
-                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
-                    photoFeedback.textContent = 'Terjadi kesalahan jaringan saat mengunggah foto.';
-                }
-            }
-        });
-    }
+    window.initCandidateDrhPhotoUpload();
 </script>
 <?= $this->endSection() ?>

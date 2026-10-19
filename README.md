@@ -56,6 +56,20 @@ Pastikan ekstensi PHP SQLite3 aktif untuk koneksi database uji, lalu jalankan se
 vendor\bin\phpunit
 ```
 
+Tes unit untuk alur pratinjau dan unggah pas foto di browser:
+
+```powershell
+node --test tests\frontend\candidate-drh-photo.test.js tests\frontend\candidate-dashboard-tabs.test.js
+```
+
+Sebelum produksi, jalankan smoke test di staging dengan akun kandidat uji:
+
+1. Pastikan aplikasi memakai HTTPS, session cookie aman, dan kredensial produksi hanya tersedia melalui secret environment.
+2. Verifikasi batas upload PHP (`upload_max_filesize` dan `post_max_size`) serta izin tulis direktori `writable/uploads`.
+3. Uji unggah pas foto dan dokumen, file tidak valid, ukuran melebihi batas, kegagalan jaringan, serta penolakan request tanpa token CSRF yang valid; pastikan UI dan status tersimpan tetap konsisten.
+4. Lengkapi dan simpan DRH, lalu periksa PDF yang dihasilkan dan bahwa foto tampil utuh.
+5. Uji navigasi tab dengan keyboard dan layout dashboard pada viewport ponsel.
+
 ### Mengaktifkan email melalui SMTP RRI
 
 Tambahkan konfigurasi berikut ke `.env` lokal. Untuk `SMTP_SERVER`, gunakan satu host saja; nama host `mail.rri.go.id` direkomendasikan, atau gunakan alamat IP yang diberikan administrator email jika host tidak dapat dijangkau. Isi password langsung di file lokal dan jangan bagikan atau commit `.env`:

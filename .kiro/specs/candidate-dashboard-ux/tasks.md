@@ -257,76 +257,76 @@ This implementation plan addresses all 10 requirements for improving the candida
     - Populate `birth_city_other` with saved value
     - _Requirements: 10.6_
 
-- [x] 11. Write Property-Based Tests
-  - [x] 11.1 Write property test for Visual State Consistency
+- [ ] 11. Write Property-Based Tests
+  - [ ] 11.1 Write property test for Visual State Consistency
     - **Property 1: Visual State Consistency**
     - **Validates: Requirements 1.2, 1.3, 2.5**
     - Generate random `$revisionCount`, `$approvedRequiredDocumentCount` states
     - Verify banner color class matches expected state
     - Verify summary card revision indicator color matches state
   
-  - [x] 11.2 Write property test for Document Status Color Mapping
+  - [ ] 11.2 Write property test for Document Status Color Mapping
     - **Property 2: Document Status Color Mapping**
     - **Validates: Requirements 3.1, 8.6**
     - Generate all four `review_status` values
     - Verify each maps to correct CSS class and Indonesian text
     - Verify text is sentence-case (not uppercase)
   
-  - [x] 11.3 Write property test for Auto-Save Feedback Accuracy
+  - [ ] 11.3 Write property test for Auto-Save Feedback Accuracy
     - **Property 3: Auto-Save Feedback Accuracy**
     - **Validates: Requirements 4.2, 4.3, 4.4**
     - Simulate `saving`, `saved`, `error` states
     - Verify correct message display and visual styling
     - Verify retry button visibility in error state
   
-  - [x] 11.4 Write property test for Progress Bar Synchronization
+  - [ ] 11.4 Write property test for Progress Bar Synchronization
     - **Property 4: Progress Bar Synchronization**
     - **Validates: Requirements 2.3**
     - Simulate various document upload operations
     - Verify `data-upload-progress` and `data-upload-fill` use same source value
     - Verify values remain synchronized
   
-  - [x] 11.5 Write property test for Photo Upload Validation Behavior
+  - [ ] 11.5 Write property test for Photo Upload Validation Behavior
     - **Property 5: Photo Upload Validation Behavior**
     - **Validates: Requirements 5.2, 5.3, 5.4**
     - Generate files of various sizes (below/above 2MB)
     - Generate files of various types (valid/invalid)
     - Verify appropriate error handling and preview behavior
   
-  - [x] 11.6 Write property test for Mobile Touch Target Compliance
+  - [ ] 11.6 Write property test for Mobile Touch Target Compliance
     - **Property 6: Mobile Touch Target Compliance**
     - **Validates: Requirements 6.4, 6.6**
     - Generate viewport widths below 640px
     - Verify full-width buttons and minimum 44×44px tap targets
   
-  - [x] 11.7 Write property test for Tab Accessibility State
+  - [ ] 11.7 Write property test for Tab Accessibility State
     - **Property 7: Tab Accessibility State**
     - **Validates: Requirements 7.1, 7.2, 7.3**
     - Generate tab activation sequences
     - Verify correct ARIA attributes for active/inactive states
   
-  - [x] 11.8 Write property test for Empty State Display
+  - [ ] 11.8 Write property test for Empty State Display
     - **Property 8: Empty State Display**
     - **Validates: Requirements 9.1, 9.2**
     - Generate document group with zero documents
     - Verify non-empty paragraph/heading is rendered
 
-- [x] 12. Write Unit Tests
-  - [x] 12.1 Write unit tests for file upload validation
+- [ ] 12. Write Unit Tests
+  - [ ] 12.1 Write unit tests for file upload validation
     - Test file size validation (at, below, above limit)
     - Test file type validation (valid/invalid formats)
     - Test inline error message display
     - Test success state transition
     - _Requirements: 3.3, 3.4, 5.2, 5.3_
   
-  - [x] 12.2 Write unit tests for DRH form functionality
+  - [ ] 12.2 Write unit tests for DRH form functionality
     - Test auto-save trigger on input events
     - Test progress bar updates
     - Test per-tab completion indicators
     - Test keyboard navigation
     - _Requirements: 4.1, 4.5, 4.6_
   
-  - [x] 12.3 Write unit tests for mobile responsiveness
+  - [ ] 12.3 Write unit tests for mobile responsiveness
     - Test responsive layout at 640px breakpoint
     - Test full-width button rendering
     - Test touch target size calculation
@@ -339,23 +339,23 @@ This implementation plan addresses all 10 requirements for improving the candida
     - Test error handling
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [x] 13. Write Integration Tests
-  - [x] 13.1 Write integration test for document upload workflow
+- [ ] 13. Write Integration Tests
+  - [ ] 13.1 Write integration test for document upload workflow
     - Test complete file selection → validation → upload flow
     - Verify status updates and UI changes
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7_
   
-  - [x] 13.2 Write integration test for DRH form completion
+  - [ ] 13.2 Write integration test for DRH form completion
     - Test filling DRH tabs → auto-save → submission flow
     - Verify progress bar and completion indicators update
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9_
   
-  - [x] 13.3 Write integration test for mobile user flow
+  - [ ] 13.3 Write integration test for mobile user flow
     - Test complete workflow on 640px viewport
     - Verify touch targets and full-width elements
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
 
-- [x] 14. Final Checkpoint - Ensure all tests pass
+- [ ] 14. Final Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

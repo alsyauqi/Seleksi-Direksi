@@ -22,7 +22,8 @@ The current dashboard (`app/Views/candidate/dashboard.php`) is functionally comp
 **Design Goals:**
 - Maintain existing PHP/CodeIgniter 4 architecture
 - No changes to data model or URL structure
-- All improvements confined to `app/Views/candidate/dashboard.php` and `public/css/style.css`
+- Keep dashboard markup in `app/Views/candidate/dashboard.php` and component styling in `public/css/style.css`
+- Keep reusable tab and photo-upload behavior in `public/js/`, with regression tests in `tests/frontend/`
 
 ---
 
@@ -36,8 +37,15 @@ app/
     └── candidate/
         └── dashboard.php        # Enhanced dashboard template
 public/
-└── css/
+├── css/
     └── style.css               # Enhanced CSS with new design tokens
+└── js/
+    ├── candidate-dashboard-tabs.js  # Shared tab activation and focus behavior
+    └── candidate-drh-photo.js      # Photo preview and upload state handling
+tests/
+└── frontend/
+    ├── candidate-dashboard-tabs.test.js
+    └── candidate-drh-photo.test.js
 ```
 
 ### CSS Architecture

@@ -347,7 +347,7 @@ img {
 }
 
 .check-list li::before {
-    content: 'âœ“';
+    content: '\2713';
     position: absolute;
     left: 0;
     top: 0;
@@ -584,6 +584,10 @@ img {
     border-radius: inherit;
     background: linear-gradient(90deg, var(--primary-color), #14b8a6);
     transition: width 0.3s ease;
+}
+
+.progress-track.progress-complete .progress-fill {
+    background: var(--success-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2465,6 +2469,14 @@ textarea {
 .summary-highlight {
     border-color: #c8dced;
     background: linear-gradient(135deg, #e8f2fc, #f7fbff);
+}
+
+.summary-revision-warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.summary-revision-neutral {
+    border-left: 4px solid var(--neutral-color);
 }
 
 .candidate-tabs {

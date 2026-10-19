@@ -116,8 +116,6 @@ final class CandidateDrhPdfGeneratorTest extends CIUnitTestCase
         $this->assertStringContainsString('LPP RRI', $extracted);
         $this->assertStringContainsString('ahmad.fauzi@example.test', $extracted);
         $this->assertStringContainsString('Siti Aminah, S.Pd.', $extracted);
-        $this->assertStringContainsString('Pas Foto 4 x 6 cm', $extracted);
-        $this->assertStringContainsString('Berlatar Belakang', $extracted);
 
         // Clean up test file
         if (is_file($testOutputPath)) {

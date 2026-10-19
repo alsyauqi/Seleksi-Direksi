@@ -4,7 +4,7 @@
 
 This feature improves the user interface and user experience of the candidate dashboard (`app/Views/candidate/dashboard.php`) in the Seleksi Calon Dewan Direksi LPP RRI 2026-2031 portal. The dashboard is the primary screen candidates use after logging in to complete their application: filling out personal data and the Daftar Riwayat Hidup (DRH) multi-tab form, uploading required documents, and tracking their application status.
 
-The current dashboard is functionally complete but has several UX pain points: the next-step banner does not stand out enough, progress communication is fragmented, the DRH tab form lacks save-state clarity on mobile, document cards are visually dense, empty states and error feedback are inconsistent, and the colour hierarchy is flat. The goal is to resolve these issues without changing the underlying PHP/CodeIgniter 4 architecture, data model, or URL structure. All improvements are confined to `app/Views/candidate/dashboard.php` and `public/css/style.css`.
+The current dashboard is functionally complete but has several UX pain points: the next-step banner does not stand out enough, progress communication is fragmented, the DRH tab form lacks save-state clarity on mobile, document cards are visually dense, empty states and error feedback are inconsistent, and the colour hierarchy is flat. The goal is to resolve these issues without changing the underlying PHP/CodeIgniter 4 architecture, data model, or URL structure. The dashboard template and stylesheet remain the primary UI surfaces; reusable browser behavior lives in `public/js/`, with frontend regression tests in `tests/frontend/`.
 
 ## Glossary
 
