@@ -112,7 +112,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         <p class="candidate-position">Jabatan yang dilamar: <strong><?= esc($candidate['position']) ?></strong></p>
     </header>
 
-    <section class="candidate-next-step" aria-labelledby="candidate-next-step-title">
+    <?php $nextStepState = $revisionCount > 0 ? 'state-warning' : ($approvedRequiredDocumentCount === count($requiredDocuments) ? 'state-success' : ''); ?>
+    <section class="candidate-next-step <?= $nextStepState ?>" aria-labelledby="candidate-next-step-title">
         <div>
             <span class="eyebrow eyebrow-dark">Langkah berikutnya</span>
             <?php if ($revisionDocuments !== []): ?>

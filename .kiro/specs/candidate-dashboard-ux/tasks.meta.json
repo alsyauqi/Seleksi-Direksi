@@ -1,0 +1,882 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add new CSS custom properties for warning and success states": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456064
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392484299
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393587226
+      }
+    ],
+    "1.2 Add typography and spacing tokens": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456276
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392532210
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393587591
+      }
+    ],
+    "2.1 Enhance Next-Step Banner border and color scheme": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456416
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392636537
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393587726
+      }
+    ],
+    "2.2 Ensure call-to-action button accessibility": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456581
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392810282
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392818496
+      }
+    ],
+    "3.1 Add animated progress bar with reduced motion support": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456647
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392833123
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393587926
+      }
+    ],
+    "3.2 Ensure progress bar synchronization": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456708
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392918500
+      }
+    ],
+    "3.3 Update summary cards revision indicator": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456768
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392919146
+      }
+    ],
+    "4.1 Add Status Pill with distinct states": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456877
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392943389
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393608401
+      }
+    ],
+    "4.2 Implement review note block for revisions": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456943
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393115806
+      }
+    ],
+    "4.3 Add inline file validation messages": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392456997
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393116465
+      }
+    ],
+    "4.4 Update Status Pill on valid file selection": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457065
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393141662
+      }
+    ],
+    "4.5 Format File Picker label text": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457195
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393141541
+      }
+    ],
+    "4.6 Implement separate links for generated documents": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457258
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393141766
+      }
+    ],
+    "4.7 Handle additional documents in filter logic": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457314
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393142416
+      }
+    ],
+    "5.1 Add DRH progress bar": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457432
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393172813
+      }
+    ],
+    "5.2 Implement auto-save status display": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457496
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393172987
+      }
+    ],
+    "5.3 Add inline validation tooltips for invalid fields": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457556
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393173146
+      }
+    ],
+    "5.4 Implement keyboard navigation for DRH Tabs": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457610
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393201187
+      }
+    ],
+    "5.5 Add per-tab completion indicators": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457714
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393201333
+      }
+    ],
+    "5.6 Handle pending draft saves on form submission": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457757
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393204933
+      }
+    ],
+    "6.1 Add image preview functionality": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457799
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393223051
+      }
+    ],
+    "6.2 Implement file size validation (2MB limit)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457846
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393223172
+      }
+    ],
+    "6.3 Implement file type validation (JPG/JPEG/PNG only)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457953
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393222909
+      }
+    ],
+    "6.4 Auto-upload on valid selection": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392457994
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393239944
+      }
+    ],
+    "6.5 Update UI on successful upload": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458039
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393239704
+      }
+    ],
+    "6.6 Handle upload errors gracefully": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458082
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393239563
+      }
+    ],
+    "7.1 Make DRH Tab bar horizontally scrollable on mobile": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458128
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393260174
+      }
+    ],
+    "7.2 Stack Summary Cards and Document Grid on mobile": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458167
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393272665
+      }
+    ],
+    "7.3 Make action buttons full-width on mobile": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458204
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393276218
+      }
+    ],
+    "7.4 Stack Next-Step Banner on mobile": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458241
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393276315
+      }
+    ],
+    "7.5 Ensure minimum 44×44px tap targets": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458279
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393285183
+      }
+    ],
+    "8.1 Add proper ARIA roles for tabs": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458321
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393307219
+      }
+    ],
+    "8.2 Add tab panel attributes": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458357
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393307395
+      }
+    ],
+    "8.3 Implement accessible progress bar": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458398
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393308663
+      }
+    ],
+    "8.4 Ensure file inputs have labels": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458441
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393320644
+      }
+    ],
+    "8.5 Add inline error messages for invalid fields": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458477
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393320772
+      }
+    ],
+    "8.6 Implement skip-link functionality": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458514
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393321785
+      }
+    ],
+    "8.7 Add aria-live regions for dynamic content": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458554
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393321936
+      }
+    ],
+    "8.8 Move focus to revealed tab panel on tab activation": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458591
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393333065
+      }
+    ],
+    "9.1 Add empty state messages for document groups": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458630
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393344424
+      }
+    ],
+    "9.2 Initialize DRH progress bar with loading state": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458672
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393344547
+      }
+    ],
+    "9.3 Add photo upload status messages": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458713
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393345323
+      }
+    ],
+    "9.4 Set proper roles for flash messages": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458752
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393345432
+      }
+    ],
+    "10.1 Pre-populate DRH fields from saved data": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458791
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393367050
+      }
+    ],
+    "10.2 Handle repeater sections correctly": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458827
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393366706
+      }
+    ],
+    "10.3 Implement city select population": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458868
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393366956
+      }
+    ],
+    "10.4 Handle unknown city codes": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392458950
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393375569
+      }
+    ],
+    "11.1 Write property test for Visual State Consistency": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459042
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393401451
+      }
+    ],
+    "11.2 Write property test for Document Status Color Mapping": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459087
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393401591
+      }
+    ],
+    "11.3 Write property test for Auto-Save Feedback Accuracy": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459127
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393401745
+      }
+    ],
+    "11.4 Write property test for Progress Bar Synchronization": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459172
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393413161
+      }
+    ],
+    "11.5 Write property test for Photo Upload Validation Behavior": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459215
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393413299
+      }
+    ],
+    "11.6 Write property test for Mobile Touch Target Compliance": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459261
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393412983
+      }
+    ],
+    "11.7 Write property test for Tab Accessibility State": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459301
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393411578
+      }
+    ],
+    "11.8 Write property test for Empty State Display": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459343
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393429274
+      }
+    ],
+    "12.1 Write unit tests for file upload validation": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459381
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393437210
+      }
+    ],
+    "12.2 Write unit tests for DRH form functionality": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459423
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393436967
+      }
+    ],
+    "12.3 Write unit tests for mobile responsiveness": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459460
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393437089
+      }
+    ],
+    "12.4 Write unit tests for photo upload functionality": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459501
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393447683
+      }
+    ],
+    "13.1 Write integration test for document upload workflow": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459539
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393447943
+      }
+    ],
+    "13.2 Write integration test for DRH form completion": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459579
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393448083
+      }
+    ],
+    "13.3 Write integration test for mobile user flow": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459619
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393454615
+      }
+    ],
+    "14. Final Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792392459660
+      },
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393477877
+      }
+    ],
+    "5. Implement DRH Form Navigation and Save Feedback (Requirement 4)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393205059
+      }
+    ],
+    "6. Implement Pas Foto Upload Experience (Requirement 5)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393240135
+      }
+    ],
+    "7. Implement Mobile Responsiveness (Requirement 6)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393285359
+      }
+    ],
+    "8. Implement Accessibility and Keyboard Navigation (Requirement 7)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393333245
+      }
+    ],
+    "10. Implement Data Integrity (Round-trip) (Requirement 10)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393375789
+      }
+    ],
+    "11. Write Property-Based Tests": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393429480
+      }
+    ],
+    "12. Write Unit Tests": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393447831
+      }
+    ],
+    "13. Write Integration Tests": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393454751
+      }
+    ],
+    "1. Add CSS design tokens and base styles": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393516369
+      }
+    ],
+    "2. Implement Next-Step Banner visual priority (Requirement 1)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393516607
+      }
+    ],
+    "3. Implement Upload Progress Communication (Requirement 2)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393518334
+      }
+    ],
+    "4. Implement Document Card Clarity (Requirement 3)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393518420
+      }
+    ],
+    "9. Implement Empty States and Loading Feedback (Requirement 9)": [
+      {
+        "executionId": "34b0d96b-cc8d-4117-b35e-44d52fa33b97",
+        "chatSessionId": "sess_5ce40e3c-1cb0-447f-9fc2-75c6d39492eb",
+        "timestamp": 1792393535752
+      }
+    ]
+  }
+}

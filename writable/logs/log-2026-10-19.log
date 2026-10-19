@@ -373,3 +373,228 @@ INFO - 2026-10-19 05:36:00 --> Session: Class initialized using 'CodeIgniter\Ses
 INFO - 2026-10-19 05:36:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 INFO - 2026-10-19 05:36:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 INFO - 2026-10-19 05:36:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:04:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:04:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:06:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:06:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:07:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:07:17 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.c5fa0661a174a4021d1fc735ea8bdc9a.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\396df7417f25b29f37d869d92a398b4c.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.c5fa0661a174a4021d1fc735ea8bdc9a.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:07:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:07:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:08:21 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(481): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.6c250c994fdafa312a547180a3247d26.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\36b4d25e7a5cfe600c805428b4e1b6ae.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.6c250c994fdafa312a547180a3247d26.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(477): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:08:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:08:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:16:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:16:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:17:05 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.eb117a1e1555a2e6bf7a2e45a5fef177.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\e03985cedeeb5fe910b95798cb145c7d.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.eb117a1e1555a2e6bf7a2e45a5fef177.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:17:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:17:44 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.ba1a5381a1f8c3d49753a790b204bf29.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\3a588cd569e91ff16a95306f34c5176f.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.ba1a5381a1f8c3d49753a790b204bf29.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:17:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:17:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:18:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:24:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:24:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:25:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:25:27 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.02c93a87fbcb6f1ec04559d412dc8d22.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\43d60e2a9c30bef64e2165922cc033e4.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.02c93a87fbcb6f1ec04559d412dc8d22.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:25:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:25:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:27:14 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.db0b1c46871dbd618aa5855662077150.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\b26f7fad49e15b51c09a3d2e70618de5.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.db0b1c46871dbd618aa5855662077150.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:27:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:27:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:28:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:28:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:28:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:28:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:28:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:31:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:31:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:32:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:33:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:33:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:33:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:33:51 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.86ced31de1c5f5826d7fd3e5bd50356a.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\cef63737c44d701633a41035e0070a35.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.86ced31de1c5f5826d7fd3e5bd50356a.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:33:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:33:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:34:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:34:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:34:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:35:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:35:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:36:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:36:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:36:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:36:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:40:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:40:19 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.93e2770a9685485ef9b22ea82992abc4.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\bfdbfd25382177f0deda0c529e1626c3.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.93e2770a9685485ef9b22ea82992abc4.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:40:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:40:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:40:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:42:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:42:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:42:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:42:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:42:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:48:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:48:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:49:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-19 07:49:18 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(1155): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.a6f1f9f6067a6bec16e27674c6fb88c2.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\90d6bc0290c2172df7ee2fb8978d6f47.jpg')
+ 4 APPPATH\Controllers\Candidate.php(712): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.a6f1f9f6067a6bec16e27674c6fb88c2.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(1151): App\Controllers\Candidate->saveGeneratedDocument(2, 8, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->uploadDrhPhoto()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-10-19 07:49:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:49:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:49:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:49:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:49:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:51:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:51:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-10-19 07:51:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
