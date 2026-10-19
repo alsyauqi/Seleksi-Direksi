@@ -40,8 +40,12 @@ class CandidateDrhPdfGenerator
     /** @var array<string, array<string, mixed>> */
     private array $tableSlots = [];
 
-    public function generate(array $drhData, string $outputPath): void
+    public function generate(array $drhData, string $outputPath, ?string $photoPath = null): void
     {
+        if ($photoPath === null) {
+            $photoPath = $drhData['personal']['photo_path'] ?? null;
+        }
+
         $pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
@@ -60,7 +64,7 @@ class CandidateDrhPdfGenerator
             $this->fieldSlots = [];
             $this->tableSlots = [];
             $pdf->AddPage();
-            $this->drawPageLayout($pdf, $pageNumber);
+            $this->drawPageLayout($pdf, $pageNumber, $photoPath);
             if ($pageNumber === 1) {
                 $this->fillPersonalPage($pdf, $drhData);
             } elseif ($pageNumber === 2) {
@@ -80,11 +84,16 @@ class CandidateDrhPdfGenerator
         }
     }
 
-    private function drawPageLayout(TCPDF $pdf, int $pageNumber): void
+    private function drawPageLayout(TCPDF $pdf, int $pageNumber, ?string $photoPath = null): void
     {
         if ($pageNumber === 1) {
-            $y = $this->drawFormHeader($pdf, 'DAFTAR RIWAYAT HIDUP');
-            $y = $this->drawSectionTitle($pdf, $y, 'A.', 'DATA PRIBADI PELAMAR');
+            $this->writePlain($pdf, self::MARGIN_LEFT, 14, 'LAMPIRAN 2', 125, $this->arialFont, 'B', self::SZ_LAMPIRAN);
+            $this->writePlain($pdf, self::MARGIN_LEFT, 24, 'DAFTAR RIWAYAT HIDUP', 125, $this->calibriFont, 'B', self::SZ_TITLE);
+            $this->drawPhotoBox($pdf, $photoPath);
+
+            // $pdf->Line(self::MARGIN_LEFT, 76.0, $this->right(), 76.0);
+
+            $y = $this->drawSectionTitle($pdf, 80.0, 'A.', 'DATA PRIBADI PELAMAR');
 
             $fields = [
                 ['full_name', '1.', 'Nama Lengkap', 1, false],
@@ -564,13 +573,73 @@ class CandidateDrhPdfGenerator
         float $maxWidth,
         string $family,
         string $style,
-        float $fontSize
+        float $fontSize,
+        string $align = 'L'
     ): void {
         $value = trim(str_replace(["\r", "\n"], ' ', $value));
         if ($value === '') {
             return;
         }
-        $this->writeFitted($pdf, $x, $y, $value, $maxWidth, $family, $style, $fontSize);
+        $this->writeFitted($pdf, $x, $y, $value, $maxWidth, $family, $style, $fontSize, $align);
+    }
+
+    private function drawPhotoBox(TCPDF $pdf, ?string $photoPath): void
+    {
+        $photoW = 40.0;
+        $photoH = 60.0;
+        $photoX = self::PAGE_W - self::MARGIN_RIGHT - $photoW; // 152.0 mm
+        $photoY = 14.0;
+
+        $redR = 218;
+        $redG = 37;
+        $redB = 28;
+
+        $hasImage = false;
+        if ($photoPath !== null && is_file($photoPath)) {
+            $imageInfo = @getimagesize($photoPath);
+            if ($imageInfo !== false && in_array($imageInfo[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG], true)) {
+                $hasImage = true;
+            }
+        }
+
+        if ($hasImage && $photoPath !== null) {
+            // Draw solid red background behind image (guarantees official red background)
+            $pdf->SetFillColor($redR, $redG, $redB);
+            $pdf->Rect($photoX, $photoY, $photoW, $photoH, 'F');
+
+            try {
+                $pdf->Image(
+                    $photoPath,
+                    $photoX,
+                    $photoY,
+                    $photoW,
+                    $photoH,
+                    '',
+                    '',
+                    '',
+                    false,
+                    300,
+                    '',
+                    false,
+                    false,
+                    0,
+                    'CM'
+                );
+            } catch (\Throwable $e) {
+                $hasImage = false;
+            }
+        }
+
+        if (! $hasImage) {
+            // Subtle placeholder box when no photo is uploaded
+            $pdf->SetFillColor(250, 250, 250);
+            $pdf->Rect($photoX, $photoY, $photoW, $photoH, 'F');
+        }
+
+        // Draw crisp border around 4 x 6 cm photo box
+        $pdf->SetDrawColor(0, 0, 0);
+        $pdf->SetLineWidth(0.25);
+        $pdf->Rect($photoX, $photoY, $photoW, $photoH, 'D');
     }
 
     private function writeFitted(

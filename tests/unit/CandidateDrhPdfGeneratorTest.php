@@ -116,11 +116,64 @@ final class CandidateDrhPdfGeneratorTest extends CIUnitTestCase
         $this->assertStringContainsString('LPP RRI', $extracted);
         $this->assertStringContainsString('ahmad.fauzi@example.test', $extracted);
         $this->assertStringContainsString('Siti Aminah, S.Pd.', $extracted);
-        $this->assertStringContainsString('PNS Guru', $extracted);
+        $this->assertStringContainsString('Pas Foto 4 x 6 cm', $extracted);
+        $this->assertStringContainsString('Berlatar Belakang', $extracted);
 
         // Clean up test file
         if (is_file($testOutputPath)) {
             unlink($testOutputPath);
+        }
+    }
+
+    public function testGenerateEmbedsCandidatePhotoWhenProvided(): void
+    {
+        $generator = new CandidateDrhPdfGenerator();
+        $testOutputPath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'test_drh_with_photo.pdf';
+        // Create a 40x60 test JPEG image (4x6 ratio) with solid red background
+        $testPhotoPath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'test_passport_photo.jpg';
+        $redJpegBase64 = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAA8ACgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmaKKK8A/UQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/9k=';
+        file_put_contents($testPhotoPath, base64_decode($redJpegBase64));
+
+        $sampleDrhData = [
+            'personal' => [
+                'full_name'      => 'Ali Syauqi',
+                'nip'            => '199001012020011001',
+                'birth_city'     => 'Jakarta',
+                'birth_province' => 'DKI Jakarta',
+                'birth_date'     => '1990-01-01',
+                'gender'         => 'laki-laki',
+                'religion'       => 'Islam',
+                'marital_status' => 'Belum kawin',
+                'position'       => 'Direktur Utama',
+                'organization'   => 'LPP RRI',
+                'home_address'   => 'Jakarta',
+                'home_phone'     => '02100000',
+                'mobile_phone'   => '081200000',
+                'personal_email' => 'ali@example.test',
+                'office_address' => 'Jakarta',
+                'office_phone'   => '02100001',
+                'office_email'   => 'ali@rri.co.id',
+            ],
+        ];
+
+        $generator->generate($sampleDrhData, $testOutputPath, $testPhotoPath);
+
+        $this->assertFileExists($testOutputPath);
+        $this->assertGreaterThan(0, filesize($testOutputPath));
+
+        $pdfContent = file_get_contents($testOutputPath);
+        $this->assertStringStartsWith('%PDF-', $pdfContent);
+        // Should contain image XObject or Image dictionary
+        $this->assertTrue(
+            str_contains($pdfContent, '/Subtype /Image') || str_contains($pdfContent, '/XObject'),
+            'PDF must embed photo image object'
+        );
+
+        if (is_file($testOutputPath)) {
+            unlink($testOutputPath);
+        }
+        if (is_file($testPhotoPath)) {
+            unlink($testPhotoPath);
         }
     }
 

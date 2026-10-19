@@ -30,6 +30,7 @@ $routes->group('candidate', static function ($routes) {
     $routes->get('download-registration-form', 'Candidate::downloadRegistrationFormPdf');
     $routes->post('documents', 'Candidate::processDocuments');
     $routes->post('drh/draft', 'Candidate::saveDrhDraft');
+    $routes->post('drh/photo', 'Candidate::uploadDrhPhoto');
     $routes->post('drh', 'Candidate::saveDrh');
 });
 

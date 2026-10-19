@@ -36,8 +36,16 @@ class Candidate extends BaseController
             $drhSavedAt = $profile['updated_at'];
         }
         $drhData = $this->migrateBirthPlaceData($drhData, $birthPlaceRegions);
+        $candidatePhoto = null;
+        foreach ($documents as $doc) {
+            if ((int) $doc['id'] === 3) {
+                $candidatePhoto = $doc;
+                break;
+            }
+        }
         return view('candidate/dashboard', [
             'documents' => $documents,
+            'candidatePhoto' => $candidatePhoto,
             'drhData' => $drhData,
             'drhSavedAt' => $drhSavedAt,
             'drhSchema' => $this->drhSchema(CandidatePosition::requiresNip($applicationPosition)),
@@ -457,12 +465,20 @@ class Candidate extends BaseController
             return redirect()->to('/candidate#drh');
         }
 
+        $photoFile = $this->request->getFile('pas_foto')
+            ?? $this->request->getFile('photo');
+        if ($photoFile !== null && $photoFile->getError() !== UPLOAD_ERR_NO_FILE) {
+            $this->storeCandidatePhoto($candidateId, $photoFile);
+        }
+
+        $photoPath = $this->getCandidatePhotoPath($candidateId);
+
         try {
             $this->saveGeneratedDocument(
                 $candidateId,
                 CandidateDocumentCatalog::DRH_DOCUMENT_KEY,
                 'Daftar Riwayat Hidup Terisi Otomatis.pdf',
-                static fn (string $path) => (new CandidateDrhPdfGenerator())->generate($clean, $path)
+                static fn (string $path) => (new CandidateDrhPdfGenerator())->generate($clean, $path, $photoPath)
             );
         } catch (\Throwable $e) {
             log_message('error', 'Unable to generate candidate DRH PDF: {exception}', ['exception' => $e->getMessage()]);
@@ -1086,5 +1102,138 @@ class Candidate extends BaseController
                 'exception' => $e->getMessage(),
             ]);
         }
+    }
+
+    public function uploadDrhPhoto()
+    {
+        if (! $this->requireCandidate()) {
+            return $this->response->setStatusCode(401)->setJSON(['message' => 'Sesi berakhir. Silakan masuk kembali.']);
+        }
+        if (! $this->hasCandidatePosition()) {
+            return $this->response->setStatusCode(403)->setJSON(['message' => 'Pilih jabatan terlebih dahulu.']);
+        }
+
+        $candidateId = (int) session()->get('user_id');
+        $file = $this->request->getFile('pas_foto')
+            ?? $this->request->getFile('photo')
+            ?? ($this->request->getFiles()['documents'][3] ?? null);
+
+        if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
+            return $this->response->setStatusCode(400)->setJSON(['message' => 'Pilih berkas foto terlebih dahulu.']);
+        }
+
+        $catalog = CandidateDocumentCatalog::all();
+        $def = $catalog[3] ?? ['max_size_mb' => 2, 'extensions' => ['jpg', 'jpeg', 'png']];
+        $maxBytes = ($def['max_size_mb'] ?? 2) * 1024 * 1024;
+        $allowedExtensions = $def['extensions'] ?? ['jpg', 'jpeg', 'png'];
+        $ext = strtolower($file->getClientExtension());
+
+        if (! $file->isValid() || $file->hasMoved() || $file->getSize() > $maxBytes || ! in_array($ext, $allowedExtensions, true)) {
+            return $this->response->setStatusCode(400)->setJSON([
+                'message' => 'Format foto tidak valid. Gunakan file JPG, JPEG, atau PNG dengan ukuran maksimal 2 MB.',
+            ]);
+        }
+
+        $savedPath = $this->storeCandidatePhoto($candidateId, $file);
+        if ($savedPath === null) {
+            return $this->response->setStatusCode(500)->setJSON(['message' => 'Gagal menyimpan berkas foto. Silakan coba kembali.']);
+        }
+
+        // Auto regenerate DRH PDF with this newly uploaded photo
+        $db = db_connect();
+        $profile = $db->table('candidate_profile_data')
+            ->where('candidate_id', $candidateId)
+            ->get()->getRowArray();
+        if ($profile && ! empty($profile['drh_data'])) {
+            $cleanDrh = json_decode($profile['drh_data'], true);
+            if (is_array($cleanDrh)) {
+                try {
+                    $this->saveGeneratedDocument(
+                        $candidateId,
+                        CandidateDocumentCatalog::DRH_DOCUMENT_KEY,
+                        'Daftar Riwayat Hidup Terisi Otomatis.pdf',
+                        static fn (string $path) => (new CandidateDrhPdfGenerator())->generate($cleanDrh, $path, $savedPath)
+                    );
+                } catch (\Throwable $e) {
+                    log_message('warning', 'DRH auto-generation after photo upload had an issue: {exception}', ['exception' => $e->getMessage()]);
+                }
+            }
+        }
+
+        return $this->response->setJSON([
+            'success' => true,
+            'message' => 'Pas foto berhasil disimpan dan otomatis disematkan pada PDF DRH.',
+            'photo_url' => base_url('candidate/view-upload/3') . '?v=' . time(),
+            'original_name' => $file->getClientName(),
+        ]);
+    }
+
+    protected function storeCandidatePhoto(int $candidateId, \CodeIgniter\HTTP\Files\UploadedFile $file): ?string
+    {
+        $catalog = CandidateDocumentCatalog::all();
+        $def = $catalog[3] ?? ['max_size_mb' => 2, 'extensions' => ['jpg', 'jpeg', 'png']];
+        $maxBytes = ($def['max_size_mb'] ?? 2) * 1024 * 1024;
+        $allowedExtensions = $def['extensions'] ?? ['jpg', 'jpeg', 'png'];
+        $ext = strtolower($file->getClientExtension());
+
+        if (! $file->isValid() || $file->hasMoved() || $file->getSize() > $maxBytes || ! in_array($ext, $allowedExtensions, true)) {
+            return null;
+        }
+
+        $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
+        if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
+            return null;
+        }
+
+        $storedFilename = bin2hex(random_bytes(16)) . '.' . $ext;
+        if (! $file->move($targetDir, $storedFilename)) {
+            return null;
+        }
+
+        $db = db_connect();
+        $existing = $db->table('candidate_documents')
+            ->where('candidate_id', $candidateId)
+            ->where('document_key', 3)
+            ->get()->getRowArray();
+
+        $record = [
+            'candidate_id' => $candidateId,
+            'document_key' => 3,
+            'original_name' => $file->getClientName(),
+            'stored_filename' => $storedFilename,
+            'review_status' => 'pending',
+            'review_note' => null,
+            'uploaded_at' => date('Y-m-d H:i:s'),
+            'reviewed_at' => null,
+        ];
+
+        try {
+            if ($existing) {
+                $db->table('candidate_documents')->where('id', $existing['id'])->update($record);
+            } else {
+                $db->table('candidate_documents')->insert($record);
+            }
+        } catch (\Throwable $e) {
+            log_message('error', 'Unable to record candidate photo: {exception}', ['exception' => $e->getMessage()]);
+            return null;
+        }
+
+        return $targetDir . DIRECTORY_SEPARATOR . $storedFilename;
+    }
+
+    protected function getCandidatePhotoPath(int $candidateId): ?string
+    {
+        $photoDoc = db_connect()->table('candidate_documents')
+            ->where('candidate_id', $candidateId)
+            ->where('document_key', 3)
+            ->get()->getRowArray();
+
+        if ($photoDoc && ! empty($photoDoc['stored_filename'])) {
+            $file = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId . DIRECTORY_SEPARATOR . $photoDoc['stored_filename'];
+            if (is_file($file)) {
+                return $file;
+            }
+        }
+        return null;
     }
 }

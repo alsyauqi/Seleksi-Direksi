@@ -233,7 +233,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             </div>
         </div>
 
-        <form action="<?= base_url('candidate/drh') ?>" method="post" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" novalidate>
+        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" novalidate>
             <p class="drh-draft-status" data-drh-draft-status data-save-state="<?= $drhSavedAt ? 'saved' : 'info' ?>" role="status" aria-live="polite">
                 <?php if ($drhSavedAt): ?>
                     Draf terakhir tersimpan <?= esc(date('d/m/Y H:i', strtotime($drhSavedAt))) ?>. Perubahan berikutnya akan tersimpan otomatis.
@@ -273,6 +273,57 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                         <fieldset class="drh-section">
                             <?php $sectionTitle = preg_match('/^([A-Z])\.\s*(.+)$/u', $section['title'], $sectionMatch) ? [$sectionMatch[1], $sectionMatch[2]] : [null, $section['title']]; ?>
                             <legend><?php if ($sectionTitle[0]): ?><span class="registration-step" aria-hidden="true"><?= esc($sectionTitle[0]) ?></span><span class="sr-only"><?= esc($sectionTitle[0]) ?>. </span><?php endif; ?><?= esc($sectionTitle[1]) ?></legend>
+                            <?php if ($sectionKey === 'personal'): ?>
+                                <div class="drh-photo-card" data-drh-photo-card data-upload-url="<?= base_url('candidate/drh/photo') ?>">
+                                    <div class="drh-photo-frame-wrapper">
+                                        <div class="drh-photo-frame" data-drh-photo-frame>
+                                            <?php if (! empty($candidatePhoto['uploaded']) && ! empty($candidatePhoto['preview_url'])): ?>
+                                                <img src="<?= esc($candidatePhoto['preview_url']) ?>" alt="Pas foto <?= esc($candidate['name']) ?>" class="drh-photo-img" data-drh-photo-preview>
+                                                <div class="drh-photo-placeholder" data-drh-photo-placeholder hidden>
+                                                    <svg class="drh-photo-placeholder-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                                        <circle cx="12" cy="13" r="4"></circle>
+                                                    </svg>
+                                                    <span class="drh-photo-placeholder-size">4 × 6 cm</span>
+                                                    <span class="drh-photo-placeholder-bg">Latar Merah</span>
+                                                </div>
+                                            <?php else: ?>
+                                                <div class="drh-photo-placeholder" data-drh-photo-placeholder>
+                                                    <svg class="drh-photo-placeholder-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                                        <circle cx="12" cy="13" r="4"></circle>
+                                                    </svg>
+                                                    <span class="drh-photo-placeholder-size">4 × 6 cm</span>
+                                                    <span class="drh-photo-placeholder-bg">Latar Merah</span>
+                                                </div>
+                                                <img src="" alt="Pratinjau pas foto" class="drh-photo-img" data-drh-photo-preview hidden>
+                                            <?php endif; ?>
+                                        </div>
+                                        <span class="drh-photo-dimension-badge">Ukuran 4 × 6 cm</span>
+                                    </div>
+                                    <div class="drh-photo-content">
+                                        <div class="drh-photo-header">
+                                            <h4 class="drh-photo-title">Pas Foto Berwarna Terbaru (4 × 6 cm)</h4>
+                                            <span class="drh-photo-status <?= ! empty($candidatePhoto['uploaded']) ? 'status-uploaded' : 'status-pending' ?>" data-drh-photo-status>
+                                                <?= ! empty($candidatePhoto['uploaded']) ? 'Foto Tersimpan' : 'Wajib Diunggah' ?>
+                                            </span>
+                                        </div>
+                                        <p class="drh-photo-desc">
+                                            Wajib menggunakan pas foto formal terbaru ukuran <strong>4 × 6 cm</strong> berlatar belakang <strong>merah</strong>. Foto ini akan otomatis disematkan ke dalam <strong>PDF Daftar Riwayat Hidup (DRH)</strong> dan tersimpan pada Dokumen Wajib Anda.
+                                        </p>
+                                        <div class="drh-photo-actions">
+                                            <label class="btn btn-outline btn-small drh-photo-upload-btn" tabindex="0">
+                                                <span data-drh-photo-btn-text><?= ! empty($candidatePhoto['uploaded']) ? 'Ganti Pas Foto' : 'Pilih Pas Foto' ?></span>
+                                                <input type="file" name="pas_foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-drh-photo-input class="sr-only">
+                                            </label>
+                                            <span class="drh-photo-file-info" data-drh-photo-info>
+                                                <?= ! empty($candidatePhoto['original_name']) ? esc($candidatePhoto['original_name']) : 'Format JPG, JPEG, PNG (Maks. 2 MB)' ?>
+                                            </span>
+                                        </div>
+                                        <p class="drh-photo-upload-feedback" data-drh-photo-feedback role="status" aria-live="polite" hidden></p>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                     <?php if (empty($section['repeater'])): ?>
                         <div class="drh-field-grid">
                             <?php foreach ($section['fields'] as $field): ?>
@@ -988,5 +1039,120 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             }
         });
     });
+
+    const photoInput = document.querySelector('[data-drh-photo-input]');
+    const photoCard = document.querySelector('[data-drh-photo-card]');
+    if (photoInput && photoCard) {
+        const photoPreview = photoCard.querySelector('[data-drh-photo-preview]');
+        const photoPlaceholder = photoCard.querySelector('[data-drh-photo-placeholder]');
+        const photoStatus = photoCard.querySelector('[data-drh-photo-status]');
+        const photoBtnText = photoCard.querySelector('[data-drh-photo-btn-text]');
+        const photoInfo = photoCard.querySelector('[data-drh-photo-info]');
+        const photoFeedback = photoCard.querySelector('[data-drh-photo-feedback]');
+        const uploadUrl = photoCard.dataset.uploadUrl;
+
+        photoInput.addEventListener('change', async () => {
+            const file = photoInput.files && photoInput.files[0];
+            if (!file) return;
+
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!validTypes.includes(file.type) && !/\.(jpe?g|png)$/i.test(file.name)) {
+                if (photoFeedback) {
+                    photoFeedback.hidden = false;
+                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
+                    photoFeedback.textContent = 'Format berkas tidak valid. Harap pilih gambar JPG atau PNG.';
+                }
+                photoInput.value = '';
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+                if (photoFeedback) {
+                    photoFeedback.hidden = false;
+                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
+                    photoFeedback.textContent = 'Ukuran berkas melebihi batas 2 MB (' + sizeMb + ' MB).';
+                }
+                photoInput.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (photoPreview) {
+                    photoPreview.src = e.target.result;
+                    photoPreview.hidden = false;
+                }
+                if (photoPlaceholder) {
+                    photoPlaceholder.hidden = true;
+                }
+            };
+            reader.readAsDataURL(file);
+
+            if (photoInfo) {
+                photoInfo.textContent = file.name;
+            }
+            if (photoFeedback) {
+                photoFeedback.hidden = false;
+                photoFeedback.className = 'drh-photo-upload-feedback';
+                photoFeedback.textContent = 'Mengunggah pas foto dan memperbarui PDF DRH…';
+            }
+
+            const formData = new FormData();
+            formData.append('pas_foto', file);
+
+            try {
+                const response = await fetch(uploadUrl, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: formData,
+                });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    if (photoFeedback) {
+                        photoFeedback.hidden = false;
+                        photoFeedback.className = 'drh-photo-upload-feedback feedback-success';
+                        photoFeedback.textContent = result.message || 'Pas foto berhasil disimpan.';
+                    }
+                    if (photoStatus) {
+                        photoStatus.textContent = 'Foto Tersimpan';
+                        photoStatus.className = 'drh-photo-status status-uploaded';
+                    }
+                    if (photoBtnText) {
+                        photoBtnText.textContent = 'Ganti Pas Foto';
+                    }
+                    if (result.photo_url && photoPreview) {
+                        photoPreview.src = result.photo_url;
+                    }
+                    const doc3 = document.getElementById('candidate-document-3');
+                    if (doc3) {
+                        doc3.dataset.status = 'uploaded';
+                        doc3.dataset.uploaded = '1';
+                        const statusBadge = doc3.querySelector('.upload-status');
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Menunggu review';
+                            statusBadge.className = 'upload-status status-review';
+                        }
+                        const fileNameEl = doc3.querySelector('.selected-file-name');
+                        if (fileNameEl && result.original_name) {
+                            fileNameEl.textContent = result.original_name;
+                        }
+                    }
+                } else {
+                    if (photoFeedback) {
+                        photoFeedback.hidden = false;
+                        photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
+                        photoFeedback.textContent = result.message || 'Gagal mengunggah pas foto.';
+                    }
+                }
+            } catch (err) {
+                if (photoFeedback) {
+                    photoFeedback.hidden = false;
+                    photoFeedback.className = 'drh-photo-upload-feedback feedback-error';
+                    photoFeedback.textContent = 'Terjadi kesalahan jaringan saat mengunggah foto.';
+                }
+            }
+        });
+    }
 </script>
 <?= $this->endSection() ?>
