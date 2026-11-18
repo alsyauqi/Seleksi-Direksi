@@ -145,17 +145,47 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 
     <section class="summary-grid modern-grid">
         <article class="summary-card summary-highlight">
+            <div class="summary-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+            </div>
             <span class="label">Progress Dokumen Wajib</span>
             <span class="value" data-upload-progress><?= $requiredProgressPercent ?>%</span>
             <div class="meta"><?= $uploadedRequiredDocumentCount ?> dari <?= count($requiredDocuments) ?> dokumen wajib sudah tersimpan</div>
             <div class="progress-track<?= $requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? ' progress-complete' : '' ?>" role="progressbar" aria-label="Kelengkapan unggah dokumen wajib" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $requiredProgressPercent ?>"><span class="progress-fill" data-upload-fill style="width: <?= $requiredProgressPercent ?>%"></span></div>
         </article>
         <article class="summary-card">
+            <div class="summary-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+            </div>
             <span class="label">Dokumen Wajib</span>
             <span class="value"><?= count($requiredDocuments) ?></span>
             <div class="meta">Dokumen identitas dan formulir seleksi yang harus diunggah</div>
         </article>
         <article class="summary-card <?= $revisionCount > 0 ? 'summary-revision-warning' : 'summary-revision-neutral' ?>">
+            <div class="summary-card-icon" aria-hidden="true">
+                <?php if ($revisionCount > 0): ?>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <?php else: ?>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <?php endif; ?>
+            </div>
             <span class="label">Perlu Diperbaiki</span>
             <span class="value"><?= $revisionCount ?></span>
             <div class="meta">Berkas yang memiliki catatan dari panitia</div>
@@ -194,14 +224,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     ?>
                     <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
                         <div class="doc-header-row">
-                            <span class="doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
-                        </div>
-                        <div class="doc-upload-status-row">
-                            <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-label="<?= esc($savedDocumentLabel) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
-                                <?= esc($savedDocumentLabel) ?>
-                            </span>
-                            <span class="selected-file-name"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
-                        </div>
+                            <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
                         <?php if ($document['review_note']): ?>
                             <p class="doc-review-note"><strong>Catatan panitia:</strong> <?= esc($document['review_note']) ?><?php if ($document['review_status'] === 'revision'): ?><br><span>Perbaiki berkas ini, lalu pilih file pengganti untuk mengirim ulang.</span><?php endif; ?></p>
                         <?php endif; ?>
@@ -441,7 +464,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     <div class="form-actions drh-step-actions">
                         <p><?= $drhTabIndex < count($drhTabs) - 1
                             ? 'Langkah ' . ($drhTabIndex + 1) . ' dari ' . count($drhTabs) . '. Draf tersimpan otomatis, Anda dapat melanjutkan kapan saja.'
-                            : 'Langkah terakhir. Setelah disimpan, PDF Daftar Riwayat Hidup dibuat otomatis pada Dokumen Wajib nomor 9.' ?></p>
+                            : 'Langkah terakhir. Setelah disimpan, PDF Daftar Riwayat Hidup dibuat otomatis pada Dokumen Wajib nomor 16.' ?></p>
                         <div class="form-actions-buttons">
                             <?php if ($drhTabIndex > 0): ?>
                                 <button type="button" class="btn btn-outline" data-drh-previous>Sebelumnya</button>
@@ -488,7 +511,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     ?>
                     <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
                         <div class="doc-header-row">
-                            <span class="doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
+                            <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
                             <?php if ($document['download_url']): ?>
                                 <a href="<?= esc($document['download_url']) ?>" class="link-inline" target="_blank" rel="noopener noreferrer" <?= $document['generated'] ? '' : 'download' ?>>
                                     <?= $document['generated'] ? 'Unduh PDF Terisi Otomatis' : 'Unduh Form' ?>
@@ -504,15 +527,6 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                             </span>
                             <span class="selected-file-name"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                         </div>
-                        <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY): ?>
-                            <p class="doc-review-note">
-                                <?= $document['generated']
-                                    ? 'PDF ini terisi otomatis dari data Form Pendaftaran.'
-                                    : 'Lengkapi Form Pendaftaran agar PDF ini terisi dan tersimpan otomatis.' ?>
-                                Anda tetap dapat mengunggah salinan yang sudah ditandatangani.
-                                <a href="<?= base_url('candidate/position') ?>" class="link-inline"><?= $document['generated'] ? 'Ubah Form Pendaftaran' : 'Isi Form Pendaftaran' ?></a>
-                            </p>
-                        <?php endif; ?>
                         <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY): ?>
                             <p class="doc-review-note">
                                 <?= $document['generated']
@@ -528,7 +542,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                             <a href="<?= esc($document['preview_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file tersimpan</a>
                         <?php endif; ?>
                         <label class="document-file-picker">
-                            <span><?= in_array((int) $document['id'], [\App\Libraries\CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY, \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY], true) ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                            <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
                             <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
                         </label>
                         <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>

@@ -643,17 +643,19 @@ class Candidate extends BaseController
         }
 
         $documents = [];
+        $displayNumber = 0;
         foreach (CandidateDocumentCatalog::forPosition($position) as $documentKey => $definition) {
+            $displayNumber++;
             $upload = $stored[$documentKey] ?? null;
             $generatedDownloads = [
                 CandidateDocumentCatalog::DRH_DOCUMENT_KEY => ['Daftar Riwayat Hidup Terisi', 'candidate/download-drh'],
-                CandidateDocumentCatalog::REGISTRATION_FORM_DOCUMENT_KEY => ['Form Pendaftaran Terisi', 'candidate/download-registration-form'],
             ];
             $generatedDownload = $generatedDownloads[$documentKey] ?? null;
             $isGenerated = $generatedDownload !== null
                 && str_starts_with((string) ($upload['original_name'] ?? ''), $generatedDownload[0]);
             $documents[] = [
                 'id' => $documentKey,
+                'display_number' => $displayNumber,
                 'name' => $definition['name'],
                 'file' => $definition['file'],
                 'download_url' => $isGenerated

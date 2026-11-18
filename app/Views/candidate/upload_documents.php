@@ -40,7 +40,7 @@
                 <div class="formal-doc-row" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>">
                     <div class="formal-doc-left">
                         <div class="formal-doc-label-wrap">
-                            <span class="formal-doc-label"><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></span>
+                            <span class="formal-doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
                             <small class="formal-doc-note">Dokumen wajib · Maks. <?= (int) $document['max_size_mb'] ?> MB</small>
                         </div>
                         <div class="formal-doc-meta">

@@ -58,30 +58,69 @@ $drhFieldLabels = [
 $candidatePositions = array_values(array_unique(array_filter(array_column($candidates, 'position'))));
 sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
 ?>
-<div class="dashboard-shell">
-    <header class="page-header">
-        <span class="eyebrow eyebrow-dark">Panel Panitia</span>
-        <h1>Verifikasi Kandidat</h1>
-        <p>Periksa dokumen persyaratan yang dikirim kandidat dan berikan hasil review per dokumen.</p>
+<div class="dashboard-shell admin-dashboard-shell">
+    <header class="page-header admin-page-header">
+        <div class="admin-header-content">
+            <span class="eyebrow eyebrow-dark">Panel Panitia</span>
+            <h1>Verifikasi Kandidat</h1>
+            <p>Periksa dokumen persyaratan yang dikirim kandidat dan berikan hasil review per dokumen.</p>
+        </div>
+        <div class="admin-header-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+        </div>
     </header>
 
     <section class="summary-grid modern-grid">
         <article class="summary-card summary-highlight">
+            <div class="summary-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
             <span class="label">Jumlah Kandidat</span>
             <span class="value"><?= (int) $totals['candidates'] ?></span>
             <div class="meta">Akun kandidat terdaftar</div>
         </article>
-        <article class="summary-card">
+        <article class="summary-card summary-card-pending">
+            <div class="summary-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
             <span class="label">Menunggu Review</span>
             <span class="value"><?= (int) $totals['pending'] ?></span>
             <div class="meta">Dokumen baru diunggah</div>
         </article>
-        <article class="summary-card">
+        <article class="summary-card <?= (int) $totals['revision'] > 0 ? 'summary-revision-warning' : 'summary-revision-neutral' ?>">
+            <div class="summary-card-icon" aria-hidden="true">
+                <?php if ((int) $totals['revision'] > 0): ?>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <?php else: ?>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <?php endif; ?>
+            </div>
             <span class="label">Tidak Memenuhi Syarat</span>
             <span class="value"><?= (int) $totals['revision'] ?></span>
             <div class="meta">Dokumen menunggu perbaikan kandidat</div>
         </article>
     </section>
+
 
     <div class="admin-review-layout">
         <section class="dashboard-panel">
@@ -245,7 +284,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                         <article class="admin-document-card">
                             <div class="admin-document-heading">
                                 <div>
-                                    <strong><?= (int) $document['id'] + 1 ?>. <?= esc($document['name']) ?></strong>
+                                    <strong><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></strong>
                                     <?php if ($document['uploaded']): ?>
                                         <small><?= esc($document['filename']) ?> · <?= esc($document['uploaded_at']) ?></small>
                                     <?php else: ?>

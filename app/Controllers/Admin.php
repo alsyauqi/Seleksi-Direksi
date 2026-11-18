@@ -66,10 +66,13 @@ class Admin extends BaseController
         $drhData = [];
         $documentTotal = $selected ? count(CandidateDocumentCatalog::forPosition($selected['position'])) : count(CandidateDocumentCatalog::all());
         if ($selected) {
+            $displayNumber = 0;
             foreach (CandidateDocumentCatalog::forPosition($selected['position']) as $key => $definition) {
+                $displayNumber++;
                 $record = $documentsByCandidate[$selectedId][$key] ?? null;
                 $selectedDocuments[] = [
                     'id' => $key,
+                    'display_number' => $displayNumber,
                     'name' => $definition['name'],
                     'group' => $definition['group'],
                     'uploaded' => $record !== null,
