@@ -1,0 +1,87 @@
+INFO - 2026-11-26 01:06:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:06:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:06:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:06:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:06:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:24:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-26 01:24:32 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:186
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php(186): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'seleksi_rri', 3306, '', 0)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(639): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(23): App\Controllers\Candidate->buildDocumentList('Direktur Utama')
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Candidate->index()
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(639): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Candidate.php(23): App\Controllers\Candidate->buildDocumentList('Direktur Utama')
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Candidate->index()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#12 {main}
+CRITICAL - 2026-11-26 01:24:32 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: candidate]
+in SYSTEMPATH\Database\BaseConnection.php on line 457.
+ 1 SYSTEMPATH\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1629): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `candidate_documents`
+WHERE `candidate_id` = :candidate_id:', [...], false)
+ 3 APPPATH\Controllers\Candidate.php(639): CodeIgniter\Database\BaseBuilder->get()
+ 4 APPPATH\Controllers\Candidate.php(23): App\Controllers\Candidate->buildDocumentList('Direktur Utama')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->index()
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-11-26 01:24:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:24:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:24:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:24:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:24:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:25:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:25:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:25:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:25:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:25:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:30:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 01:30:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:02:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:02:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:03:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:04:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:04:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:05:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:06:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-11-26 14:06:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

@@ -1,0 +1,655 @@
+{
+  "generated_at": "2026-11-29",
+  "screenshot_count": 62,
+  "items": [
+    {
+      "no": 1,
+      "description": "Kickoff dan pengelolaan proyek - Rencana kerja, jadwal, koordinasi, pemantauan risiko, dan rapat kemajuan.",
+      "difficulty": "Menengah",
+      "vol": 4,
+      "rate": 380000,
+      "amount_formula": "=D7*F7",
+      "source": "README.md",
+      "line": 1,
+      "caption": "Konsep dan konteks portal",
+      "screen": null,
+      "image": "Screenshot/Bukti_01.png"
+    },
+    {
+      "no": 2,
+      "description": "Penggalian kebutuhan dan pemetaan proses - Pemetaan alur kandidat, admin, dokumen wajib, status review, dan kebutuhan operasional seleksi.",
+      "difficulty": "Tinggi",
+      "vol": 4,
+      "rate": 475000,
+      "amount_formula": "=D8*F8",
+      "source": "app/Config/Routes.php",
+      "line": 10,
+      "caption": "Peta route dan batas modul",
+      "screen": null,
+      "image": "Screenshot/Bukti_02.png"
+    },
+    {
+      "no": 3,
+      "description": "Analisis kebutuhan dan rancangan teknis - Rancangan komponen CodeIgniter 4, skema data, hak akses, alur unggah, dan integrasi email/PDF.",
+      "difficulty": "Sangat Tinggi",
+      "vol": 4,
+      "rate": 597000,
+      "amount_formula": "=D9*F9",
+      "source": "app/Database/Migrations/2026-10-06-000001_CreateCandidatePortalTables.php",
+      "line": 7,
+      "caption": "Fondasi skema dan migrasi",
+      "screen": null,
+      "image": "Screenshot/Bukti_03.png"
+    },
+    {
+      "no": 4,
+      "description": "Rancangan UI/UX portal - Wireframe dan rancangan tampilan landing, autentikasi, kandidat, DRH, dan admin.",
+      "difficulty": "Menengah",
+      "vol": 4,
+      "rate": 380000,
+      "amount_formula": "=D11*F11",
+      "source": "app/Views/landing.php",
+      "line": 9,
+      "caption": "Layar landing publik",
+      "screen": "home",
+      "image": "Screenshot/Bukti_04.png"
+    },
+    {
+      "no": 5,
+      "description": "Implementasi kerangka tampilan dan komponen bersama - Layout, navigasi, notifikasi, komponen formulir, gaya responsif, dan identitas visual.",
+      "difficulty": "Menengah",
+      "vol": 3,
+      "rate": 380000,
+      "amount_formula": "=D12*F12",
+      "source": "app/Views/layouts/main.php",
+      "line": 1,
+      "caption": "Kerangka dan navigasi aplikasi",
+      "screen": "home",
+      "image": "Screenshot/Bukti_05.png"
+    },
+    {
+      "no": 6,
+      "description": "Fondasi aplikasi dan konfigurasi lingkungan - Konfigurasi CodeIgniter, struktur aplikasi, environment lokal, logging, dan konfigurasi awal.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D13*F13",
+      "source": "app/Config/App.php",
+      "line": 19,
+      "caption": "Konfigurasi aplikasi CodeIgniter",
+      "screen": null,
+      "image": "Screenshot/Bukti_06.png"
+    },
+    {
+      "no": 7,
+      "description": "Rancangan database dan migrasi - Tabel akun portal, dokumen, profil DRH, form pendaftaran, token reset, serta migrasi data katalog.",
+      "difficulty": "Tinggi",
+      "vol": 4,
+      "rate": 475000,
+      "amount_formula": "=D14*F14",
+      "source": "app/Database/Migrations/2026-10-20-000008_CreateCandidateRegistrationForms.php",
+      "line": 7,
+      "caption": "Migrasi form pendaftaran kandidat",
+      "screen": null,
+      "image": "Screenshot/Bukti_07.png"
+    },
+    {
+      "no": 8,
+      "description": "Penyiapan deployment dan environment - Panduan environment, konfigurasi PHP/upload, direktori writable, serta prosedur rilis awal.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D15*F15",
+      "source": "README.md",
+      "line": 18,
+      "caption": "Panduan penyiapan dan rilis",
+      "screen": null,
+      "image": "Screenshot/Bukti_08.png"
+    },
+    {
+      "no": 9,
+      "description": "Registrasi kandidat dan validasi akun - Registrasi dengan NIK/nama/email, pemeriksaan duplikasi, validasi, dan hashing password.",
+      "difficulty": "Menengah",
+      "vol": 3,
+      "rate": 380000,
+      "amount_formula": "=D17*F17",
+      "source": "app/Controllers/Auth.php",
+      "line": 42,
+      "caption": "Validasi dan pembuatan akun kandidat",
+      "screen": "register",
+      "image": "Screenshot/Bukti_09.png"
+    },
+    {
+      "no": 10,
+      "description": "Login, sesi, logout, dan kontrol role - Autentikasi akun, regenerasi sesi, pengalihan berdasarkan role, dan proteksi halaman.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D18*F18",
+      "source": "app/Controllers/Auth.php",
+      "line": 12,
+      "caption": "Login, sesi, dan pengalihan role",
+      "screen": "login",
+      "image": "Screenshot/Bukti_10.png"
+    },
+    {
+      "no": 11,
+      "description": "Antarmuka autentikasi - Halaman login, registrasi, validasi form, pesan hasil, dan layout adaptif.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D19*F19",
+      "source": "app/Views/auth/login.php",
+      "line": 14,
+      "caption": "Layar autentikasi",
+      "screen": "login",
+      "image": "Screenshot/Bukti_11.png"
+    },
+    {
+      "no": 12,
+      "description": "Reset password berbasis token - Permintaan reset, token sekali pakai, kedaluwarsa 60 menit, batas permintaan, dan perubahan password.",
+      "difficulty": "Tinggi",
+      "vol": 3,
+      "rate": 475000,
+      "amount_formula": "=D20*F20",
+      "source": "app/Controllers/Auth.php",
+      "line": 105,
+      "caption": "Alur token reset dan pembatasan permintaan",
+      "screen": "forgot",
+      "image": "Screenshot/Bukti_12.png"
+    },
+    {
+      "no": 13,
+      "description": "Email reset password dan konfigurasi SMTP - Template email, tautan reset, konfigurasi SMTP, dan pencatatan kegagalan pengiriman.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D21*F21",
+      "source": "app/Controllers/Auth.php",
+      "line": 250,
+      "caption": "Integrasi email reset password",
+      "screen": "forgot",
+      "image": "Screenshot/Bukti_13.png"
+    },
+    {
+      "no": 14,
+      "description": "Pemilihan jabatan dan aturan kelayakan form - Pilihan enam jabatan direksi, validasi posisi, aturan NIP wajib untuk dua posisi, dan pencegahan perubahan setelah dipilih.",
+      "difficulty": "Tinggi",
+      "vol": 3,
+      "rate": 475000,
+      "amount_formula": "=D23*F23",
+      "source": "app/Libraries/CandidatePosition.php",
+      "line": 7,
+      "caption": "Daftar jabatan dan aturan NIP",
+      "screen": null,
+      "image": "Screenshot/Bukti_14.png"
+    },
+    {
+      "no": 15,
+      "description": "Form pendaftaran dan penyimpanan data - Form data pendaftaran, validasi server, pengisian nilai bawaan dari DRH, dan penyimpanan.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D24*F24",
+      "source": "app/Controllers/Candidate.php",
+      "line": 96,
+      "caption": "Validasi dan simpan pendaftaran posisi",
+      "screen": null,
+      "image": "Screenshot/Bukti_15.png"
+    },
+    {
+      "no": 16,
+      "description": "Antarmuka pemilihan jabatan/form pendaftaran - Tampilan pemilihan jabatan, form pendaftaran, status simpan, dan validasi sisi pengguna.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D25*F25",
+      "source": "app/Views/candidate/select_position.php",
+      "line": 56,
+      "caption": "Antarmuka jabatan dan pendaftaran",
+      "screen": null,
+      "image": "Screenshot/Bukti_16.png"
+    },
+    {
+      "no": 17,
+      "description": "Pembuatan PDF Form Pendaftaran - Pembuatan PDF terisi otomatis dari data pendaftaran dengan template yang tersedia.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D26*F26",
+      "source": "app/Libraries/CandidateRegistrationPdfGenerator.php",
+      "line": 26,
+      "caption": "Generator PDF form pendaftaran",
+      "screen": null,
+      "image": "Screenshot/Bukti_17.png"
+    },
+    {
+      "no": 18,
+      "description": "Katalog dokumen dan aturan per jabatan - Pengelolaan 16 slot katalog, dokumen khusus PNS, label, format, ukuran, dan dokumen contoh unduhan.",
+      "difficulty": "Tinggi",
+      "vol": 3,
+      "rate": 475000,
+      "amount_formula": "=D28*F28",
+      "source": "app/Libraries/CandidateDocumentCatalog.php",
+      "line": 18,
+      "caption": "Katalog dokumen dan aturan posisi",
+      "screen": null,
+      "image": "Screenshot/Bukti_18.png"
+    },
+    {
+      "no": 19,
+      "description": "Unggah aman dan penyimpanan dokumen - Validasi format/ukuran maksimum 2 MB, nama penyimpanan acak, metadata database, dan penyimpanan privat per kandidat.",
+      "difficulty": "Sangat Tinggi",
+      "vol": 4,
+      "rate": 597000,
+      "amount_formula": "=D29*F29",
+      "source": "app/Controllers/Candidate.php",
+      "line": 193,
+      "caption": "Validasi dan penyimpanan unggahan",
+      "screen": null,
+      "image": "Screenshot/Bukti_19.png"
+    },
+    {
+      "no": 20,
+      "description": "Pratinjau, unduh, dan unggah ulang - Akses dokumen milik sendiri, pratinjau/unduh terkendali, penggantian berkas, dan status menunggu review.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D30*F30",
+      "source": "app/Controllers/Candidate.php",
+      "line": 1054,
+      "caption": "Otorisasi akses pratinjau/unduh",
+      "screen": null,
+      "image": "Screenshot/Bukti_20.png"
+    },
+    {
+      "no": 21,
+      "description": "Antarmuka unggah, progres, dan validasi berkas - Form unggah dokumen, indikator progres/status, pesan validasi, dan alur unggah ulang.",
+      "difficulty": "Menengah",
+      "vol": 3,
+      "rate": 380000,
+      "amount_formula": "=D31*F31",
+      "source": "app/Views/candidate/upload_documents.php",
+      "line": 38,
+      "caption": "Layar unggah dokumen",
+      "screen": null,
+      "image": "Screenshot/Bukti_21.png"
+    },
+    {
+      "no": 22,
+      "description": "Email konfirmasi unggah - Notifikasi setelah unggah dan penanganan kegagalan email melalui log.",
+      "difficulty": "Rendah",
+      "vol": 1,
+      "rate": 305545,
+      "amount_formula": "=D32*F32",
+      "source": "app/Controllers/Candidate.php",
+      "line": 1079,
+      "caption": "Email konfirmasi unggah",
+      "screen": null,
+      "image": "Screenshot/Bukti_22.png"
+    },
+    {
+      "no": 23,
+      "description": "Struktur data dan validasi DRH - Skema data pribadi, keluarga, pendidikan, riwayat kerja, dan bagian berulang dengan batas data.",
+      "difficulty": "Tinggi",
+      "vol": 3,
+      "rate": 475000,
+      "amount_formula": "=D34*F34",
+      "source": "app/Controllers/Candidate.php",
+      "line": 831,
+      "caption": "Skema data dan validasi DRH",
+      "screen": null,
+      "image": "Screenshot/Bukti_23.png"
+    },
+    {
+      "no": 24,
+      "description": "Form DRH dinamis dan pengalaman berulang - Implementasi section DRH, tambah/hapus baris pendidikan/pengalaman, validasi akhir, dan progres kelengkapan.",
+      "difficulty": "Sangat Tinggi",
+      "vol": 4,
+      "rate": 597000,
+      "amount_formula": "=D35*F35",
+      "source": "app/Views/candidate/dashboard.php",
+      "line": 249,
+      "caption": "Layar formulir DRH",
+      "screen": null,
+      "image": "Screenshot/Bukti_24.png"
+    },
+    {
+      "no": 25,
+      "description": "Simpan draf otomatis DRH - Penyimpanan draf asynchronous, indikator waktu/status, kegagalan, dan percobaan ulang.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D36*F36",
+      "source": "app/Views/candidate/dashboard.php",
+      "line": 905,
+      "caption": "Penyimpanan draf otomatis DRH",
+      "screen": null,
+      "image": "Screenshot/Bukti_25.png"
+    },
+    {
+      "no": 26,
+      "description": "Data wilayah, umur, dan foto DRH - Pemetaan provinsi/kabupaten, perhitungan umur, pratinjau dan unggah foto DRH.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D37*F37",
+      "source": "app/Controllers/Candidate.php",
+      "line": 768,
+      "caption": "Data wilayah, umur, dan foto kandidat",
+      "screen": null,
+      "image": "Screenshot/Bukti_26.png"
+    },
+    {
+      "no": 27,
+      "description": "Generator PDF Daftar Riwayat Hidup - Pemetaan data DRH ke template PDF dan pengelolaan hasil dokumen terisi otomatis.",
+      "difficulty": "Sangat Tinggi",
+      "vol": 3,
+      "rate": 597000,
+      "amount_formula": "=D38*F38",
+      "source": "app/Libraries/CandidateDrhPdfGenerator.php",
+      "line": 43,
+      "caption": "Generator dan tata letak PDF DRH",
+      "screen": null,
+      "image": "Screenshot/Bukti_27.png"
+    },
+    {
+      "no": 28,
+      "description": "Dashboard antrean dan pencarian kandidat - Daftar kandidat, pencarian nama/email/NIK, filter status dokumen dan jabatan, serta ringkasan progres.",
+      "difficulty": "Tinggi",
+      "vol": 3,
+      "rate": 475000,
+      "amount_formula": "=D40*F40",
+      "source": "app/Controllers/Admin.php",
+      "line": 10,
+      "caption": "Antrean admin dan ringkasan kandidat",
+      "screen": null,
+      "image": "Screenshot/Bukti_28.png"
+    },
+    {
+      "no": 29,
+      "description": "Detail kandidat dan pemeriksaan DRH/dokumen - Tampilan detail kandidat, tab data pribadi/DRH/dokumen, tautan file, dan statistik review.",
+      "difficulty": "Menengah",
+      "vol": 3,
+      "rate": 380000,
+      "amount_formula": "=D41*F41",
+      "source": "app/Controllers/Admin.php",
+      "line": 65,
+      "caption": "Detail kandidat, dokumen, dan DRH",
+      "screen": null,
+      "image": "Screenshot/Bukti_29.png"
+    },
+    {
+      "no": 30,
+      "description": "Keputusan review dan catatan revisi - Aksi memenuhi syarat/perlu revisi, validasi alasan, simpan status, dan alur dokumen revisi.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D42*F42",
+      "source": "app/Controllers/Admin.php",
+      "line": 111,
+      "caption": "Validasi dan simpan keputusan review",
+      "screen": null,
+      "image": "Screenshot/Bukti_30.png"
+    },
+    {
+      "no": 31,
+      "description": "Antarmuka review admin - Form keputusan, catatan revisi, navigasi detail, filter, dan tampilan responsif admin.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D43*F43",
+      "source": "app/Views/admin/dashboard.php",
+      "line": 312,
+      "caption": "Layar review admin",
+      "screen": null,
+      "image": "Screenshot/Bukti_31.png"
+    },
+    {
+      "no": 32,
+      "description": "Penguatan keamanan aplikasi - Tinjauan kontrol akses, validasi input, CSRF, session, file upload privat, dan pemeriksaan akses antar akun.",
+      "difficulty": "Sangat Tinggi",
+      "vol": 2,
+      "rate": 597000,
+      "amount_formula": "=D45*F45",
+      "source": "app/Config/Filters.php",
+      "line": 28,
+      "caption": "Proteksi CSRF pada permintaan aplikasi",
+      "screen": null,
+      "image": "Screenshot/Bukti_32.png"
+    },
+    {
+      "no": 33,
+      "description": "Uji unit dan integrasi fitur utama - Pengujian autentikasi, aturan jabatan, katalog dokumen, generator PDF, serta alur kandidat/admin.",
+      "difficulty": "Tinggi",
+      "vol": 5,
+      "rate": 475000,
+      "amount_formula": "=D46*F46",
+      "source": "tests/unit/CandidateDocumentCatalogTest.php",
+      "line": 11,
+      "caption": "Tes unit katalog dokumen",
+      "screen": null,
+      "image": "Screenshot/Bukti_33.png"
+    },
+    {
+      "no": 34,
+      "description": "Uji antarmuka, unggah, dan browser - Uji layout ponsel, navigasi tab/keyboard, validasi upload, dan perilaku pada browser sasaran.",
+      "difficulty": "Menengah",
+      "vol": 2,
+      "rate": 380000,
+      "amount_formula": "=D47*F47",
+      "source": "tests/frontend/candidate-drh-photo.test.js",
+      "line": 127,
+      "caption": "Tes perilaku upload foto dan status",
+      "screen": null,
+      "image": "Screenshot/Bukti_34.png"
+    },
+    {
+      "no": 35,
+      "description": "UAT, perbaikan temuan, dan verifikasi rilis - Pendampingan uji penerimaan, pencatatan temuan, verifikasi perbaikan, dan sign-off.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D48*F48",
+      "source": "tests/frontend/candidate-dashboard-tabs.test.js",
+      "line": 39,
+      "caption": "Tes interaksi tab kandidat",
+      "screen": null,
+      "image": "Screenshot/Bukti_35.png"
+    },
+    {
+      "no": 36,
+      "description": "Dokumentasi operasional dan panduan pengguna - Dokumentasi instalasi, migrasi, pembuatan admin awal, SMTP, batas upload, dan alur penggunaan.",
+      "difficulty": "Rendah",
+      "vol": 2,
+      "rate": 305000,
+      "amount_formula": "=D50*F50",
+      "source": "README.md",
+      "line": 73,
+      "caption": "Panduan operasional email dan konfigurasi",
+      "screen": null,
+      "image": "Screenshot/Bukti_36.png"
+    },
+    {
+      "no": 37,
+      "description": "Rilis produksi dan serah terima - Checklist rilis, konfigurasi produksi, smoke test, dan serah terima teknis.",
+      "difficulty": "Tinggi",
+      "vol": 2,
+      "rate": 475000,
+      "amount_formula": "=D51*F51",
+      "source": "README.md",
+      "line": 51,
+      "caption": "Panduan uji dan smoke test rilis",
+      "screen": null,
+      "image": "Screenshot/Bukti_37.png"
+    }
+  ],
+  "public_app_screenshots": [
+    "Screenshot/Aplikasi_home.png",
+    "Screenshot/Aplikasi_login.png",
+    "Screenshot/Aplikasi_register.png",
+    "Screenshot/Aplikasi_forgot.png"
+  ],
+  "work_item_screenshot_count": 37,
+  "website_screenshot_count": 4,
+  "report_file": "Laporan Website Seleksi Direksi.pdf",
+  "website_screenshots": [
+    {
+      "file": "Screenshot/Aplikasi_home.png",
+      "title": "Beranda / informasi seleksi",
+      "report_page": 9,
+      "evidence_type": "browser screenshot",
+      "note": "Data status/jumlah yang tampil berasal dari lingkungan lokal saat capture."
+    },
+    {
+      "file": "Screenshot/Aplikasi_login.png",
+      "title": "Halaman login",
+      "report_page": 10,
+      "evidence_type": "browser screenshot",
+      "note": "Tampilan form; bukan bukti autentikasi berhasil."
+    },
+    {
+      "file": "Screenshot/Aplikasi_register.png",
+      "title": "Registrasi akun kandidat",
+      "report_page": 11,
+      "evidence_type": "browser screenshot",
+      "note": "Tampilan form; tidak mengirim pendaftaran atau membuat record pengguna."
+    },
+    {
+      "file": "Screenshot/Aplikasi_forgot.png",
+      "title": "Lupa password",
+      "report_page": 12,
+      "evidence_type": "browser screenshot",
+      "note": "Tampilan form; tidak mengirim email reset."
+    }
+  ],
+  "dashboard_screenshot_count": 21,
+  "dashboard_screenshots": [
+    {
+      "description": "Dashboard kandidat - ringkasan dan langkah berikutnya",
+      "image": "Screenshot/Dashboard_Kandidat_Ringkasan.png",
+      "pdf_page": 55,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Data Pribadi & DRH (bagian 1/4)",
+      "image": "Screenshot/Kandidat_DRH_Bagian_01.jpg",
+      "pdf_page": 56,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Data Pribadi & DRH (bagian 2/4)",
+      "image": "Screenshot/Kandidat_DRH_Bagian_02.jpg",
+      "pdf_page": 57,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Data Pribadi & DRH (bagian 3/4)",
+      "image": "Screenshot/Kandidat_DRH_Bagian_03.jpg",
+      "pdf_page": 58,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Data Pribadi & DRH (bagian 4/4)",
+      "image": "Screenshot/Kandidat_DRH_Bagian_04.jpg",
+      "pdf_page": 59,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Unggah Dokumen (bagian 1/4)",
+      "image": "Screenshot/Kandidat_Unggah_Bagian_01.jpg",
+      "pdf_page": 60,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Unggah Dokumen (bagian 2/4)",
+      "image": "Screenshot/Kandidat_Unggah_Bagian_02.jpg",
+      "pdf_page": 61,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Unggah Dokumen (bagian 3/4)",
+      "image": "Screenshot/Kandidat_Unggah_Bagian_03.jpg",
+      "pdf_page": 62,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Unggah Dokumen (bagian 4/4)",
+      "image": "Screenshot/Kandidat_Unggah_Bagian_04.jpg",
+      "pdf_page": 63,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - antrean dan filter kandidat",
+      "image": "Screenshot/Dashboard_Admin_Antrian.png",
+      "pdf_page": 64,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Dokumen & Review (bagian 1/4)",
+      "image": "Screenshot/Admin_Review_Bagian_01.jpg",
+      "pdf_page": 65,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Dokumen & Review (bagian 2/4)",
+      "image": "Screenshot/Admin_Review_Bagian_02.jpg",
+      "pdf_page": 66,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Dokumen & Review (bagian 3/4)",
+      "image": "Screenshot/Admin_Review_Bagian_03.jpg",
+      "pdf_page": 67,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Dokumen & Review (bagian 4/4)",
+      "image": "Screenshot/Admin_Review_Bagian_04.jpg",
+      "pdf_page": 68,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Data Pribadi & DRH (bagian 1/3)",
+      "image": "Screenshot/Admin_DRH_Bagian_01.jpg",
+      "pdf_page": 69,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Data Pribadi & DRH (bagian 2/3)",
+      "image": "Screenshot/Admin_DRH_Bagian_02.jpg",
+      "pdf_page": 70,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard admin - Data Pribadi & DRH (bagian 3/3)",
+      "image": "Screenshot/Admin_DRH_Bagian_03.jpg",
+      "pdf_page": 71,
+      "embedded_in_report": true
+    },
+    {
+      "description": "Dashboard kandidat - Data Pribadi & DRH (screenshot penuh)",
+      "image": "Screenshot/Dashboard_Kandidat_DRH.png",
+      "pdf_page": null,
+      "embedded_in_report": false
+    },
+    {
+      "description": "Dashboard kandidat - Unggah Dokumen (screenshot penuh)",
+      "image": "Screenshot/Dashboard_Kandidat_Unggah.png",
+      "pdf_page": null,
+      "embedded_in_report": false
+    },
+    {
+      "description": "Dashboard admin - Dokumen & Review (screenshot penuh)",
+      "image": "Screenshot/Dashboard_Admin_Review_Dokumen.png",
+      "pdf_page": null,
+      "embedded_in_report": false
+    },
+    {
+      "description": "Dashboard admin - Data Pribadi & DRH (screenshot penuh)",
+      "image": "Screenshot/Dashboard_Admin_DRH.png",
+      "pdf_page": null,
+      "embedded_in_report": false
+    }
+  ]
+}

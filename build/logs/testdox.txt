@@ -3,7 +3,8 @@ Candidate Document Catalog
  [x] Photo only allows image file types
  [x] Downloadable form files are configured
  [x] Candidate document catalog follows requested numbered order
- [x] All positions require all fifteen documents
+ [x] Sk pangkat and sk jabatan are only for pns directors
+ [x] Drh document key constant
 
 Candidate Drh Pdf Generator
  [x] Generate creates valid pdf using arial font
@@ -14,6 +15,13 @@ Candidate Position
 
 Candidate Registration Pdf Generator
  [x] Generate creates single page pdf
+
+Example Database
+ [x] Model find all
+ [x] Soft delete leaves row
+
+Example Session
+ [x] Session simple
 
 Health
  [x] Is defined app path

@@ -12,6 +12,7 @@
         </div>
 
         <form action="<?= base_url('login') ?>" method="POST" class="auth-form">
+            <?= csrf_field() ?>
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" autocomplete="email" required>
@@ -19,7 +20,10 @@
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
+                <div class="password-field-wrap">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle" data-toggle-password="password" aria-pressed="false">Tampilkan</button>
+                </div>
             </div>
 
             <div class="text-right">

@@ -39,13 +39,25 @@ class Element {
 }
 
 class FormDataMock {
+    constructor() {
+        this.entries = [];
+    }
+
     append(key, value) {
-        this.entry = [key, value];
+        this.entries.push([key, value]);
     }
 }
 
 function createFixture(fetchImpl) {
     const photoInput = new Element();
+    photoInput.form = {
+        dataset: { csrfTokenName: 'csrf_test_name' },
+        elements: {
+            namedItem(name) {
+                return name === 'csrf_test_name' ? { value: 'test-csrf-token' } : null;
+            },
+        },
+    };
     const photoPreview = new Element({ src: '/saved-photo.jpg' });
     const photoPlaceholder = new Element({ hidden: true });
     const photoStatus = new Element({ textContent: 'Foto Tersimpan', className: 'drh-photo-status status-uploaded' });
@@ -114,9 +126,13 @@ function photoFile({ name = 'new-photo.jpg', type = 'image/jpeg', size = 1000 } 
 
 test('shows the selected preview immediately and commits it after a successful upload', async () => {
     let resolveUpload;
-    const fixture = createFixture(() => new Promise((resolve) => {
+    let requestOptions;
+    const fixture = createFixture((url, options) => {
+        requestOptions = options;
+        return new Promise((resolve) => {
         resolveUpload = resolve;
-    }));
+        });
+    });
     fixture.photoInput.files = [photoFile()];
 
     const upload = fixture.photoInput.listeners.change();
@@ -137,6 +153,10 @@ test('shows the selected preview immediately and commits it after a successful u
     });
     await upload;
 
+    assert.deepEqual(requestOptions.body.entries, [
+        ['pas_foto', fixture.photoInput.files[0]],
+        ['csrf_test_name', 'test-csrf-token'],
+    ]);
     assert.equal(fixture.photoPreview.src, '/candidate/view-upload/3?v=123');
     assert.equal(fixture.photoStatus.className, 'drh-photo-status status-uploaded');
     assert.equal(fixture.photoButtonText.textContent, 'Ganti Pas Foto');

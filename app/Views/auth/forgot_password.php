@@ -12,6 +12,7 @@
         </div>
 
         <form action="<?= base_url('forgot-password') ?>" method="POST" class="auth-form">
+            <?= csrf_field() ?>
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" autocomplete="email" required>

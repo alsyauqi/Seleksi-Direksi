@@ -40,8 +40,8 @@ $step = 1;
             <span class="eyebrow eyebrow-dark">Pendaftaran Kandidat</span>
             <h1><?= $isEdit ? 'Ubah Form Pendaftaran' : 'Formulir Pendaftaran' ?></h1>
             <p><?= $isEdit
-                ? 'Perbarui data Formulir Pendaftaran Anda. PDF pada Dokumen Wajib nomor 8 akan diperbarui otomatis.'
-                : 'Pilih jabatan yang dilamar dan lengkapi Formulir Pendaftaran. Data ini otomatis mengisi PDF Form Pendaftaran pada Dokumen Wajib nomor 8.' ?></p>
+                ? 'Perbarui data Formulir Pendaftaran Anda. PDF Form Pendaftaran akan diperbarui otomatis.'
+                : 'Pilih jabatan yang dilamar dan lengkapi Formulir Pendaftaran. Pilihan jabatan tidak dapat diubah setelah disimpan.' ?></p>
         </div>
 
         <?php if ($registrationSavedAt): ?>
@@ -54,6 +54,7 @@ $step = 1;
         <p class="registration-required-note">Kolom bertanda <span class="required-mark" aria-hidden="true">*</span> wajib diisi.</p>
 
         <form action="<?= base_url('candidate/position') ?>" method="post" class="registration-form">
+            <?= csrf_field() ?>
             <fieldset class="registration-section">
                 <legend><span class="registration-step"><?= $step++ ?></span>Jabatan yang Dilamar<?= $isEdit ? '' : ' <span class="required-mark" aria-hidden="true">*</span>' ?></legend>
                 <p class="registration-section-desc"><?= $isEdit ? 'Jabatan sudah dipilih dan tidak dapat diubah.' : 'Pilih satu jabatan. Pilihan tidak dapat diubah setelah disimpan.' ?></p>
@@ -133,7 +134,7 @@ $step = 1;
             </datalist>
 
             <div class="registration-actions">
-                <p>Setelah disimpan, PDF Form Pendaftaran dibuat otomatis dan tersedia pada Dokumen Wajib nomor 8. Anda masih dapat mengubahnya dari dashboard.</p>
+                <p>Setelah disimpan, Anda akan diarahkan ke Dashboard Kandidat untuk melengkapi Daftar Riwayat Hidup dan mengunggah dokumen persyaratan.</p>
                 <div class="registration-buttons">
                     <?php if ($isEdit): ?>
                         <a href="<?= base_url('candidate#required') ?>" class="btn btn-outline">Kembali ke Dashboard</a>

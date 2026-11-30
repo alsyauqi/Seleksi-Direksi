@@ -108,13 +108,42 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     <header class="page-header">
         <span class="eyebrow eyebrow-dark">Portal Kandidat</span>
         <h1>Selamat Datang, <?= esc($candidate['name']) ?></h1>
-        <p>Lengkapi data pribadi dan Daftar Riwayat Hidup, lalu unggah dokumen persyaratan. Periksa catatan panitia untuk berkas yang perlu diperbaiki.</p>
+        <p>Ikuti 3 langkah di bawah ini untuk menyelesaikan pendaftaran Administrasi Seleksi Direksi LPP RRI.</p>
         <p class="candidate-position">Jabatan yang dilamar: <strong><?= esc($candidate['position']) ?></strong></p>
+        <ol class="candidate-flow-guide" aria-label="Alur pengisian pendaftaran">
+            <li class="<?= $nextIncompleteDrhTab === null ? 'is-complete' : 'is-current' ?>">
+                <span class="flow-step-num" aria-hidden="true">1</span>
+                <div>
+                    <strong>Isi Data Pribadi &amp; DRH</strong>
+                    <small>Draf tersimpan otomatis; PDF DRH (dokumen no. 16) dibuat saat Anda menekan Simpan.</small>
+                </div>
+            </li>
+            <li class="<?= $missingRequiredDocumentCount === 0 ? 'is-complete' : ($nextIncompleteDrhTab === null ? 'is-current' : '') ?>">
+                <span class="flow-step-num" aria-hidden="true">2</span>
+                <div>
+                    <strong>Unggah Dokumen Persyaratan</strong>
+                    <small>Dapat diunggah bertahap (maks. 2 MB per berkas). Berkas lama otomatis terganti saat unggah ulang.</small>
+                </div>
+            </li>
+            <li class="<?= $revisionCount === 0 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'is-complete' : ($missingRequiredDocumentCount === 0 ? 'is-current' : '') ?>">
+                <span class="flow-step-num" aria-hidden="true">3</span>
+                <div>
+                    <strong>Pantau Verifikasi Panitia</strong>
+                    <small>Jika ada catatan revisi pada dokumen, perbaiki dan unggah ulang berkas terkait.</small>
+                </div>
+            </li>
+        </ol>
     </header>
 
-    <?php $nextStepState = $revisionCount > 0 ? 'state-warning' : ($approvedRequiredDocumentCount === count($requiredDocuments) ? 'state-success' : ''); ?>
+    <?php
+        $nextStepState = $revisionCount > 0
+            ? 'step-revision'
+            : ($approvedRequiredDocumentCount === count($requiredDocuments)
+                ? 'step-done'
+                : ($missingRequiredDocumentCount === 0 && $nextIncompleteDrhTab === null ? 'step-review' : ''));
+    ?>
     <section class="candidate-next-step <?= $nextStepState ?>" aria-labelledby="candidate-next-step-title">
-        <div>
+        <div class="candidate-next-step-body">
             <span class="eyebrow eyebrow-dark">Langkah berikutnya</span>
             <?php if ($revisionDocuments !== []): ?>
                 <?php $nextRevision = $revisionDocuments[0]; ?>
@@ -134,13 +163,15 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <p>Dokumen wajib sudah diunggah. Pantau status dan catatan panitia di bagian status dokumen.</p>
             <?php endif; ?>
         </div>
-        <?php if ($revisionDocuments !== []): ?>
-            <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextRevision['id'] ?>">Lihat catatan &amp; unggah ulang</button>
-        <?php elseif ($missingRequiredDocumentCount > 0): ?>
-            <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextMissingDocument['id'] ?>">Unggah dokumen</button>
-        <?php elseif ($nextIncompleteDrhTab !== null): ?>
-            <button type="button" class="btn btn-primary" data-open-candidate-tab="drh" data-target-drh-tab="<?= esc($nextIncompleteDrhTab) ?>">Lengkapi DRH</button>
-        <?php endif; ?>
+        <div class="candidate-next-step-action">
+            <?php if ($revisionDocuments !== []): ?>
+                <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextRevision['id'] ?>">Lihat catatan &amp; unggah ulang</button>
+            <?php elseif ($missingRequiredDocumentCount > 0): ?>
+                <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextMissingDocument['id'] ?>">Unggah dokumen</button>
+            <?php elseif ($nextIncompleteDrhTab !== null): ?>
+                <button type="button" class="btn btn-primary" data-open-candidate-tab="drh" data-target-drh-tab="<?= esc($nextIncompleteDrhTab) ?>">Lengkapi DRH</button>
+            <?php endif; ?>
+        </div>
     </section>
 
     <section class="summary-grid modern-grid">
@@ -193,60 +224,15 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     </section>
 
     <nav class="candidate-tabs" role="tablist" aria-label="Data pendaftaran kandidat">
-        <button type="button" class="candidate-tab active" id="tab-drh" role="tab" aria-selected="true" aria-controls="panel-drh" tabindex="0" data-candidate-tab="drh">Data Pribadi &amp; DRH</button>
-        <button type="button" class="candidate-tab" id="tab-upload" role="tab" aria-selected="false" aria-controls="panel-personal panel-required" tabindex="-1" data-candidate-tab="upload">Unggah Dokumen</button>
+        <button type="button" class="candidate-tab active" id="tab-drh" role="tab" aria-selected="true" aria-controls="panel-drh" tabindex="0" data-candidate-tab="drh">
+            <span>1. Data Pribadi &amp; DRH</span>
+            <span class="tab-badge <?= $nextIncompleteDrhTab === null ? 'is-done' : '' ?>"><?= $nextIncompleteDrhTab === null ? 'Lengkap' : 'Isi DRH' ?></span>
+        </button>
+        <button type="button" class="candidate-tab" id="tab-upload" role="tab" aria-selected="false" aria-controls="panel-upload" tabindex="-1" data-candidate-tab="upload">
+            <span>2. Unggah Dokumen</span>
+            <span class="tab-badge <?= $uploadedRequiredDocumentCount === count($requiredDocuments) ? 'is-done' : '' ?>"><?= $uploadedRequiredDocumentCount ?>/<?= count($requiredDocuments) ?></span>
+        </button>
     </nav>
-
-    <section class="candidate-tab-panel dashboard-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" tabindex="-1" hidden>
-        <div class="panel-header">
-            <div>
-                <h3>Dokumen Identitas</h3>
-                <p>Unggah KTP, KK, NPWP, foto, ijazah, surat kesehatan, dan SKCK Polres. Maksimum setiap berkas 2 MB.</p>
-            </div>
-            <?php
-                $personalDocuments = array_filter($documents, static fn ($doc) => $doc['group'] === 'personal');
-                $personalUploaded = count(array_filter($personalDocuments, static fn ($doc) => $doc['uploaded']));
-            ?>
-            <span class="status-pill <?= $personalUploaded === count($personalDocuments) ? 'success' : 'status-muted' ?>"><?= $personalUploaded ?>/<?= count($personalDocuments) ?> diunggah</span>
-        </div>
-
-        <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form">
-            <input type="hidden" name="return_tab" value="personal">
-            <div class="doc-upload-grid">
-                <?php foreach ($documents as $document): ?>
-                    <?php if ($document['group'] !== 'personal') { continue; } ?>
-                    <?php
-                        $savedDocumentLabel = ! $document['uploaded']
-                            ? 'Belum diunggah'
-                            : ($document['review_status'] === 'pending'
-                                ? 'Menunggu review'
-                                : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
-                    ?>
-                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
-                        <div class="doc-header-row">
-                            <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
-                        <?php if ($document['review_note']): ?>
-                            <p class="doc-review-note"><strong>Catatan panitia:</strong> <?= esc($document['review_note']) ?><?php if ($document['review_status'] === 'revision'): ?><br><span>Perbaiki berkas ini, lalu pilih file pengganti untuk mengirim ulang.</span><?php endif; ?></p>
-                        <?php endif; ?>
-                        <?php if ($document['preview_url']): ?>
-                            <a href="<?= esc($document['preview_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file tersimpan</a>
-                        <?php endif; ?>
-                        <label class="document-file-picker">
-                            <span><?= $document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file' ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
-                            <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
-                        </label>
-                        <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-            <div class="form-actions">
-                <p>Hanya berkas yang Anda pilih yang akan diunggah. Berkas lama diganti bila Anda memilih file baru.</p>
-                <div class="form-actions-buttons">
-                    <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
-                </div>
-            </div>
-        </form>
-    </section>
 
     <section class="candidate-tab-panel dashboard-panel" id="panel-drh" role="tabpanel" aria-labelledby="tab-drh" data-candidate-panel="drh" tabindex="-1">
         <div class="panel-header">
@@ -255,9 +241,13 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <h3>Daftar Riwayat Hidup</h3>
                 <p>Lengkapi semua kolom bertanda *. Isi bagian A sebelum melanjutkan ke B. <?= $nipRequired ? 'NIP wajib diisi untuk jabatan pilihan Anda.' : 'NIP bersifat opsional.' ?> Nomor Fax Rumah, Nomor Fax Kantor, dan Daftar Anak bersifat opsional.</p>
             </div>
+            <?php if ($drhSavedAt): ?>
+                <a href="<?= base_url('candidate/download-drh') ?>" class="btn btn-secondary btn-small" target="_blank" rel="noopener noreferrer">Unduh PDF DRH</a>
+            <?php endif; ?>
         </div>
 
-        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" novalidate>
+        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" data-csrf-token-name="<?= esc(csrf_token()) ?>" novalidate>
+            <?= csrf_field() ?>
             <p class="drh-draft-status" data-drh-draft-status data-save-state="<?= $drhSavedAt ? 'saved' : 'info' ?>" role="status" aria-live="polite">
                 <?php if ($drhSavedAt): ?>
                     Draf terakhir tersimpan <?= esc(date('d/m/Y H:i', strtotime($drhSavedAt))) ?>. Perubahan berikutnya akan tersimpan otomatis.
@@ -272,6 +262,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     <span data-drh-progress-label>Memeriksa kelengkapan…</span>
                 </div>
                 <div class="progress-track"><span class="progress-fill" data-drh-progress-fill></span></div>
+                <p class="drh-incomplete-summary" data-drh-incomplete-summary hidden></p>
             </div>
             <nav class="drh-tabs" role="tablist" aria-label="Bagian Daftar Riwayat Hidup">
                 <?php foreach ($drhTabs as $tabKey => $tab): ?>
@@ -419,6 +410,10 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                         <div class="drh-repeater" data-repeater="<?= esc($sectionKey) ?>" data-next-index="<?= count($rows) ?>">
                             <?php foreach ($rows as $rowIndex => $row): ?>
                                 <div class="drh-repeater-row">
+                                    <div class="drh-repeater-header">
+                                        <span class="drh-repeater-title">Data #<span data-repeater-number><?= $rowIndex + 1 ?></span></span>
+                                        <button type="button" class="btn btn-outline btn-small remove-repeater-row">Hapus baris</button>
+                                    </div>
                                     <div class="drh-field-grid">
                                         <?php foreach ($section['fields'] as $field): ?>
                                             <?php
@@ -432,11 +427,14 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
-                                    <button type="button" class="btn btn-outline btn-small remove-repeater-row">Hapus baris</button>
                                 </div>
                             <?php endforeach; ?>
                             <template>
                                 <div class="drh-repeater-row">
+                                    <div class="drh-repeater-header">
+                                        <span class="drh-repeater-title">Data #<span data-repeater-number>1</span></span>
+                                        <button type="button" class="btn btn-outline btn-small remove-repeater-row">Hapus baris</button>
+                                    </div>
                                     <div class="drh-field-grid">
                                         <?php foreach ($section['fields'] as $field): ?>
                                             <?php
@@ -449,7 +447,6 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
-                                    <button type="button" class="btn btn-outline btn-small remove-repeater-row">Hapus baris</button>
                                 </div>
                             </template>
                             <button type="button" class="btn btn-secondary btn-small add-repeater-row">Tambah baris</button>
@@ -470,6 +467,9 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                 <button type="button" class="btn btn-outline" data-drh-previous>Sebelumnya</button>
                             <?php endif; ?>
                             <?php if ($drhTabIndex < count($drhTabs) - 1): ?>
+                                <?php if ($drhSavedAt): ?>
+                                    <button type="submit" class="btn btn-secondary">Simpan DRH</button>
+                                <?php endif; ?>
                                 <button type="button" class="btn btn-primary" data-drh-next>Lanjut</button>
                             <?php else: ?>
                                 <button type="submit" class="btn btn-primary">Simpan Daftar Riwayat Hidup</button>
@@ -482,77 +482,115 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </form>
     </section>
 
-    <section class="candidate-tab-panel dashboard-panel" id="panel-required" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" tabindex="-1" hidden>
+    <section class="candidate-tab-panel dashboard-panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" data-candidate-panel="upload" tabindex="-1" hidden>
+        <?php
+            $personalGroupDocuments = array_values(array_filter($documents, static fn ($doc) => $doc['group'] === 'personal'));
+            $requiredGroupDocuments = array_values(array_filter($documents, static fn ($doc) => $doc['group'] === 'required'));
+            $allDocumentsCount = count($documents);
+            $allUploadedCount = count(array_filter($documents, static fn ($doc) => $doc['uploaded']));
+            $allPendingCount = $allDocumentsCount - $allUploadedCount;
+            $allRevisionCount = count(array_filter($documents, static fn ($doc) => $doc['review_status'] === 'revision'));
+        ?>
         <div class="panel-header">
             <div>
-                <h3>Dokumen Wajib Seleksi</h3>
-                <p>Unduh formulir, lengkapi, lalu unggah berkas yang sudah ditandatangani bila diperlukan.</p>
+                <h3>Unggah Dokumen Persyaratan</h3>
+                <p>Unduh formulir yang tersedia, lengkapi dan bubuhkan meterai Rp10.000,- jika dipersyaratkan, lalu pilih atau seret berkas ke kartu masing-masing (maks. 2 MB per berkas).</p>
             </div>
-            <span class="status-pill <?= $requiredProgressPercent === 100 ? 'success' : 'status-muted' ?>"><?= $requiredProgressPercent === 100 ? 'Lengkap' : 'Belum Lengkap' ?></span>
+            <span class="status-pill <?= $allUploadedCount === $allDocumentsCount ? 'success' : 'status-muted' ?>"><?= $allUploadedCount ?>/<?= $allDocumentsCount ?> diunggah</span>
         </div>
 
-        <div class="status-tabs" role="group" aria-label="Filter dokumen wajib">
-            <button type="button" class="status-tab active" data-filter="all" aria-pressed="true">Semua</button>
-            <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum Upload</button>
-            <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Sudah Upload</button>
+        <div class="doc-upload-toolbar">
+            <div class="doc-search-box">
+                <label for="candidate-doc-search" class="sr-only">Cari dokumen</label>
+                <input id="candidate-doc-search" type="search" class="form-control" placeholder="Cari dokumen, mis. KTP, NPWP, SKCK, Pakta…" autocomplete="off" data-doc-search>
+            </div>
+            <div class="status-tabs" role="group" aria-label="Filter dokumen">
+                <button type="button" class="status-tab active" data-filter="all" aria-pressed="true">Semua (<?= $allDocumentsCount ?>)</button>
+                <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum Upload (<?= $allPendingCount ?>)</button>
+                <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Sudah Upload (<?= $allUploadedCount ?>)</button>
+                <?php if ($allRevisionCount > 0): ?>
+                    <button type="button" class="status-tab status-tab-warning" data-filter="revision" aria-pressed="false">Perlu Perbaikan (<?= $allRevisionCount ?>)</button>
+                <?php endif; ?>
+            </div>
         </div>
 
-        <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form">
+        <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
+            <?= csrf_field() ?>
             <input type="hidden" name="return_tab" value="required">
-            <div class="doc-upload-grid">
-                <?php foreach ($documents as $document): ?>
-                    <?php if ($document['group'] !== 'required') { continue; } ?>
-                    <?php
-                        $savedDocumentLabel = ! $document['uploaded']
-                            ? 'Belum diunggah'
-                            : ($document['review_status'] === 'pending'
-                                ? 'Menunggu review'
-                                : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
-                    ?>
-                    <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
-                        <div class="doc-header-row">
-                            <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
-                            <?php if ($document['download_url']): ?>
-                                <a href="<?= esc($document['download_url']) ?>" class="link-inline" target="_blank" rel="noopener noreferrer" <?= $document['generated'] ? '' : 'download' ?>>
-                                    <?= $document['generated'] ? 'Unduh PDF Terisi Otomatis' : 'Unduh Form' ?>
-                                </a>
-                                <?php if ($document['generated']): ?>
-                                    <a href="<?= base_url(rawurlencode($document['file'])) ?>" class="link-inline" target="_blank" rel="noopener noreferrer" download>Unduh Form Kosong</a>
+            <?php foreach ([
+                'personal' => ['title' => 'A. Dokumen Identitas & Pendukung', 'items' => $personalGroupDocuments],
+                'required' => ['title' => 'B. Dokumen Wajib & Surat Pernyataan', 'items' => $requiredGroupDocuments],
+            ] as $groupKey => $groupData): ?>
+                <div class="doc-group-block" id="panel-<?= esc($groupKey) ?>" data-doc-group>
+                    <h4 class="doc-group-title"><?= esc($groupData['title']) ?></h4>
+                    <div class="doc-upload-grid">
+                        <?php foreach ($groupData['items'] as $document): ?>
+                            <?php
+                                $savedDocumentLabel = ! $document['uploaded']
+                                    ? 'Belum diunggah'
+                                    : ($document['review_status'] === 'pending'
+                                        ? 'Menunggu review'
+                                        : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
+                            ?>
+                            <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>" data-doc-name="<?= esc(mb_strtolower($document['display_number'] . ' ' . $document['name'], 'UTF-8')) ?>">
+                                <div class="doc-header-row">
+                                    <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
+                                    <?php if ($document['download_url']): ?>
+                                        <div class="doc-download-links">
+                                            <a href="<?= esc($document['download_url']) ?>" class="btn btn-secondary btn-small" target="_blank" rel="noopener noreferrer" <?= $document['generated'] ? '' : 'download' ?>>
+                                                <?= $document['generated'] ? 'Unduh PDF Otomatis' : 'Unduh Form' ?>
+                                            </a>
+                                            <?php if ($document['generated']): ?>
+                                                <a href="<?= base_url(rawurlencode($document['file'])) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" download>Form Kosong</a>
+                                            <?php endif; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="doc-upload-status-row">
+                                    <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-label="<?= esc($savedDocumentLabel) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
+                                        <?= esc($savedDocumentLabel) ?>
+                                    </span>
+                                    <span class="selected-file-name" data-saved-name="<?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?>"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
+                                </div>
+                                <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY): ?>
+                                    <p class="doc-review-note">
+                                        <?= $document['generated']
+                                            ? 'PDF ini terisi otomatis dari data Daftar Riwayat Hidup yang disimpan.'
+                                            : 'Simpan data Daftar Riwayat Hidup pada tab Data Pribadi & DRH untuk mengisi dan menyimpan PDF ini secara otomatis.' ?>
+                                        Anda tetap dapat mengunggah salinan yang sudah ditandatangani.
+                                    </p>
                                 <?php endif; ?>
-                            <?php endif; ?>
-                        </div>
-                        <div class="doc-upload-status-row">
-                            <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-label="<?= esc($savedDocumentLabel) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
-                                <?= esc($savedDocumentLabel) ?>
-                            </span>
-                            <span class="selected-file-name"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
-                        </div>
-                        <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY): ?>
-                            <p class="doc-review-note">
-                                <?= $document['generated']
-                                    ? 'PDF ini terisi otomatis dari data Daftar Riwayat Hidup yang disimpan.'
-                                    : 'Simpan data Daftar Riwayat Hidup pada tab Data Pribadi & DRH untuk mengisi dan menyimpan PDF ini secara otomatis.' ?>
-                                Anda tetap dapat mengunggah salinan yang sudah ditandatangani.
-                            </p>
-                        <?php endif; ?>
-                        <?php if ($document['review_note']): ?>
-                            <p class="doc-review-note"><strong>Catatan panitia:</strong> <?= esc($document['review_note']) ?><?php if ($document['review_status'] === 'revision'): ?><br><span>Perbaiki berkas ini, lalu pilih file pengganti untuk mengirim ulang.</span><?php endif; ?></p>
-                        <?php endif; ?>
-                        <?php if ($document['preview_url']): ?>
-                            <a href="<?= esc($document['preview_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file tersimpan</a>
-                        <?php endif; ?>
-                        <label class="document-file-picker">
-                            <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih file pengganti' : 'Pilih file') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
-                            <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
-                        </label>
-                        <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>
+                                <?php if ($document['review_note']): ?>
+                                    <p class="doc-review-note"><strong>Catatan panitia:</strong> <?= esc($document['review_note']) ?><?php if ($document['review_status'] === 'revision'): ?><br><span>Perbaiki berkas ini, lalu pilih file pengganti untuk mengirim ulang.</span><?php endif; ?></p>
+                                <?php endif; ?>
+                                <?php if ($document['preview_url']): ?>
+                                    <a href="<?= esc($document['preview_url']) ?>"
+                                       class="btn btn-outline btn-small"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       data-preview-trigger
+                                       data-preview-url="<?= esc($document['preview_url']) ?>"
+                                       data-preview-title="<?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?>"
+                                       data-preview-filename="<?= esc($document['original_name'] ?? 'Dokumen tersimpan') ?>">Lihat file tersimpan</a>
+                                <?php endif; ?>
+                                <label class="document-file-picker">
+                                    <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                                    <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
+                                </label>
+                                <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
-                <?php endforeach; ?>
-            </div>
-            <div class="form-actions">
-                <p>Hanya berkas yang Anda pilih yang akan diunggah. Berkas lama diganti bila Anda memilih file baru.</p>
+                </div>
+            <?php endforeach; ?>
+            <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen yang cocok dengan pencarian atau filter ini.</p>
+            <div class="form-actions form-actions-sticky">
+                <div>
+                    <p>Satu tombol untuk menyimpan seluruh dokumen yang Anda pilih. Berkas lama diganti bila Anda memilih file baru.</p>
+                    <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
+                </div>
                 <div class="form-actions-buttons">
-                    <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
+                    <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
                 </div>
             </div>
         </form>
@@ -561,9 +599,12 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     <section class="dashboard-panel">
         <div class="panel-header">
             <h3>Status Seleksi</h3>
-            <span class="status-pill <?= $revisionCount > 0 ? 'warning' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'success' : 'info') ?>">
-                <?= $revisionCount > 0 ? 'Perlu Perbaikan' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'Memenuhi Syarat' : ($requiredProgressPercent === 100 && $pendingRequiredReviewCount > 0 ? 'Menunggu Review' : ($requiredProgressPercent === 100 ? 'Sudah Upload' : 'Lengkapi Dokumen'))) ?>
-            </span>
+            <div class="panel-header-actions">
+                <span class="status-pill <?= $revisionCount > 0 ? 'warning' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'success' : 'info') ?>">
+                    <?= $revisionCount > 0 ? 'Perlu Perbaikan' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'Memenuhi Syarat' : ($requiredProgressPercent === 100 && $pendingRequiredReviewCount > 0 ? 'Menunggu Review' : ($requiredProgressPercent === 100 ? 'Sudah Upload' : 'Lengkapi Dokumen'))) ?>
+                </span>
+                <button type="button" class="btn btn-outline btn-small" onclick="window.print()">Cetak Ringkasan</button>
+            </div>
         </div>
         <ul class="activity-list">
             <li><span>Pendaftaran</span><small>Akun aktif: <?= esc($candidate['email']) ?></small></li>
@@ -572,6 +613,20 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </ul>
     </section>
 </div>
+
+<dialog class="doc-preview-modal" data-preview-modal aria-labelledby="candidate-preview-modal-title">
+    <div class="doc-preview-header">
+        <div>
+            <h3 id="candidate-preview-modal-title" data-preview-modal-title>Pratinjau Dokumen</h3>
+            <small data-preview-modal-filename></small>
+        </div>
+        <div class="doc-preview-actions">
+            <a href="#" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" data-preview-modal-external>Buka di tab baru</a>
+            <button type="button" class="btn btn-primary btn-small" data-preview-modal-close>Tutup</button>
+        </div>
+    </div>
+    <div class="doc-preview-body" data-preview-modal-body></div>
+</dialog>
 
 <script type="application/json" id="birth-place-regions"><?= json_encode($birthPlaceRegions['provinces'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?></script>
 <script src="<?= base_url('js/candidate-drh-age.js') ?>"></script>
@@ -705,6 +760,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     const updateDrhProgress = () => {
         let totalFields = 0;
         let completedFields = 0;
+        const incompleteTabs = [];
         drhPanels.forEach((panel) => {
             const controls = Array.from(panel.querySelectorAll('input, select, textarea'))
                 .filter((field) => field.willValidate && (field.required || field.value.trim() !== ''));
@@ -718,6 +774,10 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             }
             if (tab) {
                 tab.dataset.completion = missing ? 'incomplete' : 'complete';
+                const tabTitleText = tab.querySelector('.drh-tab-title')?.textContent?.trim() || '';
+                if (missing && tabTitleText) {
+                    incompleteTabs.push(tabTitleText);
+                }
                 tab.setAttribute('aria-label', tab.textContent.trim().replace(/· (Perlu dilengkapi|Lengkap)$/, '') + (missing ? ', perlu dilengkapi' : ', lengkap'));
             }
         });
@@ -725,6 +785,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         const progress = document.querySelector('[data-drh-progress]');
         const progressFill = document.querySelector('[data-drh-progress-fill]');
         const progressLabel = document.querySelector('[data-drh-progress-label]');
+        const incompleteSummary = document.querySelector('[data-drh-incomplete-summary]');
         if (progress) {
             progress.setAttribute('aria-valuenow', String(percentage));
         }
@@ -735,6 +796,12 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             progressLabel.textContent = totalFields
                 ? completedFields + ' dari ' + totalFields + ' kolom wajib/terisi lengkap'
                 : 'Semua kolom wajib lengkap';
+        }
+        if (incompleteSummary) {
+            incompleteSummary.textContent = incompleteTabs.length
+                ? 'Perlu dilengkapi: ' + incompleteTabs.join(', ')
+                : '';
+            incompleteSummary.hidden = incompleteTabs.length === 0;
         }
     };
     let drhDraftTimer;
@@ -971,6 +1038,41 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         });
     }
 
+    const uploadPanel = document.getElementById('panel-upload');
+    const docSearchInput = uploadPanel?.querySelector('[data-doc-search]');
+    const filterUploadDocuments = () => {
+        if (!uploadPanel) {
+            return;
+        }
+        const activeFilterTab = uploadPanel.querySelector('.status-tab.active');
+        const filter = activeFilterTab ? activeFilterTab.dataset.filter : 'all';
+        const query = (docSearchInput?.value || '').trim().toLowerCase();
+        let totalVisible = 0;
+
+        uploadPanel.querySelectorAll('[data-doc-group]').forEach((group) => {
+            let groupVisible = 0;
+            group.querySelectorAll('.doc-upload-item').forEach((row) => {
+                const matchesStatus = filter === 'all'
+                    || (filter === 'revision'
+                        ? row.dataset.review === 'revision'
+                        : row.dataset.status === filter);
+                const matchesQuery = !query || (row.dataset.docName || '').includes(query);
+                const visible = matchesStatus && matchesQuery;
+                row.hidden = !visible;
+                if (visible) {
+                    groupVisible++;
+                    totalVisible++;
+                }
+            });
+            group.hidden = groupVisible === 0;
+        });
+
+        const emptyState = uploadPanel.querySelector('[data-filter-empty]');
+        if (emptyState) {
+            emptyState.hidden = totalVisible > 0;
+        }
+    };
+
     document.querySelectorAll('.status-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
             const panel = tab.closest('[data-candidate-panel]');
@@ -978,11 +1080,63 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 item.classList.toggle('active', item === tab);
                 item.setAttribute('aria-pressed', item === tab ? 'true' : 'false');
             });
-            panel.querySelectorAll('.doc-upload-item').forEach((row) => {
-                row.hidden = tab.dataset.filter !== 'all' && row.dataset.status !== tab.dataset.filter;
-            });
+            filterUploadDocuments();
         });
     });
+    docSearchInput?.addEventListener('input', filterUploadDocuments);
+
+    document.querySelectorAll('.doc-upload-item').forEach((card) => {
+        const input = card.querySelector('input[type="file"]');
+        if (!input) {
+            return;
+        }
+        ['dragenter', 'dragover'].forEach((eventName) => {
+            card.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                card.dataset.dragover = '1';
+            });
+        });
+        ['dragleave', 'drop'].forEach((eventName) => {
+            card.addEventListener(eventName, (event) => {
+                event.preventDefault();
+                delete card.dataset.dragover;
+            });
+        });
+        card.addEventListener('drop', (event) => {
+            const files = event.dataTransfer?.files;
+            if (files && files.length > 0) {
+                const dt = new DataTransfer();
+                dt.items.add(files[0]);
+                input.files = dt.files;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    });
+
+    const formatFileSize = (bytes) => {
+        if (bytes >= 1024 * 1024) {
+            return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+        }
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    };
+
+    const isAcceptedFile = (file, acceptAttr) => {
+        if (!acceptAttr) {
+            return true;
+        }
+        const allowed = acceptAttr.split(',').map((item) => item.trim().toLowerCase()).filter(Boolean);
+        const fileNameLower = file.name.toLowerCase();
+        const fileTypeLower = (file.type || '').toLowerCase();
+        return allowed.some((rule) => {
+            if (rule.startsWith('.')) {
+                return fileNameLower.endsWith(rule);
+            }
+            if (rule.endsWith('/*')) {
+                return fileTypeLower.startsWith(rule.slice(0, -1));
+            }
+            return fileTypeLower === rule;
+        });
+    };
 
     document.querySelectorAll('.doc-upload-item input[type="file"]').forEach((input) => {
         input.addEventListener('change', () => {
@@ -991,41 +1145,106 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             const fileName = card.querySelector('.selected-file-name');
             const validationMessage = card.querySelector('[data-file-validation-message]');
             if (input.files.length) {
+                const file = input.files[0];
                 const maxSizeMb = Number(input.dataset.maxSize);
-                if (input.files[0].size > maxSizeMb * 1024 * 1024) {
+                if (!isAcceptedFile(file, input.accept)) {
+                    const message = 'Format file tidak sesuai (' + input.accept.toUpperCase() + '). Pilih file dengan format yang benar.';
+                    input.value = '';
+                    input.setCustomValidity(message);
+                    input.setAttribute('aria-invalid', 'true');
+                    delete card.dataset.selected;
+                    validationMessage.textContent = message;
+                    validationMessage.hidden = false;
+                    status.textContent = 'Format file tidak sesuai';
+                    status.classList.remove('status-success', 'status-review');
+                    status.classList.add('status-warning');
+                    fileName.textContent = file.name;
+                    updateFormSelectedCount(input.closest('[data-doc-upload-form]'));
+                    input.reportValidity();
+                    return;
+                }
+                if (file.size > maxSizeMb * 1024 * 1024) {
                     const message = 'Ukuran file melewati batas ' + maxSizeMb + ' MB. Pilih file yang lebih kecil.';
                     input.setCustomValidity(message);
                     input.setAttribute('aria-invalid', 'true');
+                    delete card.dataset.selected;
                     validationMessage.textContent = message;
                     validationMessage.hidden = false;
                     status.textContent = 'File melebihi batas ukuran';
                     status.classList.remove('status-success', 'status-review');
                     status.classList.add('status-warning');
-                    fileName.textContent = input.files[0].name;
+                    fileName.textContent = file.name + ' (' + formatFileSize(file.size) + ')';
+                    updateFormSelectedCount(input.closest('[data-doc-upload-form]'));
                     input.reportValidity();
                     return;
                 }
                 input.setCustomValidity('');
                 input.removeAttribute('aria-invalid');
                 validationMessage.hidden = true;
-                status.textContent = 'Siap diunggah';
+                card.dataset.selected = '1';
+                status.textContent = 'Siap diunggah (klik Simpan Semua Dokumen)';
                 status.classList.add('status-success');
                 status.classList.remove('status-pending', 'status-warning', 'status-review');
-                fileName.textContent = input.files[0].name;
+                fileName.textContent = file.name + ' (' + formatFileSize(file.size) + ')';
             } else {
                 input.setCustomValidity('');
                 input.removeAttribute('aria-invalid');
                 validationMessage.hidden = true;
+                delete card.dataset.selected;
                 status.textContent = status.dataset.savedLabel;
                 status.classList.toggle('status-success', status.dataset.savedState === 'approved');
                 status.classList.toggle('status-warning', status.dataset.savedState === 'revision');
                 status.classList.toggle('status-review', status.dataset.savedState === 'pending');
                 status.classList.toggle('status-pending', status.dataset.savedState === 'not_uploaded');
+                fileName.textContent = fileName.dataset.savedName || 'Belum ada file dipilih';
             }
+            updateFormSelectedCount(input.closest('[data-doc-upload-form]'));
         });
     });
 
+    let isSubmittingDocuments = false;
+    const updateFormSelectedCount = (form) => {
+        if (!form) {
+            return;
+        }
+        const selectedFiles = Array.from(form.querySelectorAll('input[type="file"]'))
+            .filter((el) => el.files && el.files.length > 0).length;
+        const counter = form.querySelector('[data-selected-count]');
+        if (counter) {
+            counter.textContent = selectedFiles > 0 ? selectedFiles + ' berkas baru siap diunggah' : '';
+            counter.hidden = selectedFiles === 0;
+        }
+    };
+    document.querySelectorAll('[data-doc-upload-form]').forEach((form) => {
+        form.addEventListener('submit', () => {
+            isSubmittingDocuments = true;
+            const btn = form.querySelector('[data-doc-submit]');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Mengunggah…';
+            }
+        });
+    });
+    window.addEventListener('beforeunload', (event) => {
+        if (isSubmittingDocuments) {
+            return;
+        }
+        const hasPendingFile = Array.from(document.querySelectorAll('[data-doc-upload-form] input[type="file"]'))
+            .some((el) => el.files && el.files.length > 0);
+        if (hasPendingFile) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
+
+    const renumberRepeaterRows = (repeater) => {
+        repeater.querySelectorAll('.drh-repeater-row [data-repeater-number]').forEach((el, idx) => {
+            el.textContent = String(idx + 1);
+        });
+    };
+
     document.querySelectorAll('[data-repeater]').forEach((repeater) => {
+        renumberRepeaterRows(repeater);
         repeater.addEventListener('click', (event) => {
             if (event.target.closest('.add-repeater-row')) {
                 const template = repeater.querySelector('template');
@@ -1035,14 +1254,21 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 repeater.querySelector('template').insertAdjacentHTML('beforebegin', html);
             }
             if (event.target.closest('.remove-repeater-row')) {
+                const row = event.target.closest('.drh-repeater-row');
+                const hasContent = Array.from(row.querySelectorAll('input, select, textarea'))
+                    .some((field) => field.value.trim() !== '');
+                if (hasContent && !window.confirm('Hapus baris data ini?')) {
+                    return;
+                }
                 const rows = repeater.querySelectorAll('.drh-repeater-row');
                 if (rows.length > 1) {
-                    event.target.closest('.drh-repeater-row').remove();
+                    row.remove();
                 } else {
                     rows[0].querySelectorAll('input').forEach((input) => { input.value = ''; });
                 }
             }
             if (event.target.closest('.add-repeater-row, .remove-repeater-row')) {
+                renumberRepeaterRows(repeater);
                 repeater.querySelector('input, select, textarea')
                     ?.dispatchEvent(new Event('input', { bubbles: true }));
                 updateDrhProgress();
@@ -1051,5 +1277,61 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     });
 
     window.initCandidateDrhPhotoUpload();
+
+    const candidatePreviewModal = document.querySelector('[data-preview-modal]');
+    if (candidatePreviewModal && typeof candidatePreviewModal.showModal === 'function') {
+        const modalTitle = candidatePreviewModal.querySelector('[data-preview-modal-title]');
+        const modalFilename = candidatePreviewModal.querySelector('[data-preview-modal-filename]');
+        const modalExternal = candidatePreviewModal.querySelector('[data-preview-modal-external]');
+        const modalBody = candidatePreviewModal.querySelector('[data-preview-modal-body]');
+        const closeModal = () => {
+            candidatePreviewModal.close();
+            modalBody.replaceChildren();
+        };
+        document.querySelectorAll('[data-preview-trigger]').forEach((trigger) => {
+            trigger.addEventListener('click', (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) {
+                    return;
+                }
+                event.preventDefault();
+                const url = trigger.dataset.previewUrl;
+                const filename = trigger.dataset.previewFilename || '';
+                modalTitle.textContent = trigger.dataset.previewTitle || 'Pratinjau Dokumen';
+                modalFilename.textContent = filename;
+                modalExternal.href = url;
+                modalBody.replaceChildren();
+                const loadingNote = document.createElement('p');
+                loadingNote.className = 'doc-preview-loading';
+                loadingNote.textContent = 'Memuat pratinjau dokumen…';
+                modalBody.append(loadingNote);
+                if (/\.(png|jpe?g|webp|gif)$/i.test(filename)) {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = modalTitle.textContent;
+                    img.className = 'doc-preview-image';
+                    img.addEventListener('load', () => loadingNote.remove(), { once: true });
+                    img.addEventListener('error', () => { loadingNote.textContent = 'Pratinjau tidak dapat dimuat. Gunakan tombol Buka di tab baru.'; }, { once: true });
+                    modalBody.append(img);
+                } else {
+                    const frame = document.createElement('iframe');
+                    frame.src = url;
+                    frame.title = modalTitle.textContent;
+                    frame.className = 'doc-preview-frame';
+                    frame.addEventListener('load', () => loadingNote.remove(), { once: true });
+                    modalBody.append(frame);
+                }
+                candidatePreviewModal.showModal();
+            });
+        });
+        candidatePreviewModal.querySelector('[data-preview-modal-close]')?.addEventListener('click', closeModal);
+        candidatePreviewModal.addEventListener('click', (event) => {
+            if (event.target === candidatePreviewModal) {
+                closeModal();
+            }
+        });
+        candidatePreviewModal.addEventListener('cancel', () => {
+            modalBody.replaceChildren();
+        });
+    }
 </script>
 <?= $this->endSection() ?>

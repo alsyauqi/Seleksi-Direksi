@@ -121,6 +121,14 @@
             </div>
         </div>
     </div>
+
+    <div class="landing-prep-strip">
+        <div>
+            <strong>Panduan Singkat Berkas Pendaftaran</strong>
+            <p>Siapkan berkas dalam format <strong>PDF</strong> (atau <strong>JPG/PNG</strong> untuk pas foto 4 × 6 cm berlatar merah) dengan ukuran maksimal <strong>2 MB</strong> per dokumen. Pengisian DRH tersimpan otomatis dan dokumen dapat diunggah secara bertahap.</p>
+        </div>
+        <a href="<?= base_url('register') ?>" class="btn btn-secondary">Mulai Pendaftaran</a>
+    </div>
 </section>
 
 <footer class="site-footer">

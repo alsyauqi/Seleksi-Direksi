@@ -17,15 +17,23 @@
 
         <?php if ($tokenValid): ?>
         <form action="<?= base_url('reset-password') ?>" method="POST" class="auth-form">
+            <?= csrf_field() ?>
             <input type="hidden" name="token" value="<?= esc($token) ?>">
             <div class="form-group">
                 <label for="password">Password Baru</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Password baru (minimal 8 karakter)" autocomplete="new-password" minlength="8" required>
+                <div class="password-field-wrap">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Password baru (minimal 8 karakter)" autocomplete="new-password" minlength="8" required>
+                    <button type="button" class="password-toggle" data-toggle-password="password" aria-pressed="false">Tampilkan</button>
+                </div>
             </div>
 
             <div class="form-group">
                 <label for="confirm_password">Konfirmasi Password Baru</label>
-                <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Ulangi password baru" autocomplete="new-password" minlength="8" required>
+                <div class="password-field-wrap">
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Ulangi password baru" autocomplete="new-password" minlength="8" required>
+                    <button type="button" class="password-toggle" data-toggle-password="confirm_password" aria-pressed="false">Tampilkan</button>
+                </div>
+                <small class="file-validation-message" data-password-match-error hidden>Konfirmasi password belum sama dengan password baru.</small>
             </div>
 
             <button type="submit" class="btn btn-primary auth-submit">Simpan Password Baru</button>

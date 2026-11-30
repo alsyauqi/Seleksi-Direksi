@@ -12,10 +12,12 @@
         </div>
 
         <form action="<?= base_url('register') ?>" method="POST" class="auth-form">
+            <?= csrf_field() ?>
             <div class="form-row">
                 <div class="form-group">
                     <label for="nik">NIK (Sesuai KTP)</label>
-                    <input type="text" id="nik" name="nik" class="form-control" placeholder="Nomor induk kependudukan" inputmode="numeric" autocomplete="off" required>
+                    <input type="text" id="nik" name="nik" class="form-control" placeholder="16 digit nomor induk kependudukan" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" title="NIK harus terdiri dari 16 digit angka" autocomplete="off" data-nik-input required>
+                    <small class="form-hint" data-nik-hint>0/16 digit angka</small>
                 </div>
 
                 <div class="form-group">
@@ -32,7 +34,10 @@
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Buat password (minimal 8 karakter)" autocomplete="new-password" minlength="8" required>
+                    <div class="password-field-wrap">
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Buat password (minimal 8 karakter)" autocomplete="new-password" minlength="8" required>
+                        <button type="button" class="password-toggle" data-toggle-password="password" aria-pressed="false">Tampilkan</button>
+                    </div>
                 </div>
             </div>
 

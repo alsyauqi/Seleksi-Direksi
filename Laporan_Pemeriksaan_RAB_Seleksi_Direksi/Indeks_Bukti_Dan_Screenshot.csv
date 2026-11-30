@@ -1,0 +1,63 @@
+﻿Kategori,Nomor,Nama Bukti,File Screenshot,Halaman PDF,Tipe Bukti,Catatan
+Tampilan Website,,Beranda / informasi seleksi,Screenshot/Aplikasi_home.png,9,Screenshot browser,Data status/jumlah yang tampil berasal dari lingkungan lokal saat capture.
+Tampilan Website,,Halaman login,Screenshot/Aplikasi_login.png,10,Screenshot browser,Tampilan form; bukan bukti autentikasi berhasil.
+Tampilan Website,,Registrasi akun kandidat,Screenshot/Aplikasi_register.png,11,Screenshot browser,Tampilan form; tidak mengirim pendaftaran atau membuat record pengguna.
+Tampilan Website,,Lupa password,Screenshot/Aplikasi_forgot.png,12,Screenshot browser,Tampilan form; tidak mengirim email reset.
+Uraian RAB,1,Konsep dan konteks portal,Screenshot/Bukti_01.png,15,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,2,Peta route dan batas modul,Screenshot/Bukti_02.png,16,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,3,Fondasi skema dan migrasi,Screenshot/Bukti_03.png,17,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,4,Layar landing publik,Screenshot/Bukti_04.png,18,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,5,Kerangka dan navigasi aplikasi,Screenshot/Bukti_05.png,19,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,6,Konfigurasi aplikasi CodeIgniter,Screenshot/Bukti_06.png,20,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,7,Migrasi form pendaftaran kandidat,Screenshot/Bukti_07.png,21,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,8,Panduan penyiapan dan rilis,Screenshot/Bukti_08.png,22,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,9,Validasi dan pembuatan akun kandidat,Screenshot/Bukti_09.png,23,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,10,"Login, sesi, dan pengalihan role",Screenshot/Bukti_10.png,24,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,11,Layar autentikasi,Screenshot/Bukti_11.png,25,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,12,Alur token reset dan pembatasan permintaan,Screenshot/Bukti_12.png,26,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,13,Integrasi email reset password,Screenshot/Bukti_13.png,27,Komposit UI publik + sumber kode,Screenshot UI publik dan cuplikan implementasi; bukan bukti alur login privat.
+Uraian RAB,14,Daftar jabatan dan aturan NIP,Screenshot/Bukti_14.png,28,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,15,Validasi dan simpan pendaftaran posisi,Screenshot/Bukti_15.png,29,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,16,Antarmuka jabatan dan pendaftaran,Screenshot/Bukti_16.png,30,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,17,Generator PDF form pendaftaran,Screenshot/Bukti_17.png,31,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,18,Katalog dokumen dan aturan posisi,Screenshot/Bukti_18.png,32,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,19,Validasi dan penyimpanan unggahan,Screenshot/Bukti_19.png,33,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,20,Otorisasi akses pratinjau/unduh,Screenshot/Bukti_20.png,34,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,21,Layar unggah dokumen,Screenshot/Bukti_21.png,35,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,22,Email konfirmasi unggah,Screenshot/Bukti_22.png,36,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,23,Skema data dan validasi DRH,Screenshot/Bukti_23.png,37,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,24,Layar formulir DRH,Screenshot/Bukti_24.png,38,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,25,Penyimpanan draf otomatis DRH,Screenshot/Bukti_25.png,39,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,26,"Data wilayah, umur, dan foto kandidat",Screenshot/Bukti_26.png,40,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,27,Generator dan tata letak PDF DRH,Screenshot/Bukti_27.png,41,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,28,Antrean admin dan ringkasan kandidat,Screenshot/Bukti_28.png,42,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,29,"Detail kandidat, dokumen, dan DRH",Screenshot/Bukti_29.png,43,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,30,Validasi dan simpan keputusan review,Screenshot/Bukti_30.png,44,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,31,Layar review admin,Screenshot/Bukti_31.png,45,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,32,Proteksi CSRF pada permintaan aplikasi,Screenshot/Bukti_32.png,46,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,33,Tes unit katalog dokumen,Screenshot/Bukti_33.png,47,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,34,Tes perilaku upload foto dan status,Screenshot/Bukti_34.png,48,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,35,Tes interaksi tab kandidat,Screenshot/Bukti_35.png,49,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,36,Panduan operasional email dan konfigurasi,Screenshot/Bukti_36.png,50,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Uraian RAB,37,Panduan uji dan smoke test rilis,Screenshot/Bukti_37.png,51,Cuplikan sumber kode,Bukti implementasi; bukan transaksi UI privat.
+Dashboard Kandidat,,Dashboard kandidat - ringkasan dan langkah berikutnya,Screenshot/Dashboard_Kandidat_Ringkasan.png,55,Screenshot browser desktop (simulasi),"Tampilan dashboard kandidat simulasi; progres, langkah berikutnya, dan status dokumen. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Data Pribadi & DRH (bagian 1/4),Screenshot/Kandidat_DRH_Bagian_01.jpg,56,Screenshot browser desktop (simulasi),"Panel 1/4 screenshot DRH kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Data Pribadi & DRH (bagian 2/4),Screenshot/Kandidat_DRH_Bagian_02.jpg,57,Screenshot browser desktop (simulasi),"Panel 2/4 screenshot DRH kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Data Pribadi & DRH (bagian 3/4),Screenshot/Kandidat_DRH_Bagian_03.jpg,58,Screenshot browser desktop (simulasi),"Panel 3/4 screenshot DRH kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Data Pribadi & DRH (bagian 4/4),Screenshot/Kandidat_DRH_Bagian_04.jpg,59,Screenshot browser desktop (simulasi),"Panel 4/4 screenshot DRH kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Unggah Dokumen (bagian 1/4),Screenshot/Kandidat_Unggah_Bagian_01.jpg,60,Screenshot browser desktop (simulasi),"Panel 1/4 screenshot unggah dokumen kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Unggah Dokumen (bagian 2/4),Screenshot/Kandidat_Unggah_Bagian_02.jpg,61,Screenshot browser desktop (simulasi),"Panel 2/4 screenshot unggah dokumen kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Unggah Dokumen (bagian 3/4),Screenshot/Kandidat_Unggah_Bagian_03.jpg,62,Screenshot browser desktop (simulasi),"Panel 3/4 screenshot unggah dokumen kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard kandidat - Unggah Dokumen (bagian 4/4),Screenshot/Kandidat_Unggah_Bagian_04.jpg,63,Screenshot browser desktop (simulasi),"Panel 4/4 screenshot unggah dokumen kandidat simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Kandidat,,Dashboard admin - antrean dan filter kandidat,Screenshot/Dashboard_Admin_Antrian.png,64,Screenshot browser desktop (simulasi),"Tampilan antrean admin simulasi; pencarian, filter, dan progres kandidat. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Dokumen & Review (bagian 1/4),Screenshot/Admin_Review_Bagian_01.jpg,65,Screenshot browser desktop (simulasi),"Panel 1/4 screenshot review dokumen admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Dokumen & Review (bagian 2/4),Screenshot/Admin_Review_Bagian_02.jpg,66,Screenshot browser desktop (simulasi),"Panel 2/4 screenshot review dokumen admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Dokumen & Review (bagian 3/4),Screenshot/Admin_Review_Bagian_03.jpg,67,Screenshot browser desktop (simulasi),"Panel 3/4 screenshot review dokumen admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Dokumen & Review (bagian 4/4),Screenshot/Admin_Review_Bagian_04.jpg,68,Screenshot browser desktop (simulasi),"Panel 4/4 screenshot review dokumen admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Data Pribadi & DRH (bagian 1/3),Screenshot/Admin_DRH_Bagian_01.jpg,69,Screenshot browser desktop (simulasi),"Panel 1/3 screenshot DRH admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Data Pribadi & DRH (bagian 2/3),Screenshot/Admin_DRH_Bagian_02.jpg,70,Screenshot browser desktop (simulasi),"Panel 2/3 screenshot DRH admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard Admin,,Dashboard admin - Data Pribadi & DRH (bagian 3/3),Screenshot/Admin_DRH_Bagian_03.jpg,71,Screenshot browser desktop (simulasi),"Panel 3/3 screenshot DRH admin simulasi. Semua identitas, dokumen, status, dan angka bersifat fiktif."
+Dashboard - screenshot penuh,,Dashboard kandidat - Data Pribadi & DRH (screenshot penuh),Screenshot/Dashboard_Kandidat_DRH.png,,Screenshot browser desktop (arsip sumber panel),Data simulasi fiktif; panel terkait tercantum pada halaman addendum.
+Dashboard - screenshot penuh,,Dashboard kandidat - Unggah Dokumen (screenshot penuh),Screenshot/Dashboard_Kandidat_Unggah.png,,Screenshot browser desktop (arsip sumber panel),Data simulasi fiktif; panel terkait tercantum pada halaman addendum.
+Dashboard - screenshot penuh,,Dashboard admin - Dokumen & Review (screenshot penuh),Screenshot/Dashboard_Admin_Review_Dokumen.png,,Screenshot browser desktop (arsip sumber panel),Data simulasi fiktif; panel terkait tercantum pada halaman addendum.
+Dashboard - screenshot penuh,,Dashboard admin - Data Pribadi & DRH (screenshot penuh),Screenshot/Dashboard_Admin_DRH.png,,Screenshot browser desktop (arsip sumber panel),Data simulasi fiktif; panel terkait tercantum pada halaman addendum.

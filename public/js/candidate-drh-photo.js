@@ -92,6 +92,13 @@
 
             const formData = new FormDataClass();
             formData.append('pas_foto', file);
+            const csrfTokenName = photoInput.form?.dataset.csrfTokenName;
+            const csrfToken = csrfTokenName
+                ? photoInput.form.elements.namedItem(csrfTokenName)
+                : null;
+            if (csrfToken) {
+                formData.append(csrfTokenName, csrfToken.value);
+            }
 
             try {
                 const response = await fetchImpl(uploadUrl, {

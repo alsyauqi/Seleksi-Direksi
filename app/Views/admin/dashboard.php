@@ -180,7 +180,10 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                             <div class="progress-track" role="progressbar" aria-label="Kelengkapan dokumen <?= esc($candidate['fullname']) ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= (int) $candidate['progress'] ?>"><span class="progress-fill" style="width: <?= $candidate['progress'] ?>%"></span></div>
                         </a>
                     <?php endforeach; ?>
-                    <p class="empty-state" data-candidate-search-empty hidden>Tidak ada kandidat yang cocok dengan pencarian.</p>
+                    <div class="empty-state admin-empty-actions" data-candidate-search-empty hidden>
+                        <p>Tidak ada kandidat yang cocok dengan pencarian atau filter.</p>
+                        <button type="button" class="btn btn-outline btn-small" data-reset-candidate-filters>Reset filter</button>
+                    </div>
                 </div>
             <?php endif; ?>
         </section>
@@ -195,15 +198,15 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                 <div class="panel-header">
                     <div>
                         <h3><?= esc($selected['fullname']) ?></h3>
-                        <p><?= esc($selected['email']) ?> · NIK <?= esc($selected['nik']) ?></p>
+                        <p><?= ! empty($selected['position']) ? esc($selected['position']) . ' · ' : '' ?><?= esc($selected['email']) ?> · NIK <?= esc($selected['nik']) ?></p>
                     </div>
                     <span class="status-pill info"><?= $selected['uploaded_count'] ?>/<?= (int) $documentTotal ?> dokumen</span>
                 </div>
 
                 <div class="admin-review-summary" aria-label="Ringkasan status dokumen kandidat">
-                    <div><strong><?= $selectedReviewCounts['pending'] ?></strong><span>Menunggu review</span></div>
-                    <div><strong><?= $selectedReviewCounts['revision'] ?></strong><span>Perlu perbaikan</span></div>
-                    <div><strong><?= $selectedReviewCounts['approved'] ?></strong><span>Memenuhi syarat</span></div>
+                    <div class="review-stat is-pending"><strong><?= $selectedReviewCounts['pending'] ?></strong><span>Menunggu review</span></div>
+                    <div class="review-stat is-revision"><strong><?= $selectedReviewCounts['revision'] ?></strong><span>Perlu perbaikan</span></div>
+                    <div class="review-stat is-approved"><strong><?= $selectedReviewCounts['approved'] ?></strong><span>Memenuhi syarat</span></div>
                 </div>
 
                 <nav class="candidate-tabs" role="tablist" aria-label="Data kandidat" data-admin-tabs>
@@ -281,7 +284,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                 default => 'status-muted',
                             };
                         ?>
-                        <article class="admin-document-card">
+                        <article class="admin-document-card" data-review="<?= esc($document['review_status']) ?>">
                             <div class="admin-document-heading">
                                 <div>
                                     <strong><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></strong>
@@ -296,8 +299,18 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
 
                             <?php if ($document['uploaded']): ?>
                                 <div class="admin-document-controls">
-                                    <a href="<?= esc($document['view_url']) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Lihat file</a>
+                                    <a href="<?= esc($document['view_url']) ?>"
+                                       class="btn btn-outline btn-small"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       data-preview-trigger
+                                       data-preview-url="<?= esc($document['view_url']) ?>"
+                                       data-preview-title="<?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?>"
+                                       data-preview-filename="<?= esc($document['filename']) ?>"
+                                       data-preview-status="<?= esc($statusLabel) ?>"
+                                       data-preview-status-class="<?= esc($statusClass) ?>">Pratinjau</a>
                                     <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form">
+                                        <?= csrf_field() ?>
                                         <input type="hidden" name="candidate_id" value="<?= (int) $selected['id'] ?>">
                                         <input type="hidden" name="document_key" value="<?= (int) $document['id'] ?>">
                                         <input type="hidden" name="return_tab" value="<?= esc($panelKey) ?>">
@@ -327,6 +340,25 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         </section>
     </div>
 </div>
+
+<dialog class="doc-preview-modal" data-preview-modal aria-labelledby="preview-modal-title">
+    <div class="doc-preview-header">
+        <div>
+            <div class="doc-preview-title-row">
+                <h3 id="preview-modal-title" data-preview-modal-title>Pratinjau Dokumen</h3>
+                <span class="status-pill" data-preview-modal-status hidden></span>
+            </div>
+            <small data-preview-modal-filename></small>
+        </div>
+        <div class="doc-preview-actions">
+            <button type="button" class="btn btn-outline btn-small" data-preview-modal-prev>Sebelumnya</button>
+            <button type="button" class="btn btn-outline btn-small" data-preview-modal-next>Berikutnya</button>
+            <a href="#" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" data-preview-modal-external>Buka di tab baru</a>
+            <button type="button" class="btn btn-primary btn-small" data-preview-modal-close>Tutup</button>
+        </div>
+    </div>
+    <div class="doc-preview-body" data-preview-modal-body></div>
+</dialog>
 
 <script>
     const adminTabs = document.querySelectorAll('[data-admin-tab]');
@@ -397,6 +429,13 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         candidateSearch.addEventListener('input', filterCandidates);
         candidateStatusFilter.addEventListener('change', filterCandidates);
         candidatePositionFilter.addEventListener('change', filterCandidates);
+        document.querySelector('[data-reset-candidate-filters]')?.addEventListener('click', () => {
+            candidateSearch.value = '';
+            candidateStatusFilter.value = 'all';
+            candidatePositionFilter.value = 'all';
+            filterCandidates();
+            candidateSearch.focus();
+        });
     }
 
     document.querySelectorAll('.admin-review-form').forEach((form) => {
@@ -408,5 +447,101 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         action.addEventListener('change', updateRequirement);
         updateRequirement();
     });
+
+    const previewModal = document.querySelector('[data-preview-modal]');
+    if (previewModal && typeof previewModal.showModal === 'function') {
+        const modalTitle = previewModal.querySelector('[data-preview-modal-title]');
+        const modalFilename = previewModal.querySelector('[data-preview-modal-filename]');
+        const modalStatus = previewModal.querySelector('[data-preview-modal-status]');
+        const modalExternal = previewModal.querySelector('[data-preview-modal-external]');
+        const modalBody = previewModal.querySelector('[data-preview-modal-body]');
+        const prevBtn = previewModal.querySelector('[data-preview-modal-prev]');
+        const nextBtn = previewModal.querySelector('[data-preview-modal-next]');
+        const triggers = Array.from(document.querySelectorAll('[data-preview-trigger]'));
+        let activePreviewIndex = -1;
+
+        const renderPreviewAt = (index) => {
+            const trigger = triggers[index];
+            if (!trigger) {
+                return;
+            }
+            activePreviewIndex = index;
+            const url = trigger.dataset.previewUrl;
+            const filename = trigger.dataset.previewFilename || '';
+            modalTitle.textContent = trigger.dataset.previewTitle || 'Pratinjau Dokumen';
+            modalFilename.textContent = filename;
+            if (modalStatus) {
+                modalStatus.textContent = trigger.dataset.previewStatus || '';
+                modalStatus.className = 'status-pill ' + (trigger.dataset.previewStatusClass || 'neutral');
+                modalStatus.hidden = !trigger.dataset.previewStatus;
+            }
+            modalExternal.href = url;
+            if (prevBtn) {
+                prevBtn.disabled = index <= 0;
+            }
+            if (nextBtn) {
+                nextBtn.disabled = index >= triggers.length - 1;
+            }
+            modalBody.replaceChildren();
+            const loadingNote = document.createElement('p');
+            loadingNote.className = 'doc-preview-loading';
+            loadingNote.textContent = 'Memuat pratinjau dokumen…';
+            modalBody.append(loadingNote);
+            if (/\.(png|jpe?g|webp|gif)$/i.test(filename)) {
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = modalTitle.textContent;
+                img.className = 'doc-preview-image';
+                img.addEventListener('load', () => loadingNote.remove(), { once: true });
+                img.addEventListener('error', () => { loadingNote.textContent = 'Pratinjau tidak dapat dimuat. Gunakan tombol Buka di tab baru.'; }, { once: true });
+                modalBody.append(img);
+            } else {
+                const frame = document.createElement('iframe');
+                frame.src = url;
+                frame.title = modalTitle.textContent;
+                frame.className = 'doc-preview-frame';
+                frame.addEventListener('load', () => loadingNote.remove(), { once: true });
+                modalBody.append(frame);
+            }
+        };
+
+        const closeModal = () => {
+            previewModal.close();
+            modalBody.replaceChildren();
+        };
+        triggers.forEach((trigger, index) => {
+            trigger.addEventListener('click', (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) {
+                    return;
+                }
+                event.preventDefault();
+                renderPreviewAt(index);
+                previewModal.showModal();
+            });
+        });
+        prevBtn?.addEventListener('click', () => renderPreviewAt(activePreviewIndex - 1));
+        nextBtn?.addEventListener('click', () => renderPreviewAt(activePreviewIndex + 1));
+        document.addEventListener('keydown', (event) => {
+            if (!previewModal.open) {
+                return;
+            }
+            if (event.key === 'ArrowLeft' && activePreviewIndex > 0) {
+                event.preventDefault();
+                renderPreviewAt(activePreviewIndex - 1);
+            } else if (event.key === 'ArrowRight' && activePreviewIndex < triggers.length - 1) {
+                event.preventDefault();
+                renderPreviewAt(activePreviewIndex + 1);
+            }
+        });
+        previewModal.querySelector('[data-preview-modal-close]')?.addEventListener('click', closeModal);
+        previewModal.addEventListener('click', (event) => {
+            if (event.target === previewModal) {
+                closeModal();
+            }
+        });
+        previewModal.addEventListener('cancel', () => {
+            modalBody.replaceChildren();
+        });
+    }
 </script>
 <?= $this->endSection() ?>

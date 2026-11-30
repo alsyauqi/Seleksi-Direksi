@@ -36,8 +36,9 @@
         </div>
 
         <form action="<?= base_url('candidate/documents') ?>" method="POST" enctype="multipart/form-data" class="formal-doc-form">
+            <?= csrf_field() ?>
             <?php foreach ($documents as $document): ?>
-                <div class="formal-doc-row" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>">
+                <div class="formal-doc-row" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
                     <div class="formal-doc-left">
                         <div class="formal-doc-label-wrap">
                             <span class="formal-doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
@@ -84,6 +85,8 @@
                 </div>
             <?php endforeach; ?>
 
+            <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen pada kategori filter ini.</p>
+
             <div class="formal-submit-row">
                 <button type="submit" class="btn btn-primary">Upload semua dokumen</button>
             </div>
@@ -103,11 +106,19 @@
                 item.setAttribute('aria-pressed', item === tab ? 'true' : 'false');
             });
 
+            let visibleCount = 0;
             docRows.forEach((row) => {
                 const status = row.dataset.status;
                 const visible = filter === 'all' || status === filter;
                 row.style.display = visible ? 'flex' : 'none';
+                if (visible) {
+                    visibleCount++;
+                }
             });
+            const emptyState = document.querySelector('[data-filter-empty]');
+            if (emptyState) {
+                emptyState.hidden = visibleCount > 0;
+            }
         });
     });
 
