@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Lupa Password - Seleksi RRI<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <div class="auth-page">
     <div class="auth-card">

@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Dashboard Admin<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <?php
 $selectedReviewCounts = ['pending' => 0, 'revision' => 0, 'approved' => 0];

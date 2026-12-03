@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Dashboard Kandidat<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <?php
 $uploadedCount = count(array_filter($documents, static fn ($document) => $document['uploaded']));
@@ -246,8 +244,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             <?php endif; ?>
         </div>
 
-        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" data-csrf-token-name="<?= esc(csrf_token()) ?>" novalidate>
-            <?= csrf_field() ?>
+        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" novalidate>
             <p class="drh-draft-status" data-drh-draft-status data-save-state="<?= $drhSavedAt ? 'saved' : 'info' ?>" role="status" aria-live="polite">
                 <?php if ($drhSavedAt): ?>
                     Draf terakhir tersimpan <?= esc(date('d/m/Y H:i', strtotime($drhSavedAt))) ?>. Perubahan berikutnya akan tersimpan otomatis.
@@ -515,7 +512,6 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </div>
 
         <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
-            <?= csrf_field() ?>
             <input type="hidden" name="return_tab" value="required">
             <?php foreach ([
                 'personal' => ['title' => 'A. Dokumen Identitas & Pendukung', 'items' => $personalGroupDocuments],

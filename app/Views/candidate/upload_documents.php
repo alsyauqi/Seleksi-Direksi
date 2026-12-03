@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Unggah Dokumen - Dashboard Kandidat<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <div class="formal-upload-shell">
     <header class="formal-page-header">

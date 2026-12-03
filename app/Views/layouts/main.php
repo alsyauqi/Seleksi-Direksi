@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->renderSection('title') ?? 'Seleksi Calon Dewan Direksi LPP RRI 2026-2031' ?></title>
+    <title><?= $this->renderSection('title') ?: 'Seleksi Calon Dewan Direksi LPP RRI 2026-2031' ?></title>
     <link rel="icon" type="image/png" sizes="64x64" href="<?= base_url('rri-favicon.png?v=3') ?>">
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>

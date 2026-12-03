@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Info Seleksi - RRI 2026-2031<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <section class="hero hero-banner">
     <div class="hero-copy">

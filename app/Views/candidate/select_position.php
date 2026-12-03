@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?><?= $isEdit ? 'Form Pendaftaran' : 'Pendaftaran Kandidat' ?> - Seleksi RRI<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <?php
 $submittedRegistration = old('registration');

@@ -1,7 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Pendaftaran Berhasil - Seleksi RRI<?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <div class="success-page">
     <div class="success-card">
