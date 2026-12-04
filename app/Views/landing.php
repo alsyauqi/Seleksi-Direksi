@@ -10,7 +10,7 @@
             Masa pendaftaran dimulai pada
         </p>
          <p class="hero-date">
-            <strong>15 September s.d. 20 Oktober 2026</strong>.
+            <strong>XX XXXX s.d. XX XXXX 2026</strong>.
         </p>
         <div class="hero-actions">
             <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
@@ -24,7 +24,7 @@
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
-                <strong>20 Oktober 2026</strong>
+                <strong>XX XXXX 2026</strong>
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
@@ -39,7 +39,7 @@
         <h3>Status Seleksi</h3>
         <ul class="meta-list">
             <li><span>Status</span><strong>Aktif</strong></li>
-            <li><span>Pendaftaran Terakhir</span><strong>20 Oktober 2026</strong></li>
+            <li><span>Pendaftaran Terakhir</span><strong>XX XXXX 2026</strong></li>
             <li><span>Jumlah Pendaftar</span><strong><?= (int) $totals['candidates'] ?></strong></li>
         </ul>
     </article>
