@@ -77,6 +77,7 @@
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
 
 body {
     font-family: var(--font);
@@ -1974,4 +1975,40 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
         bottom: 92px;
         right: var(--s4);
     }
+}
+
+.confirm-upload-modal {
+    width: min(460px, 92vw);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--bg-white);
+    box-shadow: var(--shadow-lg);
+}
+.confirm-upload-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+.confirm-upload-content {
+    padding: var(--s6);
+    display: grid;
+    gap: var(--s4);
+}
+.confirm-upload-content h3 {
+    font-size: var(--text-lg);
+    color: var(--brand);
+    margin: 0;
+}
+.confirm-upload-content p {
+    font-size: var(--text-sm);
+    color: var(--text);
+    line-height: 1.55;
+    margin: 0;
+}
+.confirm-upload-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--s3);
+    flex-wrap: wrap;
+    padding-top: var(--s2);
 }

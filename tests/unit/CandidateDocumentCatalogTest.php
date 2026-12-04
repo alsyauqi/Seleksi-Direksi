@@ -55,7 +55,7 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
             'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah',
             'Ijazah asli pendidikan terakhir',
             'Surat Keterangan Sehat Jasmani, Rohani; dan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B',
-            'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku',
+            'Surat Keterangan Catatan Kepolisian tingkat Polda yang masih berlaku',
             'Surat pernyataan bersedia cuti di luar tanggungan negara atau mengundurkan diri sebagai PNS apabila terpilih sebagai Dewan Direksi LPP RRI periode 2026-2031',
             'SK Pangkat Terakhir',
             'SK Jabatan Terakhir',
@@ -70,7 +70,7 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
 
     public function testSkPangkatAndSkJabatanAreOnlyForPnsDirectors(): void
     {
-        $pnsPositions = ['Direktur SDM dan Umum', 'Direktur Keuangan'];
+        $pnsPositions = ['Direktur Sumber Daya Manusia dan Umum', 'Direktur Keuangan'];
         $nonPnsPositions = [
             'Direktur Utama',
             'Direktur Program dan Produksi',

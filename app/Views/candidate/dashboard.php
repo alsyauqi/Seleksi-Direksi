@@ -244,7 +244,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             <?php endif; ?>
         </div>
 
-        <form action="<?= base_url('candidate/drh') ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= base_url('candidate/drh/draft') ?>" novalidate>
+        <form action="<?= esc(parse_url(base_url('candidate/drh'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="drh-form" data-drh-form data-draft-url="<?= esc(parse_url(base_url('candidate/drh/draft'), PHP_URL_PATH)) ?>" data-csrf-token-name="<?= esc(csrf_token()) ?>" novalidate>
+            <?= csrf_field() ?>
             <p class="drh-draft-status" data-drh-draft-status data-save-state="<?= $drhSavedAt ? 'saved' : 'info' ?>" role="status" aria-live="polite">
                 <?php if ($drhSavedAt): ?>
                     Draf terakhir tersimpan <?= esc(date('d/m/Y H:i', strtotime($drhSavedAt))) ?>. Perubahan berikutnya akan tersimpan otomatis.
@@ -286,7 +287,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                             <?php $sectionTitle = preg_match('/^([A-Z])\.\s*(.+)$/u', $section['title'], $sectionMatch) ? [$sectionMatch[1], $sectionMatch[2]] : [null, $section['title']]; ?>
                             <legend><?php if ($sectionTitle[0]): ?><span class="registration-step" aria-hidden="true"><?= esc($sectionTitle[0]) ?></span><span class="sr-only"><?= esc($sectionTitle[0]) ?>. </span><?php endif; ?><?= esc($sectionTitle[1]) ?></legend>
                             <?php if ($sectionKey === 'personal'): ?>
-                                <div class="drh-photo-card" data-drh-photo-card data-upload-url="<?= base_url('candidate/drh/photo') ?>">
+                                <div class="drh-photo-card" data-drh-photo-card data-upload-url="<?= esc(parse_url(base_url('candidate/drh/photo'), PHP_URL_PATH)) ?>">
                                     <div class="drh-photo-frame-wrapper">
                                         <div class="drh-photo-frame" data-drh-photo-frame>
                                             <?php if (! empty($candidatePhoto['uploaded']) && ! empty($candidatePhoto['preview_url'])): ?>
@@ -511,7 +512,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             </div>
         </div>
 
-        <form action="<?= base_url('candidate/documents') ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
+        <form action="<?= esc(parse_url(base_url('candidate/documents'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
+            <?= csrf_field() ?>
             <input type="hidden" name="return_tab" value="required">
             <?php foreach ([
                 'personal' => ['title' => 'A. Dokumen Identitas & Pendukung', 'items' => $personalGroupDocuments],
@@ -622,6 +624,17 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </div>
     </div>
     <div class="doc-preview-body" data-preview-modal-body></div>
+</dialog>
+
+<dialog class="confirm-upload-modal" data-confirm-upload-modal aria-labelledby="confirm-upload-modal-title">
+    <div class="confirm-upload-content">
+        <h3 id="confirm-upload-modal-title" data-confirm-upload-title>Konfirmasi Simpan Dokumen</h3>
+        <p data-confirm-upload-message>Apakah anda yakin semua dokumen sudah terisi dengan lengkap dan benar?</p>
+        <div class="confirm-upload-actions">
+            <button type="button" class="btn btn-outline" data-confirm-upload-cancel>Batal</button>
+            <button type="button" class="btn btn-primary" data-confirm-upload-submit>Ya, Simpan Semua Dokumen</button>
+        </div>
+    </div>
 </dialog>
 
 <script type="application/json" id="birth-place-regions"><?= json_encode($birthPlaceRegions['provinces'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?></script>
@@ -1211,8 +1224,80 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             counter.hidden = selectedFiles === 0;
         }
     };
+    const confirmUploadModal = document.querySelector('[data-confirm-upload-modal]');
+    const confirmUploadTitle = confirmUploadModal?.querySelector('[data-confirm-upload-title]');
+    const confirmUploadMessage = confirmUploadModal?.querySelector('[data-confirm-upload-message]');
+    const confirmUploadSubmitBtn = confirmUploadModal?.querySelector('[data-confirm-upload-submit]');
+    const confirmUploadCancelBtn = confirmUploadModal?.querySelector('[data-confirm-upload-cancel]');
+    let pendingUploadForm = null;
+    let confirmedUpload = false;
+
+    if (confirmUploadModal) {
+        confirmUploadCancelBtn?.addEventListener('click', () => {
+            pendingUploadForm = null;
+            confirmUploadModal.close();
+        });
+        confirmUploadModal.addEventListener('click', (event) => {
+            if (event.target === confirmUploadModal) {
+                pendingUploadForm = null;
+                confirmUploadModal.close();
+            }
+        });
+        confirmUploadSubmitBtn?.addEventListener('click', () => {
+            if (!pendingUploadForm) {
+                return;
+            }
+            confirmedUpload = true;
+            const targetForm = pendingUploadForm;
+            pendingUploadForm = null;
+            confirmUploadModal.close();
+            targetForm.requestSubmit();
+        });
+    }
+
     document.querySelectorAll('[data-doc-upload-form]').forEach((form) => {
-        form.addEventListener('submit', () => {
+        form.addEventListener('submit', (event) => {
+            const selectedCount = Array.from(form.querySelectorAll('input[type="file"]'))
+                .filter((el) => el.files && el.files.length > 0).length;
+            if (confirmUploadModal && typeof confirmUploadModal.showModal === 'function' && !confirmedUpload) {
+                event.preventDefault();
+                if (!form.reportValidity()) {
+                    return;
+                }
+                if (selectedCount === 0) {
+                    if (confirmUploadTitle) {
+                        confirmUploadTitle.textContent = 'Belum Ada File Dipilih';
+                    }
+                    if (confirmUploadMessage) {
+                        confirmUploadMessage.textContent = 'Pilih minimal satu file baru untuk diunggah terlebih dahulu.';
+                    }
+                    if (confirmUploadSubmitBtn) {
+                        confirmUploadSubmitBtn.hidden = true;
+                    }
+                    if (confirmUploadCancelBtn) {
+                        confirmUploadCancelBtn.textContent = 'Tutup';
+                    }
+                    pendingUploadForm = null;
+                    confirmUploadModal.showModal();
+                    return;
+                }
+                if (confirmUploadTitle) {
+                    confirmUploadTitle.textContent = 'Konfirmasi Simpan Dokumen';
+                }
+                if (confirmUploadMessage) {
+                    confirmUploadMessage.textContent = 'Apakah anda yakin semua dokumen sudah terisi dengan lengkap dan benar? (' + selectedCount + ' berkas baru akan diunggah)';
+                }
+                if (confirmUploadSubmitBtn) {
+                    confirmUploadSubmitBtn.hidden = false;
+                }
+                if (confirmUploadCancelBtn) {
+                    confirmUploadCancelBtn.textContent = 'Batal';
+                }
+                pendingUploadForm = form;
+                confirmUploadModal.showModal();
+                return;
+            }
+            confirmedUpload = false;
             isSubmittingDocuments = true;
             const btn = form.querySelector('[data-doc-submit]');
             if (btn) {

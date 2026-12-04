@@ -13,7 +13,7 @@ class CandidateDocumentCatalog
      */
     public const REGISTRATION_FORM_DOCUMENT_KEY = 66;
 
-    private const PNS_POSITIONS = ['Direktur SDM dan Umum', 'Direktur Keuangan'];
+    private const PNS_POSITIONS = ['Direktur Sumber Daya Manusia dan Umum', 'Direktur Keuangan'];
 
     public static function all(): array
     {
@@ -24,7 +24,7 @@ class CandidateDocumentCatalog
             3  => ['name' => 'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah', 'file' => null, 'group' => 'personal', 'max_size_mb' => 2, 'extensions' => ['jpg', 'jpeg', 'png']],
             4  => ['name' => 'Ijazah asli pendidikan terakhir', 'file' => null, 'group' => 'personal', 'max_size_mb' => 2],
             5  => ['name' => 'Surat Keterangan Sehat Jasmani, Rohani; dan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B', 'file' => null, 'group' => 'personal', 'max_size_mb' => 2],
-            6  => ['name' => 'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku', 'file' => null, 'group' => 'personal', 'max_size_mb' => 2],
+            6  => ['name' => 'Surat Keterangan Catatan Kepolisian tingkat Polda yang masih berlaku', 'file' => null, 'group' => 'personal', 'max_size_mb' => 2],
             7  => ['name' => 'Surat pernyataan bersedia cuti di luar tanggungan negara atau mengundurkan diri sebagai PNS apabila terpilih sebagai Dewan Direksi LPP RRI periode 2026-2031', 'file' => 'S Bersedia CTLN bagi PNS.pdf', 'group' => 'required', 'max_size_mb' => 2],
             8  => ['name' => 'SK Pangkat Terakhir', 'file' => null, 'group' => 'required', 'max_size_mb' => 2, 'positions' => self::PNS_POSITIONS],
             9  => ['name' => 'SK Jabatan Terakhir', 'file' => null, 'group' => 'required', 'max_size_mb' => 2, 'positions' => self::PNS_POSITIONS],

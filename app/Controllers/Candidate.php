@@ -219,7 +219,7 @@ class Candidate extends BaseController
             }
 
             $extension = strtolower($file->getClientExtension());
-            $allowedExtensions = $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'];
+            $allowedExtensions = $definition['extensions'] ?? ['pdf'];
             $maximumBytes = $definition['max_size_mb'] * 1024 * 1024;
             if (! $file->isValid() || $file->hasMoved() || $file->getSize() > $maximumBytes
                 || ! in_array($extension, $allowedExtensions, true)) {
@@ -284,8 +284,13 @@ class Candidate extends BaseController
         }
 
         if ($uploadedFiles !== []) {
-            $this->sendUploadThankYouEmail($uploadedFiles);
-            session()->setFlashdata('success', count($uploadedFiles) . ' dokumen berhasil diunggah dengan status Sudah Upload dan menunggu verifikasi admin.');
+            $allDocuments = $this->buildDocumentList((string) session()->get('applied_position'));
+            $emailSent = $this->sendUploadThankYouEmail($uploadedFiles, $allDocuments);
+            $successMessage = count($uploadedFiles) . ' dokumen berhasil diunggah dengan status Sudah Upload dan menunggu verifikasi admin.';
+            if ($emailSent) {
+                $successMessage .= ' Ringkasan dokumen yang telah disubmit telah dikirim ke email Anda.';
+            }
+            session()->setFlashdata('success', $successMessage);
         }
 
         if ($errors !== []) {
@@ -666,9 +671,9 @@ class Candidate extends BaseController
                 'max_size_mb' => $definition['max_size_mb'],
                 'accept' => implode(',', array_map(
                     static fn (string $extension): string => '.' . $extension,
-                    $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png']
+                    $definition['extensions'] ?? ['pdf']
                 )),
-                'extensions' => $definition['extensions'] ?? ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'],
+                'extensions' => $definition['extensions'] ?? ['pdf'],
                 'preview_url' => $upload ? base_url('candidate/view-upload/' . $documentKey) : null,
                 'status' => $upload ? 'Selesai' : 'Belum',
                 'uploaded' => $upload !== null,
@@ -1076,33 +1081,80 @@ class Candidate extends BaseController
             ->setBody($body);
     }
 
-    protected function sendUploadThankYouEmail(array $uploadedFiles): void
+    protected function sendUploadThankYouEmail(array $uploadedFiles, array $allDocuments = []): bool
     {
         try {
+            $recipientEmail = trim((string) session()->get('email'));
+            if ($recipientEmail === '') {
+                return false;
+            }
+
             $email = Services::email();
             $emailConfig = config('Email');
             $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
-            $email->setTo((string) session()->get('email'));
-            $email->setSubject('Status dokumen seleksi: Sudah Upload');
-            $email->setMessage(
-                "Yth. " . session()->get('fullname') . ",\n\n"
-                . "Dokumen berikut berhasil diterima dengan status Sudah Upload dan sedang menunggu verifikasi admin:\n\n"
-                . implode("\n", array_map(
-                    static fn ($document) => '- ' . $document['name'] . ' (' . $document['original_name'] . ')',
-                    $uploadedFiles
-                ))
-                . "\n\nSalam hangat,\nPanitia Seleksi LPP RRI"
-            );
+            $email->setTo($recipientEmail);
+            $email->setSubject('Konfirmasi Dokumen Seleksi LPP RRI yang Telah Disubmit');
+
+            $submittedDocs = array_values(array_filter(
+                $allDocuments,
+                static fn (array $doc): bool => ! empty($doc['uploaded'])
+            ));
+            $pendingDocs = array_values(array_filter(
+                $allDocuments,
+                static fn (array $doc): bool => empty($doc['uploaded'])
+            ));
+
+            $lines = [
+                'Yth. ' . session()->get('fullname') . ',',
+                '',
+                'Terima kasih. Berikut ringkasan dokumen yang baru Anda unggah:',
+                '',
+            ];
+            foreach ($uploadedFiles as $document) {
+                $lines[] = '- ' . $document['name'] . ' (' . $document['original_name'] . ')';
+            }
+
+            if ($submittedDocs !== []) {
+                $lines[] = '';
+                $lines[] = 'Daftar seluruh dokumen yang telah Anda submit (' . count($submittedDocs) . ' dari ' . count($allDocuments) . ' dokumen):';
+                foreach ($submittedDocs as $doc) {
+                    $statusLabel = match ($doc['review_status'] ?? 'pending') {
+                        'approved' => 'Memenuhi Syarat',
+                        'revision' => 'Perlu Perbaikan',
+                        default => 'Sudah Upload / Menunggu Verifikasi',
+                    };
+                    $lines[] = $doc['display_number'] . '. ' . $doc['name']
+                        . ' (' . ($doc['original_name'] ?? '-') . ') [' . $statusLabel . ']';
+                }
+            }
+
+            if ($pendingDocs !== []) {
+                $lines[] = '';
+                $lines[] = 'Dokumen yang belum diunggah (' . count($pendingDocs) . '):';
+                foreach ($pendingDocs as $doc) {
+                    $lines[] = $doc['display_number'] . '. ' . $doc['name'];
+                }
+            }
+
+            $lines[] = '';
+            $lines[] = 'Salam hangat,';
+            $lines[] = 'Panitia Seleksi LPP RRI';
+
+            $email->setMessage(implode("\n", $lines));
 
             if (! $email->send()) {
                 log_message('warning', 'Failed to send candidate upload confirmation email: {debug}', [
                     'debug' => $email->printDebugger(['headers']),
                 ]);
+                return false;
             }
+
+            return true;
         } catch (\Throwable $e) {
             log_message('warning', 'Exception while sending upload confirmation email: {exception}', [
                 'exception' => $e->getMessage(),
             ]);
+            return false;
         }
     }
 

@@ -29,7 +29,7 @@ final class CandidateRegistrationPdfGeneratorTest extends CIUnitTestCase
             'phone'        => '0213840001',
             'mobile_phone' => '081234567890',
             'email'        => 'ahmad.fauzi@example.test',
-            'position'     => 'Direktur SDM dan Umum',
+            'position'     => 'Direktur Sumber Daya Manusia dan Umum',
             'sign_city'    => 'Jakarta',
         ], $outputPath);
 
