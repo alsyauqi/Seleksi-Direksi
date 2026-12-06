@@ -1,36 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\phpunit.xml.dist" tests="15" assertions="84" errors="0" failures="0" skipped="0" time="0.319114">
-    <testsuite name="App" tests="15" assertions="84" errors="0" failures="0" skipped="0" time="0.319114">
-      <testsuite name="ExampleDatabaseTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.048256">
-        <testcase name="testModelFindAll" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" line="17" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="1" time="0.037734"/>
-        <testcase name="testSoftDeleteLeavesRow" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" line="28" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="2" time="0.010521"/>
-      </testsuite>
-      <testsuite name="ExampleSessionTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\session\ExampleSessionTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.001054">
-        <testcase name="testSessionSimple" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\session\ExampleSessionTest.php" line="11" class="ExampleSessionTest" classname="ExampleSessionTest" assertions="1" time="0.001054"/>
-      </testsuite>
-      <testsuite name="CandidateDocumentCatalogTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" tests="6" assertions="48" errors="0" failures="0" skipped="0" time="0.009034">
-        <testcase name="testRequiredDocumentsHaveTwoMegabyteMaximum" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="11" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="17" time="0.001491"/>
-        <testcase name="testPhotoOnlyAllowsImageFileTypes" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="20" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="2" time="0.000849"/>
-        <testcase name="testDownloadableFormFilesAreConfigured" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="28" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="9" time="0.000942"/>
-        <testcase name="testCandidateDocumentCatalogFollowsRequestedNumberedOrder" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="43" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.000796"/>
-        <testcase name="testSkPangkatAndSkJabatanAreOnlyForPnsDirectors" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="71" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="18" time="0.004042"/>
-        <testcase name="testDrhDocumentKeyConstant" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="96" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.000913"/>
-      </testsuite>
-      <testsuite name="CandidateDrhPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" tests="2" assertions="17" errors="0" failures="0" skipped="0" time="0.234205">
-        <testcase name="testGenerateCreatesValidPdfUsingArialFont" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="11" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="13" time="0.141642"/>
-        <testcase name="testGenerateEmbedsCandidatePhotoWhenProvided" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="126" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="4" time="0.092563"/>
-      </testsuite>
-      <testsuite name="CandidatePositionTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidatePositionTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="0.001959">
-        <testcase name="testAvailablePositionsAndNipRequirements" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidatePositionTest.php" line="11" class="CandidatePositionTest" classname="CandidatePositionTest" assertions="9" time="0.001959"/>
-      </testsuite>
-      <testsuite name="CandidateRegistrationPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateRegistrationPdfGeneratorTest.php" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.015350">
-        <testcase name="testGenerateCreatesSinglePagePdf" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateRegistrationPdfGeneratorTest.php" line="11" class="CandidateRegistrationPdfGeneratorTest" classname="CandidateRegistrationPdfGeneratorTest" assertions="3" time="0.015350"/>
-      </testsuite>
-      <testsuite name="HealthTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.009256">
-        <testcase name="testIsDefinedAppPath" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" line="13" class="HealthTest" classname="HealthTest" assertions="1" time="0.001329"/>
-        <testcase name="testBaseUrlHasBeenSet" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" line="18" class="HealthTest" classname="HealthTest" assertions="2" time="0.007927"/>
-      </testsuite>
-    </testsuite>
+  <testsuite name="EmailNotificationTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" tests="4" assertions="20" errors="0" failures="0" skipped="0" time="0.068429">
+    <testcase name="testEmailConfigDefaultsToRriSmtp" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="22" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="4" time="0.019214"/>
+    <testcase name="testCandidateUploadThankYouEmailBuildsFullSubmittedSummary" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="32" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="7" time="0.043182"/>
+    <testcase name="testAdminRevisionEmailSendsReasonToCandidate" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="81" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="4" time="0.003384"/>
+    <testcase name="testAdminApprovedEmailNotifiesCandidate" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="105" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="5" time="0.002649"/>
   </testsuite>
 </testsuites>

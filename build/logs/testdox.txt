@@ -1,29 +1,6 @@
-Candidate Document Catalog
- [x] Required documents have two megabyte maximum
- [x] Photo only allows image file types
- [x] Downloadable form files are configured
- [x] Candidate document catalog follows requested numbered order
- [x] Sk pangkat and sk jabatan are only for pns directors
- [x] Drh document key constant
-
-Candidate Drh Pdf Generator
- [x] Generate creates valid pdf using arial font
- [x] Generate embeds candidate photo when provided
-
-Candidate Position
- [x] Available positions and nip requirements
-
-Candidate Registration Pdf Generator
- [x] Generate creates single page pdf
-
-Example Database
- [x] Model find all
- [x] Soft delete leaves row
-
-Example Session
- [x] Session simple
-
-Health
- [x] Is defined app path
- [x] Base url has been set
+Email Notification
+ [x] Email config defaults to rri smtp
+ [x] Candidate upload thank you email builds full submitted summary
+ [x] Admin revision email sends reason to candidate
+ [x] Admin approved email notifies candidate
 

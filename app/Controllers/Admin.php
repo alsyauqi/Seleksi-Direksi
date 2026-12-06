@@ -161,14 +161,12 @@ class Admin extends BaseController
             return redirect()->to($returnUrl);
         }
 
-        if ($action === 'revision') {
-            if ($candidate) {
-                $this->sendRevisionEmail($candidate, $catalog[$documentKey]['name'], $note);
-            }
+        if ($candidate && in_array($action, ['approved', 'revision'], true)) {
+            $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action, $note);
         }
 
         session()->setFlashdata('success', $action === 'approved'
-            ? 'Dokumen ditandai Memenuhi Syarat.'
+            ? 'Dokumen ditandai Memenuhi Syarat dan notifikasi telah dikirim kepada kandidat.'
             : 'Dokumen ditandai Tidak Memenuhi Syarat dan catatan telah dikirim kepada kandidat.');
         return redirect()->to($returnUrl);
     }
@@ -219,31 +217,54 @@ class Admin extends BaseController
         return true;
     }
 
-    protected function sendRevisionEmail(array $candidate, string $documentName, string $note): void
+    protected function sendReviewStatusEmail(array $candidate, string $documentName, string $action, string $note = ''): bool
     {
         try {
+            $recipientEmail = trim((string) ($candidate['email'] ?? ''));
+            if ($recipientEmail === '') {
+                return false;
+            }
+
             $email = Services::email();
             $emailConfig = config('Email');
             $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
-            $email->setTo($candidate['email']);
-            $email->setSubject('Status dokumen seleksi: Tidak Memenuhi Syarat');
-            $email->setMessage(
-                "Yth. " . $candidate['fullname'] . ",\n\n"
-                . "Dokumen \"" . $documentName . "\" berstatus Tidak Memenuhi Syarat setelah diverifikasi admin dan perlu diperbaiki.\n\n"
-                . "Catatan admin: " . $note . "\n\n"
-                . "Silakan masuk ke dashboard kandidat dan unggah kembali dokumen tersebut.\n\n"
-                . "Salam hangat,\nPanitia Seleksi LPP RRI"
-            );
+            $email->setTo($recipientEmail);
+
+            if ($action === 'approved') {
+                $email->setSubject('Status dokumen seleksi: Memenuhi Syarat');
+                $message = "Yth. " . $candidate['fullname'] . ",\n\n"
+                    . "Dokumen \"" . $documentName . "\" telah diverifikasi admin dan berstatus Memenuhi Syarat.\n\n"
+                    . "Silakan pantau status dokumen lainnya melalui dashboard kandidat.\n\n"
+                    . "Salam hangat,\nPanitia Seleksi LPP RRI";
+            } else {
+                $email->setSubject('Status dokumen seleksi: Tidak Memenuhi Syarat');
+                $message = "Yth. " . $candidate['fullname'] . ",\n\n"
+                    . "Dokumen \"" . $documentName . "\" berstatus Tidak Memenuhi Syarat setelah diverifikasi admin dan perlu diperbaiki.\n\n"
+                    . "Catatan admin: " . $note . "\n\n"
+                    . "Silakan masuk ke dashboard kandidat dan unggah kembali dokumen tersebut.\n\n"
+                    . "Salam hangat,\nPanitia Seleksi LPP RRI";
+            }
+
+            $email->setMessage($message);
 
             if (! $email->send()) {
-                log_message('warning', 'Failed to send revision email: {debug}', [
+                log_message('warning', 'Failed to send review status email: {debug}', [
                     'debug' => $email->printDebugger(['headers']),
                 ]);
+                return false;
             }
+
+            return true;
         } catch (\Throwable $e) {
-            log_message('warning', 'Exception while sending revision email: {exception}', [
+            log_message('warning', 'Exception while sending review status email: {exception}', [
                 'exception' => $e->getMessage(),
             ]);
+            return false;
         }
+    }
+
+    protected function sendRevisionEmail(array $candidate, string $documentName, string $note): void
+    {
+        $this->sendReviewStatusEmail($candidate, $documentName, 'revision', $note);
     }
 }
