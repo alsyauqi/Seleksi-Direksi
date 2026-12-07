@@ -137,3 +137,5 @@ WARNING - 2026-12-07 00:44:55 --> [DEPRECATED] TCPDF is deprecated: migrate to t
 11 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
 12 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
 13 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')
+INFO - 2026-12-07 00:45:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:45:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

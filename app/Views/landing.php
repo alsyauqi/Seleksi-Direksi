@@ -154,7 +154,7 @@
                     </li>
                 </ul>
                 <p class="landing-tab-note">Formulir Lampiran dan informasi lebih lanjut dapat diunduh melalui laman: <a href="https://seleksi.komdigi.go.id/" target="_blank" rel="noopener noreferrer">https://seleksi.komdigi.go.id</a>.</p>
-                <p class="landing-tab-note"><em>*ukuran dokumen PDF/JPG/JPEG maksimal 5MB / dokumen.</em></p>
+                <p class="landing-tab-note"><em>*ukuran dokumen PDF/JPG/JPEG maksimal 2MB / dokumen.</em></p>
             </div>
 
             <div class="landing-tab-panel" id="landing-tab-tahapan-dan-jadwal-pelaksanaan" role="tabpanel" aria-labelledby="tab-btn-tahapan-dan-jadwal-pelaksanaan" data-landing-panel="tahapan-dan-jadwal-pelaksanaan" hidden>
