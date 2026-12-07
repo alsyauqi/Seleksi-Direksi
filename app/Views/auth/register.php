@@ -39,7 +39,9 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary auth-submit">Daftar Sekarang</button>
+            <button type="submit" class="btn btn-primary auth-submit" data-form-submit>
+                <span class="btn-label">Daftar Sekarang</span>
+            </button>
         </form>
 
         <div class="auth-footer">
@@ -47,5 +49,51 @@
             <a href="<?= base_url('login') ?>">Masuk</a>
         </div>
     </div>
+    
+    <!-- Password Strength Indicator -->
+    <script>
+        const passInput = document.getElementById('password');
+        if (passInput) {
+            const strengthBar = document.createElement('div');
+            strengthBar.className = 'password-strength';
+            strengthBar.innerHTML = '<div class="password-strength-bar"><div class="password-strength-fill" id="pass-strength-fill"></div></div><small class="password-strength-text" id="pass-strength-text">Kekuatan password</small>';
+            passInput.parentElement.after(strengthBar);
+            
+            const checkStrength = () => {
+                const val = passInput.value;
+                const fill = document.getElementById('pass-strength-fill');
+                const text = document.getElementById('pass-strength-text');
+                if (!val) {
+                    fill.className = 'password-strength-fill';
+                    text.textContent = 'Kekuatan password';
+                    return;
+                }
+                let score = 0;
+                if (val.length >= 8) score++;
+                if (/[A-Z]/.test(val)) score++;
+                if (/[0-9]/.test(val)) score++;
+                if (/[^A-Za-z0-9]/.test(val)) score++;
+                
+                const levels = ['weak', 'fair', 'good', 'strong'];
+                const labels = ['Lemah — tambahkan huruf besar, angka, atau simbol', 'Cukup — sebaiknya tambahkan variasi karakter', 'Bagus — hampir kuat', 'Kuat — password aman'];
+                fill.className = 'password-strength-fill ' + levels[Math.min(score, 4) - 1] || 'password-strength-fill';
+                if (score > 0) fill.classList.add(levels[score - 1]);
+                text.textContent = score > 0 ? labels[score - 1] : 'Kekuatan password';
+            };
+            passInput.addEventListener('input', checkStrength);
+        }
+        
+        // Form submit loading state
+        const form = document.querySelector('.auth-form');
+        if (form) {
+            form.addEventListener('submit', function() {
+                const btn = form.querySelector('[data-form-submit]');
+                if (btn) {
+                    btn.classList.add('is-loading');
+                    btn.disabled = true;
+                }
+            });
+        }
+    </script>
 </div>
 <?= $this->endSection() ?>

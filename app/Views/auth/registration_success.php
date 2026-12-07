@@ -3,7 +3,9 @@
 <?= $this->section('content') ?>
 <div class="success-page">
     <div class="success-card">
-        <div class="success-icon">✓</div>
+        <div class="success-icon-animated">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
         <h1>Pendaftaran Berhasil</h1>
         <p>
             Akun Anda telah berhasil dibuat. Silakan masuk ke portal untuk melanjutkan proses pengisian dokumen dan verifikasi data.

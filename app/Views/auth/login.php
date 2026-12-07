@@ -28,7 +28,9 @@
                 <a href="<?= base_url('forgot-password') ?>" class="link-inline">Lupa password?</a>
             </div>
 
-            <button type="submit" class="btn btn-primary auth-submit">Masuk</button>
+            <button type="submit" class="btn btn-primary auth-submit" data-form-submit>
+                <span class="btn-label">Masuk</span>
+            </button>
         </form>
 
         <div class="auth-footer">
@@ -36,5 +38,19 @@
             <a href="<?= base_url('register') ?>">Daftar di sini</a>
         </div>
     </div>
+    
+    <!-- Form submit loading state -->
+    <script>
+        const form = document.querySelector('.auth-form');
+        if (form) {
+            form.addEventListener('submit', function() {
+                const btn = form.querySelector('[data-form-submit]');
+                if (btn) {
+                    btn.classList.add('is-loading');
+                    btn.disabled = true;
+                }
+            });
+        }
+    </script>
 </div>
 <?= $this->endSection() ?>
