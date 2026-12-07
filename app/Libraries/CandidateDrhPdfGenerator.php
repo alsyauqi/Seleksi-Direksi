@@ -31,8 +31,8 @@ class CandidateDrhPdfGenerator
     private const SZ_BODY      = 11;
     private const SZ_DATA      = 10.5;
 
-    private string $arialFont   = 'arial';
-    private string $calibriFont = 'calibri';
+    private string $arialFont   = 'dejavusans';
+    private string $calibriFont = 'dejavuserif';
 
     /** @var array<string, array{x: float, y: float, w: float, lines: int, align?: string}> */
     private array $fieldSlots = [];
@@ -747,8 +747,8 @@ class CandidateDrhPdfGenerator
      */
     private function resolveFontFamilies(TCPDF $pdf): array
     {
-        $arial   = $this->resolveFont($pdf, 'arial', 'C:/Windows/Fonts/arial.ttf', ['C:/Windows/Fonts/arialbd.ttf'], 'helvetica');
-        $calibri = $this->resolveFont($pdf, 'calibri', 'C:/Windows/Fonts/calibri.ttf', ['C:/Windows/Fonts/calibrib.ttf'], 'helvetica');
+        $arial   = $this->resolveFont($pdf, 'dejavusans', '', [], 'helvetica');
+        $calibri = $this->resolveFont($pdf, 'dejavuserif', '', [], 'helvetica');
         return [$arial, $calibri];
     }
 
