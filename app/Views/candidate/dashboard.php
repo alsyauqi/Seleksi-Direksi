@@ -594,6 +594,20 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </form>
     </section>
 
+    <!-- Floating Save Button for Upload Tab -->
+    <div class="doc-save-floating" id="doc-save-floating" hidden>
+        <div class="doc-save-floating-inner">
+            <div class="doc-save-floating-text">
+                <strong>Simpan Dokumen Terpilih</strong>
+                <p>Satu tombol untuk menyimpan seluruh dokumen yang Anda pilih. Berkas lama diganti bila Anda memilih file baru.</p>
+            </div>
+            <button type="button" class="btn btn-primary doc-save-floating-btn" data-doc-submit>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Simpan Semua Dokumen
+            </button>
+        </div>
+    </div>
+
     <section class="dashboard-panel">
         <div class="panel-header">
             <h3>Status Seleksi</h3>
@@ -759,6 +773,23 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         : (['personal', 'required'].includes(initialHash) ? 'upload' : initialHash);
     if (initialTab && document.querySelector('[data-candidate-tab="' + initialTab + '"]')) {
         activateCandidateTab(initialTab, false, false);
+    }
+
+    // Floating save button: show only when upload tab is active
+    const floatingBtn = document.getElementById('doc-save-floating');
+    const observeCandidateTabs = () => {
+        const observer = new MutationObserver(() => {
+            const uploadPanel = document.querySelector('[data-candidate-panel="upload"]');
+            if (floatingBtn && uploadPanel) {
+                floatingBtn.hidden = uploadPanel.hidden;
+            }
+        });
+        candidatePanels.forEach((panel) => {
+            observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+        });
+    };
+    if (candidatePanels.length > 0 && floatingBtn) {
+        observeCandidateTabs();
     }
 
     const drhForm = document.querySelector('[data-drh-form]');
