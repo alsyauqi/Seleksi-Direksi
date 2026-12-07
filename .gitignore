@@ -1,2 +1,8 @@
 /vendor/
 .env
+# Writable directories (runtime data)
+writable/
+
+# Backup files
+*.bak
+*.shared
