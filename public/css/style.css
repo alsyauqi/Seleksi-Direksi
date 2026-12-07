@@ -889,6 +889,26 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     flex-wrap: wrap;
 }
 
+#panel-upload .doc-upload-actions-shell {
+    min-width: 0;
+    margin-top: var(--s5);
+}
+
+#panel-upload .doc-upload-actions-shell .form-actions-sticky {
+    position: static;
+    top: auto;
+    bottom: auto;
+    margin-top: 0;
+}
+
+#panel-upload .doc-upload-actions-shell.is-floating .form-actions-sticky {
+    position: fixed;
+    right: var(--s3);
+    bottom: var(--s3);
+    left: var(--s3);
+    z-index: 9998;
+}
+
 /* Status filter tabs */
 .status-tabs { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s3) 0 var(--s4); }
 .status-tab {
@@ -4258,6 +4278,10 @@ img[loading="lazy"].loaded {
     overflow: hidden;
 }
 
+#panel-upload.dashboard-panel {
+    overflow: visible;
+}
+
 .panel-header {
     padding: var(--s4) var(--s5);
     border-bottom: 1px solid var(--border-light);
@@ -6708,120 +6732,28 @@ select.form-control {
    END OF UTILITY CLASSES & FINAL POLISH
    ========================================================================== */
 
-/* ==========================================================================
-   Floating Save Button for Upload Documents Tab
-   ========================================================================== */
-
-.doc-save-floating {
+/* Float the filtered-empty message without changing its existing appearance. */
+[data-candidate-panel="upload"] [data-filter-empty] {
     position: fixed;
+    right: 0;
     bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
+    left: 0;
     z-index: 9998;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    width: calc(100% - 32px);
-    max-width: 520px;
 }
 
-.doc-save-floating:not([hidden]) {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: auto;
+#panel-upload.has-floating-actions [data-filter-empty] {
+    bottom: calc(var(--doc-actions-height) + 24px);
 }
 
-.doc-save-floating-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 20px;
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    border-radius: var(--r-xl);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(8px);
-}
-
-.doc-save-floating-text {
-    flex: 1;
-    min-width: 0;
-}
-
-.doc-save-floating-text strong {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 2px;
-}
-
-.doc-save-floating-text p {
-    margin: 0;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    line-height: 1.4;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.doc-save-floating-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    white-space: nowrap;
-    flex-shrink: 0;
-    border-radius: var(--r-lg);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.doc-save-floating-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(16, 65, 115, 0.3);
-}
-
-.doc-save-floating-btn:active {
-    transform: translateY(0);
-}
-
-.doc-save-floating-btn svg {
-    flex-shrink: 0;
-}
-
-/* Mobile: stack vertically */
 @media (max-width: 600px) {
-    .doc-save-floating {
-        max-width: calc(100% - 24px);
+    [data-candidate-panel="upload"] [data-filter-empty] {
         bottom: 16px;
     }
-    
-    .doc-save-floating-inner {
-        flex-direction: column;
-        text-align: center;
-        padding: 16px;
-        gap: 12px;
-    }
-    
-    .doc-save-floating-text p {
-        white-space: normal;
-    }
-    
-    .doc-save-floating-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 12px 20px;
-    }
 }
 
-/* Print: hide floating button */
 @media print {
-    .doc-save-floating {
-        display: none !important;
+    [data-candidate-panel="upload"] [data-filter-empty] {
+        position: static;
     }
 }
 

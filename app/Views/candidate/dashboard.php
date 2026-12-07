@@ -582,31 +582,20 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 </div>
             <?php endforeach; ?>
             <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen yang cocok dengan pencarian atau filter ini.</p>
-            <div class="form-actions form-actions-sticky">
-                <div>
-                    <p>Satu tombol untuk menyimpan seluruh dokumen yang Anda pilih. Berkas lama diganti bila Anda memilih file baru.</p>
-                    <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
-                </div>
-                <div class="form-actions-buttons">
-                    <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
+            <div class="doc-upload-actions-shell" data-doc-actions-shell>
+                <div class="form-actions form-actions-sticky">
+                    <div>
+                        <p>Satu tombol untuk menyimpan seluruh dokumen yang Anda pilih. Berkas lama diganti bila Anda memilih file baru.</p>
+                        <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
+                    </div>
+                    <div class="form-actions-buttons">
+                        <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
+                    </div>
                 </div>
             </div>
         </form>
     </section>
 
-    <!-- Floating Save Button for Upload Tab -->
-    <div class="doc-save-floating" id="doc-save-floating" hidden>
-        <div class="doc-save-floating-inner">
-            <div class="doc-save-floating-text">
-                <strong>Simpan Dokumen Terpilih</strong>
-                <p>Satu tombol untuk menyimpan seluruh dokumen yang Anda pilih. Berkas lama diganti bila Anda memilih file baru.</p>
-            </div>
-            <button type="button" class="btn btn-primary doc-save-floating-btn" data-doc-submit>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                Simpan Semua Dokumen
-            </button>
-        </div>
-    </div>
 
     <section class="dashboard-panel">
         <div class="panel-header">
@@ -775,21 +764,74 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         activateCandidateTab(initialTab, false, false);
     }
 
-    // Floating save button: show only when upload tab is active
-    const floatingBtn = document.getElementById('doc-save-floating');
-    const observeCandidateTabs = () => {
-        const observer = new MutationObserver(() => {
-            const uploadPanel = document.querySelector('[data-candidate-panel="upload"]');
-            if (floatingBtn && uploadPanel) {
-                floatingBtn.hidden = uploadPanel.hidden;
+    const docUploadPanel = document.querySelector('[data-candidate-panel="upload"]');
+    const docUploadToolbar = docUploadPanel?.querySelector('.doc-upload-toolbar');
+    const actionShell = docUploadPanel?.querySelector('[data-doc-actions-shell]');
+    const actionBar = actionShell?.querySelector('.form-actions-sticky');
+    if (docUploadPanel && docUploadToolbar && actionShell && actionBar) {
+        let isActionBarFloating = false;
+        const setActionBarFloating = (shouldFloat) => {
+            if (isActionBarFloating === shouldFloat) {
+                return;
+            }
+
+            isActionBarFloating = shouldFloat;
+            actionShell.classList.toggle('is-floating', shouldFloat);
+            docUploadPanel.classList.toggle('has-floating-actions', shouldFloat);
+            if (shouldFloat) {
+                updateFloatingActionHeight();
+            } else {
+                actionShell.style.removeProperty('height');
+                docUploadPanel.style.removeProperty('--doc-actions-height');
+            }
+        };
+        const updateFloatingActionHeight = () => {
+            if (!isActionBarFloating) {
+                return;
+            }
+
+            const height = `${actionBar.offsetHeight}px`;
+            actionShell.style.height = height;
+            docUploadPanel.style.setProperty('--doc-actions-height', height);
+        };
+        const updateActionBarFloating = () => {
+            const actionBounds = actionShell.getBoundingClientRect();
+            const toolbarBounds = docUploadToolbar.getBoundingClientRect();
+            const actionIsVisible = actionBounds.bottom > 0 && actionBounds.top < window.innerHeight;
+            const actionIsAboveViewport = actionBounds.bottom <= 0;
+            const toolbarIsBelowViewport = toolbarBounds.top >= window.innerHeight;
+            // Preserve the floating action while scrolling up through the filter toolbar.
+            const shouldFloat = !docUploadPanel.hidden && (
+                actionIsVisible
+                || (
+                    isActionBarFloating
+                    && !actionIsAboveViewport
+                    && !toolbarIsBelowViewport
+                )
+            );
+
+            setActionBarFloating(shouldFloat);
+        };
+
+        window.addEventListener('scroll', updateActionBarFloating, { passive: true });
+        window.addEventListener('resize', updateActionBarFloating);
+
+        const uploadPanelObserver = new MutationObserver(() => {
+            if (docUploadPanel.hidden) {
+                setActionBarFloating(false);
+            } else {
+                updateActionBarFloating();
             }
         });
-        candidatePanels.forEach((panel) => {
-            observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-        });
-    };
-    if (candidatePanels.length > 0 && floatingBtn) {
-        observeCandidateTabs();
+        uploadPanelObserver.observe(docUploadPanel, { attributes: true, attributeFilter: ['hidden'] });
+        window.addEventListener('resize', updateFloatingActionHeight);
+
+        if ('ResizeObserver' in window) {
+            const uploadPanelResizeObserver = new ResizeObserver(updateActionBarFloating);
+            uploadPanelResizeObserver.observe(docUploadPanel);
+        }
+
+        updateActionBarFloating();
     }
 
     const drhForm = document.querySelector('[data-drh-form]');
@@ -849,6 +891,9 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     let pendingDrhDraftSaves = 0;
     let drhDraftSavePromise = Promise.resolve();
     let submittingDrhForm = false;
+    const scrollDrhTabListIntoView = () => {
+        drhTabs[0]?.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     const activateDrhTab = (tabKey, updateHash = true, focusPanel = false) => {
         window.activateDashboardTab(drhTabs, drhPanels, tabKey, {
             tabDataKey: 'drhTab',
@@ -1047,11 +1092,17 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         drhPanels.forEach((panel, index) => {
             panel.querySelector('[data-drh-next]')?.addEventListener('click', () => {
                 if (validateDrhBefore(index + 1)) {
-                    activateDrhTab(drhTabs[index + 1].dataset.drhTab, true, true);
+                    const nextTab = drhTabs[index + 1];
+                    activateDrhTab(nextTab.dataset.drhTab, true);
+                    nextTab.focus({ preventScroll: true });
+                    scrollDrhTabListIntoView();
                 }
             });
             panel.querySelector('[data-drh-previous]')?.addEventListener('click', () => {
-                activateDrhTab(drhTabs[index - 1].dataset.drhTab, true, true);
+                const previousTab = drhTabs[index - 1];
+                activateDrhTab(previousTab.dataset.drhTab, true);
+                previousTab.focus({ preventScroll: true });
+                scrollDrhTabListIntoView();
             });
         });
 
