@@ -4728,3 +4728,543 @@ img[loading="lazy"].loaded {
 /* ==========================================================================
    END OF ADMIN DASHBOARD ENHANCEMENTS
    ========================================================================== */
+
+
+/* ==========================================================================
+   ADMIN TABLE & LIST ENHANCEMENTS v4.4
+   ========================================================================== */
+
+
+/* ==========================================================================
+   ADMIN TABLE & LIST ENHANCEMENTS v4.4
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Admin Table Enhancement
+   -------------------------------------------------------------------------- */
+.admin-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border-light);
+    background: var(--bg-white);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.admin-table thead {
+    background: var(--bg-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-table th {
+    padding: var(--s3) var(--s4);
+    text-align: left;
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-light);
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: var(--brand-xsoft);
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table .row-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-sm);
+    background: var(--bg-subtle);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.admin-table .candidate-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.admin-table .candidate-email {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Table Actions
+   -------------------------------------------------------------------------- */
+.table-actions {
+    display: flex;
+    gap: var(--s2);
+    flex-wrap: wrap;
+}
+
+.table-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-light);
+    background: var(--bg-white);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: var(--text-sm);
+}
+
+.table-action-btn:hover {
+    border-color: var(--brand-mid);
+    color: var(--brand);
+    background: var(--brand-xsoft);
+}
+
+.table-action-btn.is-danger:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.table-action-btn.is-success:hover {
+    border-color: var(--success);
+    color: var(--success);
+    background: var(--success-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Table Filters
+   -------------------------------------------------------------------------- */
+.admin-table-filters {
+    display: flex;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-table-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.admin-table-search input {
+    width: 100%;
+    padding: var(--s2) var(--s3) var(--s2) var(--s4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: var(--text-sm);
+    background: var(--bg-white);
+    transition: border-color 0.2s ease;
+}
+
+.admin-table-search input:focus {
+    outline: none;
+    border-color: var(--brand-mid);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.admin-table-filter-select {
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: var(--text-sm);
+    background: var(--bg-white);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.admin-table-filter-select:focus {
+    outline: none;
+    border-color: var(--brand-mid);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.admin-table-count {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Table Pagination
+   -------------------------------------------------------------------------- */
+.admin-table-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--s3) var(--s4);
+    border-top: 1px solid var(--border-light);
+    background: var(--bg-subtle);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+
+.pagination-info {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.pagination-controls {
+    display: flex;
+    gap: var(--s1);
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 var(--s2);
+    border: 1px solid var(--border-light);
+    border-radius: var(--r-sm);
+    background: var(--bg-white);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pagination-btn:hover:not(.is-active):not(.is-disabled) {
+    border-color: var(--brand-mid);
+    color: var(--brand);
+    background: var(--brand-xsoft);
+}
+
+.pagination-btn.is-active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: white;
+}
+
+.pagination-btn.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Bulk Actions
+   -------------------------------------------------------------------------- */
+.admin-bulk-bar {
+    display: none;
+    padding: var(--s3) var(--s4);
+    background: var(--brand);
+    color: white;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    margin: 0 calc(-1 * var(--s4));
+    margin-bottom: var(--s3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    align-items: center;
+    gap: var(--s3);
+}
+
+.admin-bulk-bar.visible {
+    display: flex;
+}
+
+.admin-bulk-bar .bulk-count {
+    font-weight: 700;
+}
+
+.admin-bulk-actions {
+    display: flex;
+    gap: var(--s2);
+    margin-left: auto;
+}
+
+.admin-bulk-btn {
+    padding: var(--s1) var(--s3);
+    border-radius: var(--r-sm);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-bulk-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Checkbox Column
+   -------------------------------------------------------------------------- */
+.admin-checkbox-col {
+    width: 40px;
+    text-align: center;
+}
+
+.admin-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand);
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Stat Cards
+   -------------------------------------------------------------------------- */
+.admin-stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--s4);
+    margin-bottom: var(--s5);
+}
+
+.admin-stat-card {
+    padding: var(--s5);
+    border-radius: var(--r-lg);
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    transition: all 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--r-lg);
+    font-size: var(--text-xl);
+    flex-shrink: 0;
+}
+
+.admin-stat-icon.icon-total {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.admin-stat-icon.icon-new {
+    background: var(--info-soft);
+    color: var(--info);
+}
+
+.admin-stat-icon.icon-approved {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.admin-stat-icon.icon-revision {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.admin-stat-icon.icon-rejected {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.admin-stat-info {
+    flex: 1;
+}
+
+.admin-stat-value {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+}
+
+.admin-stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: var(--s1);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Activity Feed
+   -------------------------------------------------------------------------- */
+.admin-activity-feed {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-activity-item {
+    display: flex;
+    gap: var(--s3);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.admin-activity-item:last-child {
+    border-bottom: none;
+}
+
+.admin-activity-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.admin-activity-dot.dot-new { background: var(--info); }
+.admin-activity-dot.dot-approved { background: var(--success); }
+.admin-activity-dot.dot-revision { background: var(--warning); }
+.admin-activity-dot.dot-rejected { background: var(--danger); }
+
+.admin-activity-text {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--text);
+}
+
+.admin-activity-text strong {
+    font-weight: 600;
+}
+
+.admin-activity-time {
+    font-size: var(--text-xs);
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Quick Stats Row
+   -------------------------------------------------------------------------- */
+.admin-quick-stats {
+    display: flex;
+    gap: var(--s5);
+    padding: var(--s4);
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s4);
+    flex-wrap: wrap;
+}
+
+.admin-quick-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+}
+
+.admin-quick-stat-value {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.admin-quick-stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Empty State
+   -------------------------------------------------------------------------- */
+.admin-empty-state {
+    text-align: center;
+    padding: var(--s10) var(--s5);
+    color: var(--text-muted);
+}
+
+.admin-empty-state-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--s4);
+    opacity: 0.2;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-empty-state h3 {
+    font-size: var(--text-lg);
+    color: var(--text);
+    margin-bottom: var(--s2);
+}
+
+.admin-empty-state p {
+    font-size: var(--text-sm);
+    margin-bottom: var(--s4);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .admin-table-filters {
+        flex-direction: column;
+    }
+    
+    .admin-table-search {
+        min-width: 100%;
+    }
+    
+    .admin-stat-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .admin-quick-stats {
+        flex-direction: column;
+        gap: var(--s3);
+    }
+    
+    .admin-bulk-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .admin-table-pagination {
+        flex-direction: column;
+        gap: var(--s3);
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-stat-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   END OF ADMIN TABLE & LIST ENHANCEMENTS
+   ========================================================================== */
