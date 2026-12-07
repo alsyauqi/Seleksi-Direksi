@@ -459,7 +459,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                     <div class="form-actions drh-step-actions">
                         <p><?= $drhTabIndex < count($drhTabs) - 1
                             ? 'Langkah ' . ($drhTabIndex + 1) . ' dari ' . count($drhTabs) . '. Draf tersimpan otomatis, Anda dapat melanjutkan kapan saja.'
-                            : 'Langkah terakhir. Setelah disimpan, PDF Daftar Riwayat Hidup dibuat otomatis pada Dokumen Wajib nomor 16.' ?></p>
+                            : 'Langkah terakhir. Setelah disimpan, PDF Daftar Riwayat Hidup dibuat otomatis dan ditempatkan pada Dokumen Wajib.' ?></p>
                         <div class="form-actions-buttons">
                             <?php if ($drhTabIndex > 0): ?>
                                 <button type="button" class="btn btn-outline" data-drh-previous>Sebelumnya</button>

@@ -165,8 +165,8 @@ class Candidate extends BaseController
         }
 
         session()->setFlashdata('success', $hadPosition
-            ? 'Form Pendaftaran berhasil diperbarui. PDF pada Dokumen Wajib nomor 8 sudah diperbarui.'
-            : 'Pendaftaran berhasil disimpan. PDF Form Pendaftaran terisi otomatis pada Dokumen Wajib nomor 8.');
+            ? 'Form Pendaftaran berhasil diperbarui. PDF Form Pendaftaran terbaru telah dibuat.'
+            : 'Pendaftaran berhasil disimpan. PDF Form Pendaftaran terisi otomatis telah dibuat.');
 
         return redirect()->to($hadPosition ? '/candidate#required' : '/candidate');
     }

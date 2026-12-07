@@ -1,0 +1,139 @@
+ERROR - 2026-12-07 00:43:09 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:186
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php(186): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'seleksi_rri', 3306, '', 0)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Home->index()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Home->index()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#11 {main}
+CRITICAL - 2026-12-07 00:43:09 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: /]
+in SYSTEMPATH\Database\BaseConnection.php on line 457.
+ 1 SYSTEMPATH\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `portal_users`
+WHERE `role` = :role:', [...], false)
+ 3 APPPATH\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+ERROR - 2026-12-07 00:43:22 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:186
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php(186): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'seleksi_rri', 3306, '', 0)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Home->index()
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(421): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*)...', Array, false)
+#3 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\app\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+#4 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(933): App\Controllers\Home->index()
+#5 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(312): CodeIgniter\CodeIgniter->run()
+#8 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Sy...')
+#11 {main}
+CRITICAL - 2026-12-07 00:43:22 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: /]
+in SYSTEMPATH\Database\BaseConnection.php on line 457.
+ 1 SYSTEMPATH\Database\BaseConnection.php(604): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1713): CodeIgniter\Database\BaseConnection->query('SELECT COUNT(*) AS `numrows`
+FROM `portal_users`
+WHERE `role` = :role:', [...], false)
+ 3 APPPATH\Controllers\Home.php(12): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-12-07 00:43:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:33 --> CSRF token verified.
+INFO - 2026-12-07 00:43:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:43 --> CSRF token verified.
+INFO - 2026-12-07 00:43:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-07 00:43:44 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateDrhPdfGenerator.php(49): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 APPPATH\Controllers\Candidate.php(486): App\Libraries\CandidateDrhPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.9aa055537b9685f535e89333d138f6a7.tmp.pdf', 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\90d6bc0290c2172df7ee2fb8978d6f47.jpg')
+ 4 APPPATH\Controllers\Candidate.php(719): App\Controllers\Candidate::App\Controllers\{closure}('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\candidate\\2\\.9aa055537b9685f535e89333d138f6a7.tmp.pdf')
+ 5 APPPATH\Controllers\Candidate.php(482): App\Controllers\Candidate->saveGeneratedDocument(2, 15, 'Daftar Riwayat Hidup Terisi Otomatis.pdf', Object(Closure))
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Candidate->saveDrh()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Candidate))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(312): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\Commands\Server\rewrite.php(49): require_once('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\public\\index.php')
+INFO - 2026-12-07 00:43:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:43:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:52 --> CSRF token verified.
+INFO - 2026-12-07 00:44:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-07 00:44:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-12-07 00:44:55 --> [DEPRECATED] TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf). in VENDORPATH\tecnickcom\tcpdf\tcpdf.php on line 1905.
+ 1 VENDORPATH\tecnickcom\tcpdf\tcpdf.php(1905): trigger_error('TCPDF is deprecated: migrate to tecnickcom/tc-lib-pdf (https://github.com/tecnickcom/tc-lib-pdf).', 16384)
+ 2 APPPATH\Libraries\CandidateRegistrationPdfGenerator.php(28): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+ 3 ROOTPATH\tests\unit\CandidateRegistrationPdfGeneratorTest.php(18): App\Libraries\CandidateRegistrationPdfGenerator->generate([...], 'C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\writable\\uploads\\test_registration_form.pdf')
+ 4 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(1548): CandidateRegistrationPdfGeneratorTest->testGenerateCreatesSinglePagePdf()
+ 5 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(686): PHPUnit\Framework\TestCase->runTest()
+ 6 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner.php(106): PHPUnit\Framework\TestCase->runBare()
+ 7 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(516): PHPUnit\Framework\TestRunner->run(Object(CandidateRegistrationPdfGeneratorTest))
+ 8 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+ 9 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+10 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+11 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(204): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+12 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+13 VENDORPATH\bin\phpunit(122): include('C:\\Users\\Ali Syauqi\\Documents\\GitHub\\Seleksi Direksi\\vendor\\phpunit\\phpunit\\phpunit')

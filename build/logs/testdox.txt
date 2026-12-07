@@ -1,6 +1,11 @@
-Email Notification
- [x] Email config defaults to rri smtp
- [x] Candidate upload thank you email builds full submitted summary
- [x] Admin revision email sends reason to candidate
- [x] Admin approved email notifies candidate
+Candidate Document Catalog
+ [x] Required documents have two megabyte maximum
+ [x] Photo only allows image file types
+ [x] Downloadable form files are configured
+ [x] Candidate document catalog follows requested numbered order
+ [x] Sk pangkat and sk jabatan are only for pns directors
+ [x] Drh document key constant
+
+Candidate Registration Pdf Generator
+ [x] Generate creates single page pdf
 
