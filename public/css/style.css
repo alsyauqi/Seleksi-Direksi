@@ -3524,3 +3524,1207 @@ img[loading="lazy"].loaded {
 /* ==========================================================================
    END OF AUTH ENHANCEMENTS
    ========================================================================== */
+
+
+/* ==========================================================================
+   CANDIDATE DASHBOARD ENHANCEMENTS v4.2
+   ========================================================================== */
+
+
+/* ==========================================================================
+   CANDIDATE DASHBOARD ENHANCEMENTS v4.2
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Candidate Flow Guide Enhancement
+   -------------------------------------------------------------------------- */
+.candidate-flow-guide {
+    list-style: none;
+    counter-reset: flow-step;
+    padding: 0;
+    margin: var(--s5) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+}
+
+.candidate-flow-guide li {
+    counter-increment: flow-step;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s4);
+    padding: var(--s4);
+    background: var(--bg-white);
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-light);
+    transition: all 0.2s ease;
+}
+
+.candidate-flow-guide li:hover {
+    border-color: var(--brand-soft);
+    box-shadow: var(--shadow-xs);
+}
+
+.candidate-flow-guide li.is-complete {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+.candidate-flow-guide li.is-current {
+    border-color: var(--brand-mid);
+    background: var(--brand-xsoft);
+    box-shadow: var(--shadow-sm);
+}
+
+.flow-step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+}
+
+.candidate-flow-guide li.is-complete .flow-step-num {
+    background: var(--success);
+}
+
+.candidate-flow-guide li.is-current .flow-step-num {
+    background: var(--brand-mid);
+    animation: pulse 2s infinite;
+}
+
+.candidate-flow-guide li strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.candidate-flow-guide li small {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Next Step Section Enhancement
+   -------------------------------------------------------------------------- */
+.candidate-next-step {
+    margin: var(--s5) 0;
+    padding: var(--s5);
+    border-radius: var(--r-lg);
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s4);
+}
+
+.candidate-next-step.step-revision {
+    border-left: 4px solid var(--warning);
+    background: linear-gradient(135deg, var(--warning-soft) 0%, var(--bg-white) 100%);
+}
+
+.candidate-next-step.step-done {
+    border-left: 4px solid var(--success);
+    background: linear-gradient(135deg, var(--success-soft) 0%, var(--bg-white) 100%);
+}
+
+.candidate-next-step.step-review {
+    border-left: 4px solid var(--info);
+    background: linear-gradient(135deg, var(--info-soft) 0%, var(--bg-white) 100%);
+}
+
+.candidate-next-step-body {
+    flex: 1;
+}
+
+.candidate-next-step-body h2 {
+    font-size: var(--text-lg);
+    margin: var(--s2) 0;
+}
+
+.candidate-next-step-body p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.candidate-next-step-action {
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Summary Card Enhancement
+   -------------------------------------------------------------------------- */
+.summary-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--brand);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.summary-card:hover::before {
+    opacity: 1;
+}
+
+.summary-card.summary-highlight {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%);
+    color: white;
+}
+
+.summary-card.summary-highlight .label,
+.summary-card.summary-highlight .meta {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.summary-card.summary-highlight .value {
+    color: white;
+}
+
+.summary-card.summary-highlight .summary-card-icon {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   Progress Track Enhancement
+   -------------------------------------------------------------------------- */
+.progress-track {
+    height: 8px;
+    background: var(--border-light);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: var(--s3);
+}
+
+.progress-fill {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: progressShimmer 2s infinite;
+}
+
+@keyframes progressShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-complete .progress-fill {
+    background: var(--success) !important;
+}
+
+.progress-complete .progress-fill::after {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Candidate Tabs Enhancement
+   -------------------------------------------------------------------------- */
+.candidate-tabs {
+    display: flex;
+    gap: var(--s2);
+    margin: var(--s5) 0 var(--s4);
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 0;
+}
+
+.candidate-tab {
+    padding: var(--s3) var(--s5);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+}
+
+.candidate-tab:hover {
+    color: var(--brand);
+}
+
+.candidate-tab.active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background: var(--border-light);
+    color: var(--text-muted);
+}
+
+.tab-badge.is-done {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+/* --------------------------------------------------------------------------
+   DRH Form Enhancement
+   -------------------------------------------------------------------------- */
+.drh-form {
+    background: var(--bg-white);
+    border-radius: var(--r-lg);
+    padding: var(--s6);
+    border: 1px solid var(--border-light);
+}
+
+.drh-tabs {
+    display: flex;
+    gap: var(--s2);
+    margin-bottom: var(--s5);
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.drh-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.drh-tab {
+    padding: var(--s3) var(--s4);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    white-space: nowrap;
+}
+
+.drh-tab:hover {
+    color: var(--brand);
+}
+
+.drh-tab.active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+.drh-tab-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.drh-tab.active .drh-tab-step {
+    background: var(--brand);
+    color: white;
+}
+
+.drh-section {
+    margin-bottom: var(--s6);
+    padding-bottom: var(--s5);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.drh-section:last-child {
+    border-bottom: none;
+}
+
+.drh-section legend {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: var(--s4);
+    padding-bottom: var(--s2);
+    border-bottom: 2px solid var(--brand-soft);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+}
+
+.registration-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   DRH Photo Card
+   -------------------------------------------------------------------------- */
+.drh-photo-card {
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    padding: var(--s4);
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s5);
+}
+
+.drh-photo-frame {
+    width: 120px;
+    height: 160px;
+    border: 3px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    position: relative;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drh-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.drh-photo-placeholder-icon {
+    color: var(--text-light);
+}
+
+.drh-photo-placeholder-size {
+    display: block;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: var(--s2);
+}
+
+/* --------------------------------------------------------------------------
+   DRH Progress
+   -------------------------------------------------------------------------- */
+.drh-progress {
+    margin-bottom: var(--s5);
+    padding: var(--s4);
+    background: var(--brand-xsoft);
+    border-radius: var(--r-md);
+    border: 1px solid var(--brand-soft);
+}
+
+.drh-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--s2);
+}
+
+.drh-progress-heading strong {
+    font-size: var(--text-sm);
+    color: var(--brand);
+}
+
+.drh-progress .progress-track {
+    margin-top: var(--s2);
+}
+
+.drh-progress .progress-fill {
+    background: var(--brand);
+}
+
+/* --------------------------------------------------------------------------
+   Document Upload Items
+   -------------------------------------------------------------------------- */
+.doc-upload-item {
+    padding: var(--s4);
+    background: var(--bg-white);
+    border: 2px solid var(--border-light);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s3);
+    transition: all 0.2s ease;
+}
+
+.doc-upload-item:hover {
+    border-color: var(--brand-soft);
+    box-shadow: var(--shadow-xs);
+}
+
+.doc-upload-item[data-dragover="1"] {
+    border-color: var(--brand);
+    background: var(--brand-xsoft);
+}
+
+.doc-upload-item[data-selected="1"] {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+.upload-status {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-top: var(--s2);
+}
+
+.upload-status.status-success {
+    color: var(--success);
+}
+
+.upload-status.status-warning {
+    color: var(--warning);
+}
+
+.upload-status.status-review {
+    color: var(--info);
+}
+
+.upload-status.status-pending {
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Status Filter Tabs
+   -------------------------------------------------------------------------- */
+.status-tabs {
+    display: flex;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+}
+
+.status-tab {
+    padding: var(--s2) var(--s4);
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.status-tab:hover {
+    border-color: var(--brand-mid);
+    color: var(--brand);
+}
+
+.status-tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: white;
+}
+
+/* --------------------------------------------------------------------------
+   DRH Save Status
+   -------------------------------------------------------------------------- */
+.drh-draft-status {
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r-md);
+    font-size: var(--text-sm);
+    margin-bottom: var(--s4);
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+}
+
+.drh-draft-status[data-save-state="saved"] {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.drh-draft-status[data-save-state="saving"] {
+    background: var(--info-soft);
+    color: var(--info);
+}
+
+.drh-draft-status[data-save-state="error"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.drh-draft-status[data-save-state="info"] {
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   DRH Repeater Rows
+   -------------------------------------------------------------------------- */
+.drh-repeater-row {
+    padding: var(--s4);
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s3);
+    position: relative;
+}
+
+.drh-repeater-row::before {
+    content: '#' attr(data-row-number);
+    position: absolute;
+    top: var(--s3);
+    right: var(--s3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.add-repeater-row,
+.remove-repeater-row {
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.add-repeater-row {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.add-repeater-row:hover {
+    background: var(--brand);
+    color: white;
+}
+
+.remove-repeater-row {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.remove-repeater-row:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* --------------------------------------------------------------------------
+   Form Grid Enhancement
+   -------------------------------------------------------------------------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s4);
+}
+
+.form-grid .registration-wide {
+    grid-column: 1 / -1;
+}
+
+/* --------------------------------------------------------------------------
+   Candidate Position Badge
+   -------------------------------------------------------------------------- */
+.candidate-position {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s4);
+    background: var(--brand-soft);
+    border-radius: var(--r-sm);
+    font-size: var(--text-sm);
+    color: var(--brand);
+    font-weight: 600;
+    margin-top: var(--s2);
+}
+
+/* --------------------------------------------------------------------------
+   Empty State Enhancement
+   -------------------------------------------------------------------------- */
+.empty-state {
+    text-align: center;
+    padding: var(--s10) var(--s5);
+    color: var(--text-muted);
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--s4);
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: var(--text-base);
+    margin-bottom: var(--s4);
+}
+
+.empty-state small {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   END OF CANDIDATE DASHBOARD ENHANCEMENTS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   ADMIN DASHBOARD ENHANCEMENTS v4.3
+   ========================================================================== */
+
+
+/* ==========================================================================
+   ADMIN DASHBOARD ENHANCEMENTS v4.3
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Admin Page Header
+   -------------------------------------------------------------------------- */
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s5);
+    margin-bottom: var(--s5);
+}
+
+.admin-header-content {
+    flex: 1;
+}
+
+.admin-header-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-lg);
+    background: var(--brand-soft);
+    color: var(--brand);
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Review Layout
+   -------------------------------------------------------------------------- */
+.admin-review-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: var(--s5);
+    align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Panel (Shared)
+   -------------------------------------------------------------------------- */
+.dashboard-panel {
+    background: var(--bg-white);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: var(--s4) var(--s5);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-subtle);
+}
+
+.panel-header h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Candidate List
+   -------------------------------------------------------------------------- */
+.admin-candidate-list {
+    max-height: 600px;
+    overflow-y: auto;
+    padding: var(--s3);
+}
+
+.admin-candidate-card {
+    display: block;
+    padding: var(--s4);
+    border-radius: var(--r-md);
+    border: 2px solid transparent;
+    background: var(--bg-white);
+    margin-bottom: var(--s2);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.admin-candidate-card:hover {
+    border-color: var(--brand-soft);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(4px);
+}
+
+.admin-candidate-card.selected {
+    border-color: var(--brand);
+    background: var(--brand-xsoft);
+}
+
+.admin-candidate-card.selected .admin-candidate-heading strong {
+    color: var(--brand);
+}
+
+.admin-candidate-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--s2);
+}
+
+.admin-candidate-heading strong {
+    font-size: var(--text-sm);
+    color: var(--text);
+}
+
+.admin-candidate-card span {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--s1);
+}
+
+.admin-candidate-card small {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-light);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Queue Tools
+   -------------------------------------------------------------------------- */
+.admin-queue-tools {
+    padding: var(--s4);
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-subtle);
+}
+
+.admin-queue-tools > label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--s1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-queue-tools .form-control {
+    width: 100%;
+    margin-bottom: var(--s3);
+}
+
+.admin-queue-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+}
+
+.admin-queue-filters > div label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--s1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-queue-count {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Document Panel
+   -------------------------------------------------------------------------- */
+.admin-document-panel {
+    min-width: 0;
+}
+
+.admin-document-panel .panel-header {
+    background: var(--brand);
+    color: white;
+}
+
+.admin-document-panel .panel-header h3 {
+    color: white;
+}
+
+.admin-document-panel .panel-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-sm);
+    margin-top: var(--s1);
+}
+
+.admin-document-panel .panel-header .status-pill {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.admin-document-panel .panel-header .status-pill::before {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Review Summary
+   -------------------------------------------------------------------------- */
+.admin-review-summary {
+    display: flex;
+    gap: var(--s4);
+    padding: var(--s4);
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.review-stat {
+    flex: 1;
+    text-align: center;
+    padding: var(--s3);
+    border-radius: var(--r-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+}
+
+.review-stat strong {
+    display: block;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: var(--s1);
+}
+
+.review-stat span {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.review-stat.is-pending strong { color: var(--info); }
+.review-stat.is-revision strong { color: var(--warning); }
+.review-stat.is-approved strong { color: var(--success); }
+
+/* --------------------------------------------------------------------------
+   Admin Document Card
+   -------------------------------------------------------------------------- */
+.admin-document-list {
+    padding: var(--s4);
+}
+
+.admin-document-card {
+    padding: var(--s4);
+    border: 1px solid var(--border-light);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s3);
+    background: var(--bg-white);
+    transition: all 0.2s ease;
+}
+
+.admin-document-card:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-document-card[data-review="revision"] {
+    border-left: 4px solid var(--warning);
+}
+
+.admin-document-card[data-review="approved"] {
+    border-left: 4px solid var(--success);
+}
+
+.admin-document-card[data-review="pending"] {
+    border-left: 4px solid var(--info);
+}
+
+.admin-document-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+}
+
+.admin-document-heading strong {
+    font-size: var(--text-sm);
+    color: var(--text);
+}
+
+.admin-document-heading small {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+    word-break: break-all;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Document Controls
+   -------------------------------------------------------------------------- */
+.admin-document-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+}
+
+.admin-document-controls .form-control {
+    width: 100%;
+}
+
+.admin-review-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+}
+
+.admin-review-form .btn-small {
+    align-self: flex-end;
+}
+
+.doc-review-note {
+    margin-top: var(--s2);
+    padding: var(--s2) var(--s3);
+    background: var(--warning-soft);
+    border-radius: var(--r-sm);
+    font-size: var(--text-xs);
+    color: #92400e;
+    border-left: 3px solid var(--warning);
+}
+
+/* --------------------------------------------------------------------------
+   Admin DRH Summary
+   -------------------------------------------------------------------------- */
+.admin-drh-sections {
+    padding: var(--s4);
+}
+
+.admin-drh-section {
+    margin-bottom: var(--s4);
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.admin-drh-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.admin-drh-section h4 {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: var(--s3);
+    padding-bottom: var(--s2);
+    border-bottom: 2px solid var(--brand-soft);
+}
+
+.admin-drh-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s3);
+}
+
+.admin-drh-row div {
+    padding: var(--s2) var(--s3);
+    background: var(--bg-subtle);
+    border-radius: var(--r-sm);
+}
+
+.admin-drh-row dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+}
+
+.admin-drh-row dd {
+    font-size: var(--text-sm);
+    color: var(--text);
+    word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Doc Preview Modal Enhancement
+   -------------------------------------------------------------------------- */
+.doc-preview-modal {
+    width: 90vw;
+    max-width: 900px;
+    max-height: 85vh;
+    padding: 0;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+}
+
+.doc-preview-header {
+    padding: var(--s4);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s4);
+    background: var(--bg-subtle);
+}
+
+.doc-preview-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+}
+
+.doc-preview-title-row h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+}
+
+.doc-preview-actions {
+    display: flex;
+    gap: var(--s2);
+    flex-shrink: 0;
+}
+
+.doc-preview-body {
+    padding: var(--s4);
+    max-height: 65vh;
+    overflow: auto;
+}
+
+.doc-preview-frame {
+    width: 100%;
+    height: 70vh;
+    border: 1px solid var(--border-light);
+    border-radius: var(--r-md);
+}
+
+.doc-preview-image {
+    max-width: 100%;
+    border-radius: var(--r-md);
+}
+
+.doc-preview-loading {
+    text-align: center;
+    padding: var(--s10);
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Admin Empty State
+   -------------------------------------------------------------------------- */
+.admin-empty-actions {
+    text-align: center;
+    padding: var(--s8);
+}
+
+.admin-empty-actions p {
+    margin-bottom: var(--s4);
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Admin Layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .admin-review-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-candidate-list {
+        max-height: 300px;
+    }
+    
+    .admin-queue-filters {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-review-summary {
+        flex-wrap: wrap;
+    }
+    
+    .review-stat {
+        flex: 1 1 calc(33% - 1rem);
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-page-header {
+        flex-direction: column;
+    }
+    
+    .admin-header-badge {
+        display: none;
+    }
+    
+    .admin-document-heading {
+        flex-direction: column;
+    }
+    
+    .admin-document-heading .status-pill {
+        align-self: flex-start;
+    }
+    
+    .doc-preview-header {
+        flex-direction: column;
+    }
+    
+    .doc-preview-actions {
+        width: 100%;
+    }
+    
+    .doc-preview-actions .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   END OF ADMIN DASHBOARD ENHANCEMENTS
+   ========================================================================== */
