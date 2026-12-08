@@ -6757,3 +6757,524 @@ select.form-control {
     }
 }
 
+/* ==========================================================================
+   ADMIN DASHBOARD — UI/UX IMPROVEMENTS
+   ========================================================================== */
+
+/* --- Header --- */
+.admin-page-header {
+    margin-bottom: var(--s6);
+}
+.admin-header-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s4);
+}
+.admin-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-lg);
+    background: var(--brand-soft);
+    color: var(--brand);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+.admin-header-content h1 {
+    font-size: var(--text-2xl);
+    margin-bottom: 2px;
+}
+.admin-header-content p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-top: 4px;
+}
+
+/* --- Flash Messages --- */
+.alert {
+    animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Summary Grid --- */
+.admin-summary-grid {
+    margin-bottom: var(--s6);
+}
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    padding: var(--s5) var(--s6);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+.admin-stat-card .summary-card-body {
+    display: grid;
+    gap: 2px;
+}
+.admin-stat-card .label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: normal;
+}
+.admin-stat-card .value {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: 1.1;
+}
+.admin-stat-card .meta {
+    font-size: var(--text-xs);
+    color: var(--text-light);
+}
+
+/* Approved stat card */
+.summary-card-approved {
+    background: var(--success-soft);
+    border-color: rgba(22, 163, 74, 0.2);
+}
+.summary-card-approved .value {
+    color: var(--success);
+}
+
+/* --- Review Summary --- */
+.admin-review-summary {
+    display: flex;
+    gap: var(--s4);
+    padding: var(--s4) var(--s5);
+    margin: var(--s4) 0 var(--s5);
+    background: var(--bg-subtle);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border-light);
+}
+.review-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--s3) var(--s2);
+    border-radius: var(--r-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    transition: transform 0.15s;
+}
+.review-stat:hover {
+    transform: scale(1.03);
+}
+.review-stat strong {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.2;
+}
+.review-stat span {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+.review-stat.is-pending strong { color: var(--info); }
+.review-stat.is-revision strong { color: var(--warning); }
+.review-stat.is-approved strong { color: var(--success); }
+
+/* --- Candidate Panel (Left) --- */
+.admin-candidate-panel {
+    position: sticky;
+    top: var(--s5);
+    max-height: calc(100vh - var(--s10));
+    overflow-y: auto;
+}
+.admin-candidate-panel::-webkit-scrollbar {
+    width: 6px;
+}
+.admin-candidate-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+.admin-candidate-panel::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+/* --- Search & Filters --- */
+.admin-queue-tools {
+    margin-bottom: var(--s4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+}
+.search-wrapper {
+    position: relative;
+}
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+}
+.search-input {
+    padding-left: 36px;
+}
+.admin-queue-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s2);
+}
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.filter-group label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.filter-select {
+    padding: 8px 10px;
+    font-size: var(--text-sm);
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+.filter-select:focus {
+    border-color: var(--brand-mid);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(10, 61, 107, 0.1);
+}
+.admin-queue-count {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* --- Candidate Cards --- */
+.admin-candidate-card {
+    padding: var(--s4);
+    transition: all 0.2s ease;
+    position: relative;
+}
+.admin-candidate-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--border);
+    border-radius: 3px 0 0 3px;
+    transition: background 0.2s;
+}
+.admin-candidate-card:hover::before,
+.admin-candidate-card.selected::before {
+    background: var(--brand);
+}
+.admin-candidate-card:hover {
+    border-color: var(--brand-mid);
+    background: var(--brand-xsoft);
+}
+.admin-candidate-card.selected {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    box-shadow: 0 0 0 1px var(--brand);
+}
+.candidate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.candidate-info strong {
+    font-size: var(--text-base);
+    color: var(--text);
+}
+.candidate-position {
+    font-size: var(--text-xs);
+    color: var(--brand-mid);
+    font-weight: 600;
+    background: var(--brand-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-block;
+    width: fit-content;
+    margin-top: 2px;
+}
+.candidate-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: 6px;
+}
+.candidate-meta span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+.candidate-meta small {
+    font-size: var(--text-xs);
+    color: var(--text-light);
+}
+.candidate-progress {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+}
+.candidate-progress small {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* --- Empty States --- */
+.empty-state-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s10) var(--s6);
+    text-align: center;
+}
+.empty-state-large h4 {
+    font-size: var(--text-lg);
+    color: var(--text);
+    margin-bottom: var(--s2);
+}
+.empty-state-large p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    max-width: 300px;
+}
+
+/* --- Selected Candidate Header --- */
+.admin-selected-header {
+    background: var(--brand-xsoft);
+    border-radius: var(--r-lg);
+    padding: var(--s4) var(--s5);
+    margin-bottom: var(--s4);
+}
+.selected-candidate-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+.meta-badge {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    background: var(--brand-soft);
+    color: var(--brand);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+.meta-divider {
+    color: var(--text-light);
+}
+
+/* --- Document Cards --- */
+.admin-document-card {
+    padding: var(--s4);
+    transition: all 0.2s ease;
+}
+.admin-document-card:hover {
+    box-shadow: var(--shadow-sm);
+}
+.not-uploaded {
+    color: var(--text-light);
+    font-style: italic;
+}
+.not-uploaded-action {
+    display: flex;
+    align-items: center;
+    padding: var(--s3) 0;
+}
+
+/* --- Document Controls --- */
+.admin-document-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    margin-top: var(--s3);
+}
+.review-form-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+}
+.review-action {
+    padding: 10px 12px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.review-action:focus {
+    border-color: var(--brand-mid);
+    box-shadow: 0 0 0 3px rgba(10, 61, 107, 0.1);
+    outline: none;
+}
+.review-note {
+    padding: 10px 12px;
+    font-size: var(--text-sm);
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    resize: vertical;
+    transition: border-color 0.15s;
+}
+.review-note:focus {
+    border-color: var(--brand-mid);
+    box-shadow: 0 0 0 3px rgba(10, 61, 107, 0.1);
+    outline: none;
+}
+.review-note[required] {
+    border-color: var(--warning);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+/* --- Review Note Display --- */
+.doc-review-note {
+    margin-top: var(--s3);
+    padding: var(--s3) var(--s4);
+    background: var(--warning-soft);
+    border-radius: var(--r-md);
+    border-left: 3px solid var(--warning);
+    font-size: var(--text-sm);
+    color: #92400e;
+}
+
+/* --- DRH Section --- */
+.admin-drh-section h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+    padding-bottom: var(--s2);
+    border-bottom: 2px solid var(--brand-soft);
+    font-size: var(--text-base);
+    font-weight: 700;
+}
+.drh-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-sm);
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: var(--text-xs);
+    font-weight: 800;
+}
+.admin-drh-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+}
+.admin-drh-row dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+}
+.admin-drh-row dd {
+    font-size: var(--text-sm);
+    color: var(--text);
+    padding-left: var(--s2);
+    border-left: 2px solid var(--border-light);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* --- Tab Improvements --- */
+.candidate-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s3) var(--s4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    color: var(--text-muted);
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    bottom: -1px;
+}
+.candidate-tab:hover {
+    background: var(--brand-xsoft);
+    color: var(--brand);
+}
+.candidate-tab.active {
+    background: var(--bg-white);
+    color: var(--brand);
+    border-color: var(--border);
+    border-bottom-color: var(--bg-white);
+    font-weight: 700;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .admin-review-layout {
+        grid-template-columns: 1fr;
+    }
+    .admin-candidate-panel {
+        position: static;
+        max-height: none;
+    }
+    .admin-summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .admin-queue-filters {
+        grid-template-columns: 1fr;
+    }
+    .admin-review-summary {
+        flex-wrap: wrap;
+    }
+    .review-stat {
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .admin-header-content {
+        flex-direction: column;
+    }
+    .admin-header-icon {
+        display: none;
+    }
+    .admin-document-controls {
+        flex-direction: column;
+    }
+    .review-form-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
