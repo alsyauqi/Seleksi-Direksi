@@ -1084,13 +1084,17 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 }
 .formal-doc-form { display: grid; gap: var(--s3); }
 .formal-doc-row {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s4);
     padding: var(--s4) var(--s5);
     border: 1px solid var(--border);
     border-left: 3px solid var(--border);
     border-radius: var(--r-lg);
     background: var(--bg-white);
     transition: border-color 0.15s, box-shadow 0.15s;
+    flex-wrap: wrap;
 }
 .formal-doc-row:hover { border-color: var(--brand-mid); box-shadow: var(--shadow-xs); }
 .formal-doc-row[data-review="approved"] { border-left-color: var(--success); }
@@ -1102,15 +1106,19 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 .formal-doc-label { display: block; font-size: var(--text-base); font-weight: 700; color: var(--text); margin-bottom: 2px; }
 .formal-doc-note  { color: var(--text-muted); font-size: var(--text-xs); }
 .formal-doc-meta  { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
-.formal-doc-actions { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.formal-doc-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s2);
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1 1 280px;
+    justify-content: flex-end;
+}
 
 .file-preview-box {
-    display: flex; flex-direction: column; justify-content: center;
-    min-width: 160px; background: var(--bg-subtle);
-    border: 1px solid var(--border-light); border-radius: var(--r-sm); padding: var(--s2) var(--s3);
+    display: none;
 }
-.file-preview-box span   { color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
-.file-preview-box strong { color: var(--text); font-size: var(--text-xs); line-height: 1.4; word-break: break-word; }
 
 .file-picker {
     position: relative; overflow: hidden;
@@ -7229,8 +7237,9 @@ select.form-control {
     overflow-wrap: anywhere;
 }
 
-/* --- Tab Improvements --- */
-.candidate-tab {
+/* --- Tab Improvements (Admin-scoped) --- */
+.admin-dashboard-shell .candidate-tab,
+.admin-review-layout .candidate-tab {
     display: inline-flex;
     align-items: center;
     gap: var(--s2);
@@ -7246,11 +7255,13 @@ select.form-control {
     position: relative;
     bottom: -1px;
 }
-.candidate-tab:hover {
+.admin-dashboard-shell .candidate-tab:hover,
+.admin-review-layout .candidate-tab:hover {
     background: var(--brand-xsoft);
     color: var(--brand);
 }
-.candidate-tab.active {
+.admin-dashboard-shell .candidate-tab.active,
+.admin-review-layout .candidate-tab.active {
     background: var(--bg-white);
     color: var(--brand);
     border-color: var(--border);
@@ -7297,5 +7308,79 @@ select.form-control {
     .review-form-fields {
         grid-template-columns: 1fr;
     }
+}
+
+/* --------------------------------------------------------------------------
+   UPLOAD PAGE OVERLAP FIXES — prevent long labels and status rows from overlapping
+   -------------------------------------------------------------------------- */
+
+/* Force long document labels to wrap and truncate gracefully */
+.doc-label {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    hyphens: auto;
+    line-height: 1.35;
+}
+
+/* Status row: prevent overflow by allowing wrap */
+.doc-upload-status-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--s2);
+}
+
+.upload-status {
+    flex-shrink: 0;
+}
+
+.selected-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+/* File picker: ensure it doesn't overflow */
+.document-file-picker {
+    min-width: 0;
+}
+
+.document-file-picker input[type="file"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Upload grid: single column on narrow screens to prevent squeezing */
+@media (max-width: 768px) {
+    .doc-upload-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ensure upload items don't overflow their container */
+.doc-upload-item {
+    overflow: hidden;
+    word-break: break-word;
+}
+
+/* Doc header row: allow wrap, prevent overflow */
+.doc-header-row {
+    overflow: hidden;
+}
+
+.doc-download-links {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Review note: prevent overflow */
+.doc-review-note {
+    overflow: hidden;
+    word-break: break-word;
 }
 
