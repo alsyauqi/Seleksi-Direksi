@@ -206,7 +206,7 @@ class Candidate extends BaseController
         $errors = [];
         $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
 
-        if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
+        if (! is_dir($targetDir) && ! mkdir($targetDir, 0750, true) && ! is_dir($targetDir)) {
             log_message('error', 'Unable to create candidate upload directory for candidate {candidateId}.', ['candidateId' => $candidateId]);
             session()->setFlashdata('error', 'Penyimpanan dokumen sedang bermasalah. Silakan coba lagi nanti.');
             return redirect()->to('/candidate#' . $returnTab);
@@ -229,7 +229,21 @@ class Candidate extends BaseController
                 continue;
             }
 
-            $storedFilename = bin2hex(random_bytes(16)) . '.' . $extension;
+            // Validate MIME type against allowed extensions to prevent file injection
+            $mimeToExtMap = [
+                'application/pdf' => ['pdf'],
+                'image/jpeg' => ['jpg', 'jpeg'],
+                'image/png' => ['png'],
+            ];
+            $clientMime = strtolower($file->getMimeType());
+            $expectedExts = $mimeToExtMap[$clientMime] ?? [];
+            if ($expectedExts === [] || ! array_intersect($expectedExts, $allowedExtensions)) {
+                $errors[] = $definition['name'] . ': tipe file tidak sesuai dengan ekstensi. File berbahaya ditolak.';
+                continue;
+            }
+
+            // Generate unique filename with collision resistance
+            $storedFilename = bin2hex(random_bytes(16)) . '_' . time() . '.' . $extension;
             if (! $file->move($targetDir, $storedFilename)) {
                 $errors[] = $definition['name'] . ': file gagal disimpan.';
                 continue;
@@ -270,6 +284,7 @@ class Candidate extends BaseController
                 continue;
             }
 
+            // Clean up old file only after new file is successfully saved to DB
             if ($existing && ! empty($existing['stored_filename'])) {
                 $oldPath = $targetDir . DIRECTORY_SEPARATOR . basename($existing['stored_filename']);
                 if (is_file($oldPath) && ! unlink($oldPath)) {
@@ -707,7 +722,7 @@ class Candidate extends BaseController
     protected function saveGeneratedDocument(int $candidateId, int $documentKey, string $originalName, callable $generate): void
     {
         $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
-        if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
+        if (! is_dir($targetDir) && ! mkdir($targetDir, 0750, true) && ! is_dir($targetDir)) {
             throw new \RuntimeException('Unable to create candidate PDF directory.');
         }
 
@@ -1188,6 +1203,20 @@ class Candidate extends BaseController
             ]);
         }
 
+        // Validate MIME type against allowed extensions
+        $mimeToExtMap = [
+            'application/pdf' => ['pdf'],
+            'image/jpeg' => ['jpg', 'jpeg'],
+            'image/png' => ['png'],
+        ];
+        $clientMime = strtolower($file->getMimeType());
+        $expectedExts = $mimeToExtMap[$clientMime] ?? [];
+        if ($expectedExts === [] || ! array_intersect($expectedExts, $allowedExtensions)) {
+            return $this->response->setStatusCode(400)->setJSON([
+                'message' => 'Tipe file foto tidak valid. Gunakan file JPG, JPEG, atau PNG.',
+            ]);
+        }
+
         $savedPath = $this->storeCandidatePhoto($candidateId, $file);
         if ($savedPath === null) {
             return $this->response->setStatusCode(500)->setJSON(['message' => 'Gagal menyimpan berkas foto. Silakan coba kembali.']);
@@ -1234,12 +1263,24 @@ class Candidate extends BaseController
             return null;
         }
 
-        $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
-        if (! is_dir($targetDir) && ! mkdir($targetDir, 0775, true) && ! is_dir($targetDir)) {
+        // Validate MIME type against allowed extensions
+        $mimeToExtMap = [
+            'application/pdf' => ['pdf'],
+            'image/jpeg' => ['jpg', 'jpeg'],
+            'image/png' => ['png'],
+        ];
+        $clientMime = strtolower($file->getMimeType());
+        $expectedExts = $mimeToExtMap[$clientMime] ?? [];
+        if ($expectedExts === [] || ! array_intersect($expectedExts, $allowedExtensions)) {
             return null;
         }
 
-        $storedFilename = bin2hex(random_bytes(16)) . '.' . $ext;
+        $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
+        if (! is_dir($targetDir) && ! mkdir($targetDir, 0750, true) && ! is_dir($targetDir)) {
+            return null;
+        }
+
+        $storedFilename = bin2hex(random_bytes(16)) . '_' . time() . '.' . $ext;
         if (! $file->move($targetDir, $storedFilename)) {
             return null;
         }
