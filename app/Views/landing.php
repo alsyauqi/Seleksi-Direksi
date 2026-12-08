@@ -316,7 +316,7 @@
     </div>
     <div>
         <strong>Kontak</strong>
-        <p>panselrri@komdigi.go.id</p>
+        <p>pansel.direksi@rri.go.id</p>
     </div>
 </footer>
 
