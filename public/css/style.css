@@ -1792,6 +1792,9 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     max-width: 720px;
     line-height: 1.5;
 }
+.landing-prep-strip p strong {
+    display: inline;
+}
 
 .doc-preview-modal {
     width: min(960px, 94vw);
@@ -2137,6 +2140,12 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     border-bottom: 1px solid var(--border-light);
     color: var(--brand);
 }
+.landing-doc-logo {
+    display: block;
+    width: min(220px, 70%);
+    height: auto;
+    margin: 0 auto var(--s2);
+}
 .landing-doc-signature {
     margin-top: var(--s3);
     text-align: right;
@@ -2145,6 +2154,13 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 }
 .landing-ordered-list,
 .landing-bullet-list {
+    padding-left: var(--s5);
+    display: grid;
+    gap: var(--s2);
+}
+.landing-ordered-list ol,
+.landing-ordered-list ul {
+    margin-top: var(--s2);
     padding-left: var(--s5);
     display: grid;
     gap: var(--s2);
