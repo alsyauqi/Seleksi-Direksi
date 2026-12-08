@@ -506,7 +506,7 @@ class Candidate extends BaseController
             return redirect()->to('/candidate#drh-personal');
         }
 
-        session()->setFlashdata('success', 'Data DRH berhasil disimpan dan PDF Daftar Riwayat Hidup terisi otomatis pada Dokumen Wajib.');
+        session()->setFlashdata('success', 'Data DRH berhasil disimpan dan Dokumen Daftar Riwayat Hidup terisi otomatis pada Dokumen Wajib.');
         return redirect()->to('/candidate#drh-personal');
     }
 
@@ -677,6 +677,8 @@ class Candidate extends BaseController
                 'id' => $documentKey,
                 'display_number' => $displayNumber,
                 'name' => $definition['name'],
+                'display_name' => $definition['display_name'] ?? $definition['name'],
+                'sub_items' => $definition['sub_items'] ?? [],
                 'file' => $definition['file'],
                 'download_url' => $isGenerated
                     ? base_url($generatedDownload[1])
@@ -1134,8 +1136,8 @@ class Candidate extends BaseController
                 $lines[] = 'Daftar seluruh dokumen yang telah Anda submit (' . count($submittedDocs) . ' dari ' . count($allDocuments) . ' dokumen):';
                 foreach ($submittedDocs as $doc) {
                     $statusLabel = match ($doc['review_status'] ?? 'pending') {
-                        'approved' => 'Memenuhi Syarat',
-                        'revision' => 'Perlu Perbaikan',
+                        'approved' => 'Berkas telah dilengkapi',
+                        'revision' => 'Tidak lengkap',
                         default => 'Sudah Upload / Menunggu Verifikasi',
                     };
                     $lines[] = $doc['display_number'] . '. ' . $doc['name']

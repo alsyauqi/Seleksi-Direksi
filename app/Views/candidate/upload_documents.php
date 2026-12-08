@@ -44,7 +44,7 @@
                         </div>
                         <div class="formal-doc-meta">
                             <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-status="<?= esc($document['review_status']) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
-                                        <?= $document['uploaded'] ? esc($document['review_status'] === 'pending' ? 'Sudah Upload' : ($document['review_status'] === 'approved' ? 'Memenuhi Syarat' : ($document['review_status'] === 'revision' ? 'Tidak Memenuhi Syarat' : 'Selesai'))) : 'Belum' ?>
+                                        <?= $document['uploaded'] ? esc($document['review_status'] === 'pending' ? 'Sudah Upload' : ($document['review_status'] === 'approved' ? 'Berkas telah dilengkapi' : ($document['review_status'] === 'revision' ? 'Tidak lengkap' : 'Selesai'))) : 'Belum' ?>
                             </span>
                             <span class="selected-file-name" data-saved-name="<?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?>"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                         </div>
@@ -149,7 +149,7 @@
                 const isUploaded = row.dataset.uploaded === '1';
                 const savedStatus = status.dataset.savedStatus;
                 status.textContent = isUploaded
-                    ? (savedStatus === 'approved' ? 'Memenuhi Syarat' : (savedStatus === 'revision' ? 'Tidak Memenuhi Syarat' : 'Sudah Upload'))
+                    ? (savedStatus === 'approved' ? 'Berkas telah dilengkapi' : (savedStatus === 'revision' ? 'Tidak lengkap' : 'Sudah Upload'))
                     : 'Belum';
                 status.classList.toggle('status-success', status.dataset.savedState === 'approved');
                 status.classList.toggle('status-warning', status.dataset.savedState === 'revision');

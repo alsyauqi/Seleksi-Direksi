@@ -104,7 +104,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
 ?>
 <div class="dashboard-shell">
     <header class="page-header">
-        <span class="eyebrow eyebrow-dark">Portal Kandidat</span>
+        <span class="eyebrow eyebrow-dark">Portal Kandidat Dewan Direksi</span>
         <h1>Selamat Datang, <?= esc($candidate['name']) ?></h1>
         <p>Ikuti 3 langkah di bawah ini untuk menyelesaikan pendaftaran Administrasi Seleksi Direksi LPP RRI.</p>
         <p class="candidate-position">Jabatan yang dilamar: <strong><?= esc($candidate['position']) ?></strong></p>
@@ -113,7 +113,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <span class="flow-step-num" aria-hidden="true">1</span>
                 <div>
                     <strong>Isi Data Pribadi &amp; DRH</strong>
-                    <small>Draf tersimpan otomatis; PDF DRH (dokumen no. 16) dibuat saat Anda menekan Simpan.</small>
+                    <small>Draf tersimpan otomatis; PDF DRH dibuat saat Anda menekan Simpan.</small>
                 </div>
             </li>
             <li class="<?= $missingRequiredDocumentCount === 0 ? 'is-complete' : ($nextIncompleteDrhTab === null ? 'is-current' : '') ?>">
@@ -154,8 +154,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <h2 id="candidate-next-step-title">Lengkapi Daftar Riwayat Hidup</h2>
                 <p>Masih ada kolom wajib yang belum lengkap. Draf tersimpan otomatis saat Anda mengisi.</p>
             <?php elseif ($revisionCount === 0 && $approvedRequiredDocumentCount === count($requiredDocuments)): ?>
-                <h2 id="candidate-next-step-title">Dokumen wajib telah disetujui</h2>
-                <p>Seluruh dokumen wajib memenuhi syarat administrasi.</p>
+                <h2 id="candidate-next-step-title">Berkas telah dilengkapi</h2>
+                <p>Seluruh berkas wajib telah dilengkapi dan disetujui panitia.</p>
             <?php else: ?>
                 <h2 id="candidate-next-step-title">Dokumen sedang diperiksa panitia</h2>
                 <p>Dokumen wajib sudah diunggah. Pantau status dan catatan panitia di bagian status dokumen.</p>
@@ -215,7 +215,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 </svg>
                 <?php endif; ?>
             </div>
-            <span class="label">Perlu Diperbaiki</span>
+            <span class="label">Tidak lengkap</span>
             <span class="value"><?= $revisionCount ?></span>
             <div class="meta">Berkas yang memiliki catatan dari panitia</div>
         </article>
@@ -330,7 +330,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                                 <input type="file" name="pas_foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-drh-photo-input class="sr-only">
                                             </label>
                                             <span class="drh-photo-file-info" data-drh-photo-info>
-                                                <?= ! empty($candidatePhoto['original_name']) ? esc($candidatePhoto['original_name']) : 'Format JPG, JPEG, PNG (Maks. 2 MB)' ?>
+                                                <?= ! empty($candidatePhoto['original_name']) ? esc($candidatePhoto['original_name']) : 'Format JPG (Maks. 2 MB)' ?>
                                             </span>
                                         </div>
                                         <p class="drh-photo-upload-feedback" data-drh-photo-feedback role="status" aria-live="polite" hidden></p>
@@ -492,7 +492,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         <div class="panel-header">
             <div>
                 <h3>Unggah Dokumen Persyaratan</h3>
-                <p>Unduh formulir yang tersedia, lengkapi dan bubuhkan meterai Rp10.000,- jika dipersyaratkan, lalu pilih atau seret berkas ke kartu masing-masing (maks. 2 MB per berkas).</p>
+                <p>Unduh formulir yang tersedia, lengkapi dan bubuhkan materai Rp10.000,- jika dipersyaratkan, lalu pilih atau seret berkas pada dokumen terkait (maks. 2 MB per berkas).</p>
             </div>
             <span class="status-pill <?= $allUploadedCount === $allDocumentsCount ? 'success' : 'status-muted' ?>"><?= $allUploadedCount ?>/<?= $allDocumentsCount ?> diunggah</span>
         </div>
@@ -507,7 +507,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum Upload (<?= $allPendingCount ?>)</button>
                 <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Sudah Upload (<?= $allUploadedCount ?>)</button>
                 <?php if ($allRevisionCount > 0): ?>
-                    <button type="button" class="status-tab status-tab-warning" data-filter="revision" aria-pressed="false">Perlu Perbaikan (<?= $allRevisionCount ?>)</button>
+                    <button type="button" class="status-tab status-tab-warning" data-filter="revision" aria-pressed="false">Tidak lengkap (<?= $allRevisionCount ?>)</button>
                 <?php endif; ?>
             </div>
         </div>
@@ -528,19 +528,33 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     ? 'Belum diunggah'
                                     : ($document['review_status'] === 'pending'
                                         ? 'Menunggu review'
-                                        : ($document['review_status'] === 'approved' ? 'Memenuhi syarat' : 'Perlu perbaikan'));
+                                        : ($document['review_status'] === 'approved' ? 'Berkas telah dilengkapi' : 'Tidak lengkap'));
+                                    $documentSearchText = $document['display_number'] . ' ' . $document['display_name']
+                                        . ' ' . implode(' ', $document['sub_items']);
                             ?>
-                            <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>" data-doc-name="<?= esc(mb_strtolower($document['display_number'] . ' ' . $document['name'], 'UTF-8')) ?>">
+                                <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>" data-doc-name="<?= esc(mb_strtolower($documentSearchText, 'UTF-8')) ?>">
                                 <div class="doc-header-row">
-                                    <span class="doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
+                                        <div class="doc-label">
+                                            <span class="doc-label-number"><?= (int) $document['display_number'] ?>.</span>
+                                            <div class="doc-label-content">
+                                                <span><?= esc($document['display_name']) ?></span>
+                                                <?php if ($document['sub_items'] !== []): ?>
+                                                    <ul class="doc-label-subitems">
+                                                        <?php foreach ($document['sub_items'] as $subItem): ?>
+                                                            <li><?= esc($subItem) ?></li>
+                                                        <?php endforeach; ?>
+                                                    </ul>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
                                     <?php if ($document['download_url']): ?>
                                         <div class="doc-download-links">
                                             <a href="<?= esc($document['download_url']) ?>" class="btn btn-secondary btn-small" target="_blank" rel="noopener noreferrer" <?= $document['generated'] ? '' : 'download' ?>>
-                                                <?= $document['generated'] ? 'Unduh PDF Otomatis' : 'Unduh Form' ?>
+                                                <?= $document['generated'] ? 'Unduh Dokumen yang telah terisi secara Otomatis' : 'Unduh Form' ?>
                                             </a>
-                                            <?php if ($document['generated']): ?>
+                                            <!-- <?php if ($document['generated']): ?>
                                                 <a href="<?= base_url(rawurlencode($document['file'])) ?>" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" download>Form Kosong</a>
-                                            <?php endif; ?>
+                                            <?php endif; ?> -->
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -602,7 +616,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             <h3>Status Seleksi</h3>
             <div class="panel-header-actions">
                 <span class="status-pill <?= $revisionCount > 0 ? 'warning' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'success' : 'info') ?>">
-                    <?= $revisionCount > 0 ? 'Perlu Perbaikan' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'Memenuhi Syarat' : ($requiredProgressPercent === 100 && $pendingRequiredReviewCount > 0 ? 'Menunggu Review' : ($requiredProgressPercent === 100 ? 'Sudah Upload' : 'Lengkapi Dokumen'))) ?>
+                    <?= $revisionCount > 0 ? 'Tidak lengkap' : ($requiredProgressPercent === 100 && $approvedRequiredDocumentCount === count($requiredDocuments) ? 'Berkas telah dilengkapi' : ($requiredProgressPercent === 100 && $pendingRequiredReviewCount > 0 ? 'Menunggu Review' : ($requiredProgressPercent === 100 ? 'Sudah Upload' : 'Lengkapi Dokumen'))) ?>
                 </span>
                 <button type="button" class="btn btn-outline btn-small" onclick="window.print()">Cetak Ringkasan</button>
             </div>
@@ -610,7 +624,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         <ul class="activity-list">
             <li><span>Pendaftaran</span><small>Akun aktif: <?= esc($candidate['email']) ?></small></li>
             <li><span>Verifikasi Administrasi</span><small><?= $uploadedRequiredDocumentCount ?> dari <?= count($requiredDocuments) ?> dokumen wajib sudah diunggah</small></li>
-            <li><span>Dokumen perlu diperbaiki</span><small><?= $revisionCount ?> dokumen memiliki catatan panitia</small></li>
+            <li><span>Berkas tidak lengkap</span><small><?= $revisionCount ?> dokumen memiliki catatan panitia</small></li>
         </ul>
     </section>
 </div>

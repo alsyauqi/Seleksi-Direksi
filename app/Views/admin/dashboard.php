@@ -76,20 +76,6 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         </div>
     </header>
 
-    <!-- Flash Messages -->
-    <?php if (session()->getFlashdata('success')): ?>
-    <div class="alert alert-success" role="alert">
-        <span><?= esc(session()->getFlashdata('success')) ?></span>
-        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Tutup">&times;</button>
-    </div>
-    <?php endif; ?>
-    <?php if (session()->getFlashdata('error')): ?>
-    <div class="alert alert-error" role="alert">
-        <span><?= esc(session()->getFlashdata('error')) ?></span>
-        <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Tutup">&times;</button>
-    </div>
-    <?php endif; ?>
-
     <!-- Summary Cards -->
     <section class="summary-grid modern-grid admin-summary-grid">
         <article class="summary-card summary-highlight admin-stat-card">
@@ -136,9 +122,9 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                 <?php endif; ?>
             </div>
             <div class="summary-card-body">
-                <span class="label">Perlu Perbaikan</span>
+                <span class="label">Tidak lengkap</span>
                 <span class="value"><?= (int) $totals['revision'] ?></span>
-                <div class="meta">Dokumen perlu revisi kandidat</div>
+                <div class="meta">Berkas perlu dilengkapi kandidat</div>
             </div>
         </article>
         <article class="summary-card summary-card-approved admin-stat-card">
@@ -151,7 +137,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
             <div class="summary-card-body">
                 <span class="label">Disetujui</span>
                 <span class="value"><?= (int) $totals['uploaded'] ?></span>
-                <div class="meta">Dokumen memenuhi syarat</div>
+                <div class="meta">Berkas telah dilengkapi</div>
             </div>
         </article>
     </section>
@@ -197,7 +183,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                             <select id="candidate-status-filter" class="form-control filter-select" data-candidate-status-filter>
                                 <option value="all">Semua status</option>
                                 <option value="pending">Menunggu review</option>
-                                <option value="revision">Perlu perbaikan</option>
+                                <option value="revision">Tidak lengkap</option>
                                 <option value="incomplete">Belum lengkap</option>
                             </select>
                         </div>
@@ -261,15 +247,6 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         <!-- Right: Document Review -->
         <section class="dashboard-panel admin-document-panel">
             <?php if (! $selected): ?>
-                <div class="panel-header">
-                    <h3>
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                        </svg>
-                        Detail Review
-                    </h3>
-                </div>
                 <div class="empty-state empty-state-large">
                     <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 16px; opacity: 0.3;">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -281,11 +258,17 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                     <p>Klik salah satu kandidat di sebelah kiri untuk melihat dokumen dan memberikan hasil review.</p>
                 </div>
             <?php else: ?>
-                <!-- Selected Candidate Header -->
                 <div class="panel-header admin-selected-header">
                     <div>
-                        <h3><?= esc($selected['fullname']) ?></h3>
+                        <h3>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            Detail Review
+                        </h3>
                         <div class="selected-candidate-meta">
+                            <strong><?= esc($selected['fullname']) ?></strong>
                             <?php if (! empty($selected['position'])): ?>
                                 <span class="meta-badge"><?= esc($selected['position']) ?></span>
                             <?php endif; ?>
@@ -393,8 +376,8 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                         <?php if ($document['group'] !== $panelKey) { continue; } ?>
                                         <?php
                                             $statusLabel = match ($document['review_status']) {
-                                                'approved' => 'Memenuhi Syarat',
-                                                'revision' => 'Tidak Memenuhi Syarat',
+                                                'approved' => 'Berkas telah dilengkapi',
+                                                'revision' => 'Tidak lengkap',
                                                 'pending' => 'Menunggu Review',
                                                 default => 'Belum Diunggah',
                                             };
@@ -448,12 +431,16 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                         <input type="hidden" name="document_key" value="<?= (int) $document['id'] ?>">
                                                         <input type="hidden" name="return_tab" value="<?= esc($panelKey) ?>">
                                                         <div class="review-form-fields">
-                                                            <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" required>
+                                                            <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" aria-controls="review-note-field-<?= (int) $document['id'] ?>" required>
                                                                 <option value="" <?= in_array($document['review_status'], ['pending', 'not_uploaded'], true) ? 'selected' : '' ?> disabled>Pilih hasil review</option>
-                                                                <option value="approved" <?= $document['review_status'] === 'approved' ? 'selected' : '' ?>>✓ Memenuhi Syarat</option>
-                                                                <option value="revision" <?= $document['review_status'] === 'revision' ? 'selected' : '' ?>>⚠ Tidak Memenuhi Syarat</option>
+                                                                <option value="approved" <?= $document['review_status'] === 'approved' ? 'selected' : '' ?>>✓ Berkas telah dilengkapi</option>
+                                                                <option value="revision" <?= $document['review_status'] === 'revision' ? 'selected' : '' ?>>⚠ Tidak lengkap</option>
                                                             </select>
-                                                            <textarea id="review-note-<?= (int) $document['id'] ?>" name="review_note" class="form-control review-note" rows="2" placeholder="Alasan tidak memenuhi syarat wajib diisi"><?= esc($document['review_status'] === 'revision' ? $document['review_note'] : '') ?></textarea>
+                                                            <div id="review-note-field-<?= (int) $document['id'] ?>" class="review-note-field" <?= $document['review_status'] === 'revision' ? '' : 'hidden' ?>>
+                                                                <label for="review-note-<?= (int) $document['id'] ?>">Catatan untuk kandidat <span>(wajib jika berkas tidak lengkap)</span></label>
+                                                                <textarea id="review-note-<?= (int) $document['id'] ?>" name="review_note" class="form-control review-note" rows="8" placeholder="Jelaskan dokumen atau bagian yang perlu dilengkapi..." aria-describedby="review-note-help-<?= (int) $document['id'] ?>" <?= $document['review_status'] === 'revision' ? 'required' : '' ?>><?= esc($document['review_status'] === 'revision' ? $document['review_note'] : '') ?></textarea>
+                                                                <small id="review-note-help-<?= (int) $document['id'] ?>" class="review-note-help">Catatan ini akan dikirim kepada kandidat agar perbaikan dapat dilakukan dengan jelas.</small>
+                                                            </div>
                                                             <button type="submit" class="btn btn-primary btn-small">
                                                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                                                                 Simpan
@@ -584,9 +571,12 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
     document.querySelectorAll('.admin-review-form').forEach((form) => {
         const action = form.querySelector('.review-action');
         const note = form.querySelector('.review-note');
+        const noteField = form.querySelector('.review-note-field');
         const updateRequirement = () => {
-            note.required = action.value === 'revision';
-            if (action.value !== 'revision') {
+            const needsNote = action.value === 'revision';
+            noteField.hidden = !needsNote;
+            note.required = needsNote;
+            if (!needsNote) {
                 note.value = '';
             }
         };

@@ -35,11 +35,11 @@
             <div class="nav-links" data-nav-links>
                 <?php if(session()->get('role') == 'admin'): ?>
                     <span class="nav-role-badge">Panitia</span>
-                    <a href="<?= base_url('admin') ?>">Dashboard panitia</a>
+                    <a href="<?= base_url('admin') ?>">Dashboard Panitia</a>
                     <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
                 <?php elseif(session()->get('role') == 'candidate'): ?>
                     <span class="nav-role-badge">Kandidat</span>
-                    <a href="<?= base_url('candidate') ?>">Dashboard saya</a>
+                    <a href="<?= base_url('candidate') ?>">Dashboard Saya</a>
                     <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
                 <?php else: ?>
                     <a href="<?= base_url('login') ?>" class="btn btn-primary">Masuk</a>
@@ -92,13 +92,6 @@
                 });
             });
         }
-        
-        // Toast notifications from PHP flashdata
-        <?php if (session()->getFlashdata('success')): ?>
-        showToast('<?= esc(session()->getFlashdata('success')) ?>', 'success', 5000);
-        <?php elseif (session()->getFlashdata('error')): ?>
-        showToast('<?= esc(session()->getFlashdata('error')) ?>', 'error', 6000);
-        <?php endif; ?>
         
         document.querySelectorAll('[data-toggle-password]').forEach((button) => {
             button.addEventListener('click', () => {

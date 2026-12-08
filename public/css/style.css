@@ -757,7 +757,7 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 .doc-upload-form  { display: grid; gap: var(--s4); }
 .doc-upload-grid  {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--s4);
 }
 .doc-upload-item {
@@ -1681,13 +1681,11 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 
 @media (max-width: 640px) {
     .navbar {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
         gap: var(--s3);
-        padding: var(--s4) var(--s4);
+        padding: var(--s3) var(--s4);
     }
-    .brand-logo { width: 200px; height: 70px; }
-    .nav-links  { width: 100%; flex-wrap: wrap; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .summary-grid, .form-row { grid-template-columns: 1fr; }
     .timeline  { grid-template-columns: 1fr; }
@@ -2247,21 +2245,39 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     
     .navbar {
         flex-wrap: wrap;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--s2);
         padding: var(--s3) var(--s4);
         margin: var(--s3) 0 var(--s5);
     }
     
     .nav-brand {
-        flex: 1 1 auto;
+        flex: 1 1 0%;
+        min-width: 0;
+        gap: var(--s2);
     }
     
     .brand-logo {
-        width: 48px;
+        width: 96px;
         height: 48px;
     }
     
     .brand-copy {
-        display: none;
+        display: grid;
+        min-width: 0;
+    }
+
+    .brand-copy strong {
+        font-size: 0.82rem;
+    }
+
+    .brand-copy small {
+        font-size: 0.7rem;
+    }
+
+    .mobile-menu-toggle {
+        flex: 0 0 auto;
     }
     
     .nav-links {
@@ -7114,11 +7130,25 @@ select.form-control {
     padding: var(--s4) var(--s5);
     margin-bottom: var(--s4);
 }
+.admin-selected-header > div:first-child {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: var(--s3);
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.admin-selected-header h3 {
+    margin: 0;
+    flex: 0 0 auto;
+}
 .selected-candidate-meta {
     display: flex;
     align-items: center;
     gap: var(--s2);
-    margin-top: 4px;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 0;
     flex-wrap: wrap;
 }
 .meta-badge {
@@ -7131,6 +7161,16 @@ select.form-control {
 }
 .meta-divider {
     color: var(--text-light);
+}
+
+@media (max-width: 767px) {
+    .admin-selected-header > div:first-child {
+        flex-wrap: wrap;
+    }
+
+    .selected-candidate-meta {
+        flex-basis: 100%;
+    }
 }
 
 /* --- Document Cards --- */
@@ -7163,6 +7203,28 @@ select.form-control {
     grid-template-columns: 1fr;
     gap: var(--s2);
 }
+.review-note-field:not([hidden]) {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: var(--s2);
+    width: 100%;
+    padding: var(--s3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg-white);
+    box-sizing: border-box;
+}
+.review-note-field label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text);
+}
+.review-note-field label span,
+.review-note-help {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 400;
+}
 .review-action {
     padding: 10px 12px;
     font-size: var(--text-sm);
@@ -7179,8 +7241,13 @@ select.form-control {
     outline: none;
 }
 .review-note {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    box-sizing: border-box;
     padding: 10px 12px;
     font-size: var(--text-sm);
+    line-height: 1.55;
     border-radius: var(--r-md);
     border: 1px solid var(--border);
     resize: vertical;
@@ -7330,15 +7397,38 @@ select.form-control {
    UPLOAD PAGE OVERLAP FIXES — prevent long labels and status rows from overlapping
    -------------------------------------------------------------------------- */
 
-/* Force long document labels to wrap and truncate gracefully */
+/* Keep long document labels fully visible while allowing them to wrap */
 .doc-label {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--s2);
+    flex: 1 1 100%;
+    min-width: 0;
     word-break: break-word;
     hyphens: auto;
     line-height: 1.35;
+}
+.doc-label-number {
+    white-space: nowrap;
+}
+.doc-label-content {
+    min-width: 0;
+}
+.doc-label-subitems {
+    display: grid;
+    gap: var(--s1);
+    list-style: none;
+    margin: var(--s2) 0 0;
+    padding: 0;
+}
+.doc-label-subitems li {
+    position: relative;
+    padding-left: 1.1em;
+}
+.doc-label-subitems li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
 }
 
 /* Status row: prevent overflow by allowing wrap */

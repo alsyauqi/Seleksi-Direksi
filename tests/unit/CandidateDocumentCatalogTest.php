@@ -11,64 +11,77 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
     public function testRequiredDocumentsHaveTwoMegabyteMaximum(): void
     {
         $documents = CandidateDocumentCatalog::all();
-        $this->assertCount(16, $documents);
+        $this->assertCount(15, $documents);
         foreach ($documents as $document) {
             $this->assertSame(2, $document['max_size_mb']);
         }
     }
 
-    public function testPhotoOnlyAllowsImageFileTypes(): void
+    public function testOnlyPhotoAllowsJpgAndAllOtherDocumentsAllowPdf(): void
     {
         $documents = CandidateDocumentCatalog::all();
 
-        $this->assertSame(['jpg', 'jpeg', 'png'], $documents[3]['extensions']);
-        $this->assertSame('Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah', $documents[3]['name']);
+        $this->assertSame(['jpg'], $documents[3]['extensions']);
+        $this->assertSame('Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;', $documents[3]['display_name']);
+        foreach ($documents as $key => $document) {
+            if ($key !== 3) {
+                $this->assertSame(['pdf'], $document['extensions'] ?? ['pdf']);
+            }
+        }
     }
 
     public function testDownloadableFormFilesAreConfigured(): void
     {
         $documents = CandidateDocumentCatalog::all();
 
-        $this->assertSame('S Bersedia CTLN bagi PNS.pdf', $documents[7]['file']);
         $this->assertNull($documents[8]['file']);
         $this->assertNull($documents[9]['file']);
-        $this->assertSame('S Pernyatan Bersedia Penuh Waktu.pdf', $documents[10]['file']);
-        $this->assertSame('S Pernyataan Tidak ada keterikatan Media Massa.pdf', $documents[11]['file']);
-        $this->assertSame('S Pernyataan Tidak Menjadi Parpol.pdf', $documents[12]['file']);
-        $this->assertNull($documents[13]['file']);
+        $this->assertSame('Surat Pernyataan Bersedia Bekerja Penuh Waktu.docx', $documents[10]['file']);
+        $this->assertSame('SURAT PERNYATAAN  TIDAK MENJADI ANGGOTA PARTAI POLITIK DAN_ATAU ORGANISASI YANG BERNAUNG DI BAWAH PARTAI POLITIK.docx', $documents[12]['file']);
+        $this->assertSame('Surat Pernyataan Tidak Ada Keterikatan Media Massa.docx', $documents[11]['file']);
+        $this->assertSame('PAKTA INTEGRITAS.docx', $documents[13]['file']);
         $this->assertNull($documents[14]['file']);
         $this->assertSame('Daftar Riwayat Hidup.pdf', $documents[15]['file']);
+        $this->assertNull($documents[16]['file']);
+
+        foreach ([$documents[10]['file'], $documents[12]['file'], $documents[11]['file'], $documents[13]['file']] as $file) {
+            $this->assertFileExists(FCPATH . $file);
+        }
     }
 
     public function testCandidateDocumentCatalogFollowsRequestedNumberedOrder(): void
     {
         $documents = CandidateDocumentCatalog::all();
         $names = array_map(
-            static fn (array $document): string => $document['name'],
+            static fn (array $document): string => $document['display_name'] ?? $document['name'],
             $documents
         );
 
         $this->assertSame([
-            'Kartu Tanda Penduduk (KTP)',
-            'Nomor Pokok Wajib Pajak (NPWP)',
-            'Kartu Keluarga',
-            'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah',
-            'Ijazah asli pendidikan terakhir',
-            'Surat Keterangan Sehat Jasmani, Rohani; dan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B',
-            'Surat Keterangan Catatan Kepolisian tingkat Polda yang masih berlaku',
-            'Surat pernyataan bersedia cuti di luar tanggungan negara atau mengundurkan diri sebagai PNS apabila terpilih sebagai Dewan Direksi LPP RRI periode 2026-2031',
-            'SK Pangkat Terakhir',
-            'SK Jabatan Terakhir',
-            'Surat Pernyataan Bersedia Bekerja Penuh Waktu',
-            'Surat Pernyataan Tidak ada keterikatan Media Massa',
-            'Surat Pernyataan Tidak Menjadi Anggota Partai Politik',
-            'Pakta Integritas',
-            'Surat Pernyataan Bersedia Mengundurkan Diri jika Dokumen Tidak Benar',
-            'Form Daftar Riwayat Hidup',
+            'Kartu Tanda Penduduk (KTP) dengan format PDF;',
+            'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF;',
+            'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;',
+            'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF;',
+            'Daftar Riwayat Hidup (DRH) dengan format PDF;',
+            'Surat Keterangan Kesehatan (digabung menjadi 1 file dengan format PDF) yang terdiri atas:',
+            'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;',
+            'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
+            'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
+            'Surat pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
+            'Surat Pertanyaan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri dari pada saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+            'Surat Pernyataan tidak terkait langsung ataupun tidak langsung dengan kepemilikan dan kepengurusan media massa lainnya yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+            'Pakta Integritas yang menyatakan kesetiaan pada Pancasila dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 serta memiliki integritas dan dedikasi untuk mempertahankan persatuan dan kesatuan bangsa, jika terpilih sebagai Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
+            'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp.10.000;',
+            'Surat izin atasan langsung bagi pelamar ASN.',
         ], array_values($names));
+        $this->assertSame([
+            'Surat Keterangan Sehat Jasmani;',
+            'Surat Keterangan Sehat Rohani; dan',
+            'Surat Keterangan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B;',
+        ], $documents[5]['sub_items']);
     }
 
-    public function testSkPangkatAndSkJabatanAreOnlyForPnsDirectors(): void
+    public function testPositionSpecificDocumentsAreOnlyForFinanceAndHrDirectors(): void
     {
         $pnsPositions = ['Direktur Sumber Daya Manusia dan Umum', 'Direktur Keuangan'];
         $nonPnsPositions = [
@@ -80,16 +93,18 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
 
         foreach ($pnsPositions as $position) {
             $docs = CandidateDocumentCatalog::forPosition($position);
-            $this->assertCount(16, $docs, "Position '{$position}' should have 16 documents");
+            $this->assertCount(15, $docs, "Position '{$position}' should have 15 documents");
             $this->assertArrayHasKey(8, $docs, "SK Pangkat Terakhir (key 8) should be present for '{$position}'");
             $this->assertArrayHasKey(9, $docs, "SK Jabatan Terakhir (key 9) should be present for '{$position}'");
+            $this->assertArrayHasKey(16, $docs, "Surat izin atasan langsung for ASN applicants should be present for '{$position}'");
         }
 
         foreach ($nonPnsPositions as $position) {
             $docs = CandidateDocumentCatalog::forPosition($position);
-            $this->assertCount(14, $docs, "Position '{$position}' should have 14 documents");
+            $this->assertCount(12, $docs, "Position '{$position}' should have 12 documents");
             $this->assertArrayNotHasKey(8, $docs, "SK Pangkat Terakhir should not be present for '{$position}'");
             $this->assertArrayNotHasKey(9, $docs, "SK Jabatan Terakhir should not be present for '{$position}'");
+            $this->assertArrayNotHasKey(16, $docs, "Surat izin atasan langsung for ASN applicants should not be present for '{$position}'");
         }
     }
 

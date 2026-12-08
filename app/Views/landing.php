@@ -24,7 +24,7 @@
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
-                <strong>23 Desember 2026</strong>
+                <strong>28 Desember 2026</strong>
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>

@@ -134,7 +134,7 @@ class Admin extends BaseController
 
         if (! isset($catalog[$documentKey]) || ! in_array($action, ['approved', 'revision'], true)
             || ($action === 'revision' && $note === '')) {
-            session()->setFlashdata('error', 'Keputusan review tidak valid. Dokumen Tidak Memenuhi Syarat wajib disertai alasan.');
+            session()->setFlashdata('error', 'Keputusan review tidak valid. Dokumen berstatus Tidak lengkap wajib disertai catatan.');
             return redirect()->to($returnUrl);
         }
 
@@ -166,8 +166,8 @@ class Admin extends BaseController
         }
 
         session()->setFlashdata('success', $action === 'approved'
-            ? 'Dokumen ditandai Memenuhi Syarat dan notifikasi telah dikirim kepada kandidat.'
-            : 'Dokumen ditandai Tidak Memenuhi Syarat dan catatan telah dikirim kepada kandidat.');
+            ? 'Status dokumen diubah menjadi Berkas telah dilengkapi dan notifikasi telah dikirim kepada kandidat.'
+            : 'Status dokumen diubah menjadi Tidak lengkap dan catatan telah dikirim kepada kandidat.');
         return redirect()->to($returnUrl);
     }
 
@@ -231,15 +231,15 @@ class Admin extends BaseController
             $email->setTo($recipientEmail);
 
             if ($action === 'approved') {
-                $email->setSubject('Status dokumen seleksi: Memenuhi Syarat');
+                $email->setSubject('Status dokumen seleksi: Berkas telah dilengkapi');
                 $message = "Yth. " . $candidate['fullname'] . ",\n\n"
-                    . "Dokumen \"" . $documentName . "\" telah diverifikasi admin dan berstatus Memenuhi Syarat.\n\n"
+                    . "Dokumen \"" . $documentName . "\" telah diverifikasi admin dan berstatus Berkas telah dilengkapi.\n\n"
                     . "Silakan pantau status dokumen lainnya melalui dashboard kandidat.\n\n"
                     . "Salam hangat,\nPanitia Seleksi LPP RRI";
             } else {
-                $email->setSubject('Status dokumen seleksi: Tidak Memenuhi Syarat');
+                $email->setSubject('Status dokumen seleksi: Tidak lengkap');
                 $message = "Yth. " . $candidate['fullname'] . ",\n\n"
-                    . "Dokumen \"" . $documentName . "\" berstatus Tidak Memenuhi Syarat setelah diverifikasi admin dan perlu diperbaiki.\n\n"
+                    . "Dokumen \"" . $documentName . "\" berstatus Tidak lengkap setelah diverifikasi admin dan perlu dilengkapi.\n\n"
                     . "Catatan admin: " . $note . "\n\n"
                     . "Silakan masuk ke dashboard kandidat dan unggah kembali dokumen tersebut.\n\n"
                     . "Salam hangat,\nPanitia Seleksi LPP RRI";
