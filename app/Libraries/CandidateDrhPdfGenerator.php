@@ -19,6 +19,9 @@ class CandidateDrhPdfGenerator
     private const MARGIN_RIGHT = 18.0;
     private const VALUE_X = 92.0;
     private const ROW_H = 7.6;
+    private const CELL_HEIGHT_RATIO = 1.15;
+    // Raises top-aligned MultiCell text to match the normal single-line field baseline.
+    private const MULTILINE_TEXT_RISE = 1.03;
     private const TABLE_ROW_H = 7.2;
     private const TABLE_HEADER_H = 8.0;
 
@@ -51,7 +54,7 @@ class CandidateDrhPdfGenerator
         $pdf->setPrintFooter(false);
         $pdf->SetMargins(0, 0, 0);
         $pdf->SetAutoPageBreak(false, 0);
-        $pdf->setCellHeightRatio(1.15);
+        $pdf->setCellHeightRatio(self::CELL_HEIGHT_RATIO);
         $pdf->SetTextColor(0, 0, 0);
         $pdf->SetDrawColor(0, 0, 0);
         $pdf->SetLineWidth(0.2);
@@ -64,7 +67,7 @@ class CandidateDrhPdfGenerator
             $this->fieldSlots = [];
             $this->tableSlots = [];
             $pdf->AddPage();
-            $this->drawPageLayout($pdf, $pageNumber, $photoPath);
+            $this->drawPageLayout($pdf, $pageNumber, $photoPath, $drhData);
             if ($pageNumber === 1) {
                 $this->fillPersonalPage($pdf, $drhData);
             } elseif ($pageNumber === 2) {
@@ -84,8 +87,12 @@ class CandidateDrhPdfGenerator
         }
     }
 
-    private function drawPageLayout(TCPDF $pdf, int $pageNumber, ?string $photoPath = null): void
-    {
+    private function drawPageLayout(
+        TCPDF $pdf,
+        int $pageNumber,
+        ?string $photoPath = null,
+        array $drhData = []
+    ): void {
         if ($pageNumber === 1) {
             $this->writePlain($pdf, self::MARGIN_LEFT, 14, 'LAMPIRAN 2', 125, $this->arialFont, 'B', self::SZ_LAMPIRAN);
             $this->writePlain($pdf, self::MARGIN_LEFT, 24, 'DAFTAR RIWAYAT HIDUP', 125, $this->calibriFont, 'B', self::SZ_TITLE);
@@ -94,6 +101,7 @@ class CandidateDrhPdfGenerator
             // $pdf->Line(self::MARGIN_LEFT, 76.0, $this->right(), 76.0);
 
             $y = $this->drawSectionTitle($pdf, 80.0, 'A.', 'DATA PRIBADI PELAMAR');
+            $personal = is_array($drhData['personal'] ?? null) ? $drhData['personal'] : [];
 
             $fields = [
                 ['full_name', '1.', 'Nama Lengkap', 1, false],
@@ -105,12 +113,12 @@ class CandidateDrhPdfGenerator
                 ['marital_status', '7.', 'Status Perkawinan', 1, false],
                 ['position', '8.', 'Jabatan', 1, false],
                 ['organization', '9.', 'Organisasi', 1, false],
-                ['home_address', '10.', 'Alamat Rumah', 2, false],
+                ['home_address', '10.', 'Alamat Rumah', $this->requiredAddressLines($pdf, (string) ($personal['home_address'] ?? '')), false],
                 ['home_phone', '', 'Nomor Telepon', 1, true],
                 ['mobile_phone', '', 'Nomor HP', 1, true],
                 ['home_fax', '', 'Nomor Fax', 1, true],
                 ['personal_email', '', 'E-mail', 1, true],
-                ['office_address', '11.', 'Alamat Kantor', 2, false],
+                ['office_address', '11.', 'Alamat Kantor', $this->requiredAddressLines($pdf, (string) ($personal['office_address'] ?? '')), false],
                 ['office_phone', '', 'Nomor Telepon', 1, true],
                 ['office_fax', '', 'Nomor Fax', 1, true],
                 ['office_email', '', 'E-mail', 1, true],
@@ -270,6 +278,18 @@ class CandidateDrhPdfGenerator
         ];
 
         return $y + (self::ROW_H * $lines);
+    }
+
+    protected function requiredAddressLines(TCPDF $pdf, string $address): int
+    {
+        $address = trim($address);
+        if ($address === '') {
+            return 2;
+        }
+
+        $pdf->SetFont($this->calibriFont, '', self::SZ_DATA);
+
+        return max(2, $pdf->getNumLines($address, $this->right() - self::VALUE_X - 1.6));
     }
 
     /**
@@ -530,25 +550,31 @@ class CandidateDrhPdfGenerator
 
         if ($wrap && $slot['lines'] > 1) {
             $pdf->SetFont($this->calibriFont, '', self::SZ_DATA);
-            $pdf->SetXY($slot['x'], $slot['y']);
-            $pdf->MultiCell(
-                $slot['w'],
-                self::ROW_H - 1.4,
-                $value,
-                0,
-                'L',
-                false,
-                1,
-                $slot['x'],
-                $slot['y'],
-                true,
-                0,
-                false,
-                true,
-                (self::ROW_H * $slot['lines']) - 1,
-                'T',
-                false
-            );
+            $textY = $slot['y'] - self::MULTILINE_TEXT_RISE;
+            $pdf->SetXY($slot['x'], $textY);
+            $pdf->setCellHeightRatio((self::ROW_H * 72 / 25.4) / self::SZ_DATA);
+            try {
+                $pdf->MultiCell(
+                    $slot['w'],
+                    self::ROW_H,
+                    $value,
+                    0,
+                    'L',
+                    false,
+                    1,
+                    $slot['x'],
+                    $textY,
+                    true,
+                    0,
+                    false,
+                    true,
+                    self::ROW_H * $slot['lines'],
+                    'T',
+                    false
+                );
+            } finally {
+                $pdf->setCellHeightRatio(self::CELL_HEIGHT_RATIO);
+            }
             return;
         }
 

@@ -90,6 +90,7 @@ class Admin extends BaseController
             if ($profile) {
                 $decodedProfile = json_decode($profile['drh_data'], true);
                 $drhData = is_array($decodedProfile) ? $decodedProfile : [];
+                $drhData = $this->formatDrhBirthCityCodes($drhData, $this->birthPlaceRegions());
             }
         }
 
@@ -106,6 +107,49 @@ class Admin extends BaseController
                 'pending' => $totalPending,
             ],
         ]);
+    }
+
+    protected function formatDrhBirthCityCodes(array $drhData, array $regions): array
+    {
+        foreach (['personal', 'spouse'] as $sectionKey) {
+            $section = $drhData[$sectionKey] ?? null;
+            if (! is_array($section) || ! is_scalar($section['birth_city'] ?? null)) {
+                continue;
+            }
+
+            $provinceName = (string) ($section['birth_province'] ?? '');
+            $cityCode = (string) $section['birth_city'];
+            foreach ($regions['provinces'] ?? [] as $province) {
+                if (($province['name'] ?? null) !== $provinceName) {
+                    continue;
+                }
+
+                foreach ($province['cities'] ?? [] as $city) {
+                    if (($city['code'] ?? null) === $cityCode) {
+                        $drhData[$sectionKey]['birth_city'] = $city['name'];
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        return $drhData;
+    }
+
+    protected function birthPlaceRegions(): array
+    {
+        $path = FCPATH . 'data' . DIRECTORY_SEPARATOR . 'indonesia-regions.json';
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            throw new \RuntimeException('Unable to read Indonesian province and city data.');
+        }
+
+        $regions = json_decode($contents, true);
+        if (! is_array($regions) || count($regions['provinces'] ?? []) !== 38) {
+            throw new \RuntimeException('Indonesian province and city data is invalid.');
+        }
+
+        return $regions;
     }
 
     public function reviewDocument()

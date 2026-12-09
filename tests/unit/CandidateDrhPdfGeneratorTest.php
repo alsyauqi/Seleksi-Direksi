@@ -8,6 +8,64 @@ use CodeIgniter\Test\CIUnitTestCase;
  */
 final class CandidateDrhPdfGeneratorTest extends CIUnitTestCase
 {
+    public function testAddressTextUsesTheSameVerticalSpacingAsRuledLines(): void
+    {
+        $testOutputPath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'test_drh_address_spacing.pdf';
+        $address = 'Jl. Cipinang Gg. Al-Muhtadin RT 014/004, Kel. Ciracas, Kec. Ciracas, Kota Jakarta Timur, Provinsi DKI Jakarta';
+        $expectedSpacing = 7.6 * 72 / 25.4;
+
+        try {
+            (new CandidateDrhPdfGenerator())->generate([
+                'personal' => [
+                    'organization' => 'Organisasi',
+                    'home_address' => $address,
+                    'office_address' => $address,
+                ],
+            ], $testOutputPath);
+
+            $pdfContent = file_get_contents($testOutputPath);
+            $textPositions = $this->extractPdfTextPositions($pdfContent);
+            $addressLineYs = array_column(array_filter(
+                $textPositions,
+                static fn (array $position): bool => str_starts_with($position['text'], 'Jl.')
+                    || str_starts_with($position['text'], 'Ciracas,')
+                    || str_starts_with($position['text'], 'DKI Jakarta')
+            ), 'y');
+
+            $this->assertCount(6, $addressLineYs);
+            foreach ([0, 3] as $firstLineIndex) {
+                for ($line = 0; $line < 2; $line++) {
+                    $this->assertEqualsWithDelta(
+                        $expectedSpacing,
+                        $addressLineYs[$firstLineIndex + $line] - $addressLineYs[$firstLineIndex + $line + 1],
+                        0.2
+                    );
+                }
+            }
+
+            $organizationPosition = array_values(array_filter(
+                $textPositions,
+                static fn (array $position): bool => $position['text'] === 'Organisasi'
+            ))[0]['y'];
+            $ruleYs = $this->extractFieldRuleYs($pdfContent);
+            $organizationRuleY = $this->nearestRuleBelow($organizationPosition, $ruleYs);
+            $regularTextGap = $organizationPosition - $organizationRuleY;
+
+            foreach ($addressLineYs as $addressLineY) {
+                $addressRuleY = $this->nearestRuleBelow($addressLineY, $ruleYs);
+                $this->assertEqualsWithDelta(
+                    $regularTextGap,
+                    $addressLineY - $addressRuleY,
+                    0.3
+                );
+            }
+        } finally {
+            if (is_file($testOutputPath)) {
+                unlink($testOutputPath);
+            }
+        }
+    }
+
     public function testGenerateCreatesValidPdfUsingArialFont(): void
     {
         $generator = new CandidateDrhPdfGenerator();
@@ -226,5 +284,75 @@ final class CandidateDrhPdfGeneratorTest extends CIUnitTestCase
         }
 
         return implode("\n", $chunks);
+    }
+
+    /**
+     * @return list<array{text: string, y: float}>
+     */
+    private function extractPdfTextPositions(string $pdfContent): array
+    {
+        $positions = [];
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdfContent, $streams);
+        foreach ($streams[1] as $stream) {
+            $decoded = @gzuncompress($stream);
+            if ($decoded === false) {
+                continue;
+            }
+
+            $decoded = str_replace("\0", '', $decoded);
+            preg_match_all(
+                '/BT\s+[\d.]+\s+([\d.]+)\s+Td\s+\[\((.*?)\)\]\s+TJ\s+ET/s',
+                $decoded,
+                $textLines,
+                PREG_SET_ORDER
+            );
+            foreach ($textLines as $textLine) {
+                $positions[] = ['text' => $textLine[2], 'y' => (float) $textLine[1]];
+            }
+        }
+
+        return $positions;
+    }
+
+    /**
+     * @return list<float>
+     */
+    private function extractFieldRuleYs(string $pdfContent): array
+    {
+        $ruleYs = [];
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdfContent, $streams);
+        foreach ($streams[1] as $stream) {
+            $decoded = @gzuncompress($stream);
+            if ($decoded === false) {
+                continue;
+            }
+
+            $decoded = str_replace("\0", '', $decoded);
+            preg_match_all(
+                '/([\d.]+)\s+([\d.]+)\s+m\s+([\d.]+)\s+([\d.]+)\s+l/',
+                $decoded,
+                $lines,
+                PREG_SET_ORDER
+            );
+            foreach ($lines as $line) {
+                if (abs(((float) $line[3] - (float) $line[1]) - (100 * 72 / 25.4)) < 0.01
+                    && abs((float) $line[2] - (float) $line[4]) < 0.01) {
+                    $ruleYs[] = (float) $line[2];
+                }
+            }
+        }
+
+        return $ruleYs;
+    }
+
+    /**
+     * @param list<float> $ruleYs
+     */
+    private function nearestRuleBelow(float $textY, array $ruleYs): float
+    {
+        $rulesBelow = array_filter($ruleYs, static fn (float $ruleY): bool => $ruleY < $textY);
+        rsort($rulesBelow, SORT_NUMERIC);
+
+        return $rulesBelow[0];
     }
 }
