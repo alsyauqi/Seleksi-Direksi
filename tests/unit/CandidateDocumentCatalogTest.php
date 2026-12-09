@@ -40,11 +40,11 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
         $this->assertSame('SURAT PERNYATAAN  TIDAK MENJADI ANGGOTA PARTAI POLITIK DAN_ATAU ORGANISASI YANG BERNAUNG DI BAWAH PARTAI POLITIK.docx', $documents[12]['file']);
         $this->assertSame('Surat Pernyataan Tidak Ada Keterikatan Media Massa.docx', $documents[11]['file']);
         $this->assertSame('PAKTA INTEGRITAS.docx', $documents[13]['file']);
-        $this->assertNull($documents[14]['file']);
+        $this->assertSame('Surat Pernyataan Keabsahan Dokumen.docx', $documents[14]['file']);
         $this->assertSame('Daftar Riwayat Hidup.pdf', $documents[15]['file']);
         $this->assertNull($documents[16]['file']);
 
-        foreach ([$documents[10]['file'], $documents[12]['file'], $documents[11]['file'], $documents[13]['file']] as $file) {
+        foreach ([$documents[10]['file'], $documents[12]['file'], $documents[11]['file'], $documents[13]['file'], $documents[14]['file']] as $file) {
             $this->assertFileExists(FCPATH . $file);
         }
     }
