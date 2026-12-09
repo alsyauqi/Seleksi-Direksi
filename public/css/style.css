@@ -493,6 +493,16 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     font-size: var(--text-sm);
     color: var(--text);
 }
+.link-list .announcement-download-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    flex-wrap: wrap;
+}
+.announcement-download-item > span { flex: 1 1 240px; }
+.link-list a.announcement-download { color: #fff; }
+.link-list a.announcement-download:hover { color: #fff; }
 .link-list li:last-child { border-bottom: none; padding-bottom: 0; }
 .link-list li > span {
     display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap;

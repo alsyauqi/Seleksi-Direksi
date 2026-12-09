@@ -155,8 +155,8 @@
                 <h3>IV. KETENTUAN LAIN-LAIN</h3>
                 <ol class="landing-ordered-list">
                     <li>Hanya pelamar yang memenuhi seluruh persyaratan dan lolos administrasi yang dapat mengikuti tahapan seleksi selanjutnya;</li>
-                    <li>Seluruh proses seleksi Calon Dewan Direksi LPP RRI Tahun 2026–2031 <strong>TIDAK DIKENAKAN BIAYA ATAUPUN PUNGUTAN</strong> dalam bentuk apapun;</li>
-                    <li>Informasi dan perkembangan seleksi diumumkan melalui laman <a href="https://seleksidireksi.rri.go.id" target="_blank" rel="noopener noreferrer">seleksidireksi.rri.go.id</a> dan/atau email resmi Sekretariat Panitia Seleksi. Pelamar wajib memantau informasi tersebut secara berkala;</li>
+                    <li>Pengumuman Hasil Seleksi Administrasi Dan Jadwal Seleksi Tes Penulisan Makalah Calon Anggota Dewan Direksi LPP RRI Tahun 2026-2031 <strong>TIDAK DIKENAKAN BIAYA ATAUPUN PUNGUTAN</strong> dalam bentuk apapun;</li>
+                    <li>Informasi dan perkembangan seleksi diumumkan melalui laman <a href="https://seleksidireksi.rri.go.id" target="_blank" rel="noopener noreferrer">seleksidireksi.rri.go.id</a> dan atau email resmi Sekretariat Panitia Seleksi. Pelamar wajib memantau informasi tersebut secara berkala;</li>
                     <li>Kelalaian tidak mengikuti perkembangan informasi seleksi menjadi tanggung jawab pelamar;</li>
                     <li>Seluruh biaya transportasi, akomodasi, administrasi, dan kebutuhan pribadi selama proses seleksi menjadi tanggung jawab masing-masing pelamar;</li>
                     <li>Panitia Seleksi berhak menggugurkan pelamar apabila ditemukan ketidakbenaran atau ketidaksesuaian data dan dokumen yang disampaikan;</li>
@@ -172,17 +172,15 @@
     <article class="info-card" id="pengumuman">
         <h3>Pengumuman Terbaru</h3>
         <ul class="link-list">
-            <li>
-                <a
-                 >
-                    Unduh Pengumuman Seleksi Calon Anggota Dewan Direksi LPP RRI Tahun 2026-2031 (PDF)
+            <li class="announcement-download-item">
+                <span>Pengumuman Seleksi Calon Anggota Dewan Direksi LPP RRI Tahun 2026-2031</span>
+                <a href="<?= base_url(rawurlencode('Pengumuman Seleksi Direksi.pdf')) ?>" class="btn btn-primary announcement-download" download aria-label="Unduh pengumuman seleksi Dewan Direksi LPP RRI tahun 2026-2031 dalam format PDF">
+                    Unduh PDF
                 </a>
             </li>
-            <li><span>Pengumuman Hasil Seleksi Administrasi dan Jadwal Seleksi Tes Penulisan Makalah Calon Dewan Direksi <small>Belum tersedia</small></span></li>
-
-<li><span>Pengumuman Hasil Seleksi Tes Penulisan Makalah dan Jadwal Seleksi Tes Asesmen Psikologi serta Penerimaan Masukan Rekam Jejak <small>Belum tersedia</small></span></li>
-
-<li><span>Pengumuman Pemanggilan Seleksi Wawancara Calon Dewan Direksi LPP RRI <small>Belum tersedia</small></span></li>
+            <li><span>Pengumuman Hasil Seleksi Administrasi Dan Jadwal Seleksi Tes Penulisan Makalah <small>Belum tersedia</small></span></li>
+            <li><span>Pengumuman Hasil Seleksi Tes Penulisan Makalah Dan Jadwal Seleksi Tes Asesmen Psikologis serta Penerimaan Rekam Jejak<small>Belum tersedia</small></span></li>
+            <li><span>Pengumuman Pemanggilan Seleksi Wawancara Calon Anggota Dewan Direksi LPP RRI Tahun 2026-2031 <small>Belum tersedia</small></span></li>
         </ul>
         <p class="info-card-note">Periksa halaman ini secara berkala untuk pengumuman dan perubahan jadwal.</p>
     </article>
