@@ -1,11 +1,8 @@
 Candidate Document Catalog
  [x] Required documents have two megabyte maximum
- [x] Photo only allows image file types
- [x] Downloadable form files are configured
- [x] Candidate document catalog follows requested numbered order
- [x] Sk pangkat and sk jabatan are only for pns directors
+ [ ] Only photo allows jpg and all other documents allow pdf
+ [ ] Downloadable form files are configured
+ [ ] Candidate document catalog follows requested numbered order
+ [x] Position specific documents are only for finance and hr directors
  [x] Drh document key constant
-
-Candidate Registration Pdf Generator
- [x] Generate creates single page pdf
 

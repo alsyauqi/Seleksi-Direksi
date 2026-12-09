@@ -10,7 +10,7 @@
             Masa pendaftaran dimulai pada
         </p>
          <p class="hero-date">
-            <strong>09 Desember s.d. 28 Desember 2026</strong>
+            <strong>09 Desember s.d. 23 Desember 2026</strong>
         </p>
         <div class="hero-actions">
             <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
@@ -24,7 +24,7 @@
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
-                <strong>28 Desember 2026</strong>
+                <strong>23 Desember 2026</strong>
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
@@ -65,11 +65,11 @@
                     <img src="<?= base_url('Logo_RRI.png') ?>" alt="Logo Radio Republik Indonesia" class="landing-doc-logo">
                     <p><strong>PENGUMUMAN</strong></p>
                     <p><strong>PANITIA SELEKSI CALON ANGGOTA DEWAN DIREKSI LPP RRI PERIODE 2026-2031</strong></p>
-                    <p><strong>NOMOR : 01/PANSEL.DIREKSI-RRI/12/2026</strong></p>
+                    <p><strong>NOMOR : 01/PANSEL.RRI/12/2026</strong></p>
                     <p><strong>TENTANG</strong></p>
                     <p><strong>SELEKSI CALON ANGGOTA DEWAN DIREKSI<br>LEMBAGA PENYIARAN PUBLIK RADIO REPUBLIK INDONESIA TAHUN 2026-2031</strong></p>
                 </div>
-                <p>Dalam rangka pengisian jabatan Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia, Dewan Pengawas LPP Radio Republik Indonesia membuka Seleksi Calon Anggota Dewan Direksi guna memperoleh calon pimpinan yang kompeten, berintegritas, profesional, dan memiliki kapabilitas dalam mengembangkan serta memajukan LPP Radio Republik Indonesia.</p>
+                <p>Dalam rangka pengisian jabatan Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia (LPP RRI), Dewan Pengawas LPP RRI membuka Seleksi Calon Anggota Dewan Direksi yang kompeten, berintegritas, profesional, dan memiliki kapabilitas dalam mengembangkan serta memajukan LPP RRI.</p>
                 <p>Dewan Pengawas LPP RRI membuka kesempatan bagi putra - putri terbaik Indonesia untuk mengisi Jabatan Anggota Dewan Direksi LPP RRI Periode 2026-2031, untuk posisi:</p>
                 <ol class="landing-ordered-list">
                     <li>Direktur Utama (DIRUT);</li>
@@ -88,7 +88,7 @@
                     <li>Setia kepada Pancasila dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945;</li>
                     <li>Sehat jasmani dan rohani;</li>
                     <li>Berwibawa, jujur, adil, dan berkelakuan tidak tercela;</li>
-                    <li>Berpendidikan Sarjana (S1) atau Diploma IV;</li>
+                    <li>Berpendidikan Sarjana (S1);</li>
                     <li>Mempunyai integritas dan dedikasi yang tinggi untuk mempertahankan persatuan dan kesatuan bangsa dan negara; dan/atau keahlian, serta pengalaman dalam bidang Penyiaran publik, kecuali bidang tugas tertentu dalam pengelolaan Penyiaran;</li>
                     <li>Tidak terkait langsung ataupun tidak langsung dengan kepemilikan dan kepengurusan media massa lainnya;</li>
                     <li>Tidak memiliki jabatan lain; dan</li>
@@ -109,7 +109,7 @@
                             <li>Memiliki pangkat/golongan minimal Pembina Tk. I-IV/b atau Jabatan Pimpinan Tinggi Pratama;</li>
                             <li>Memiliki Kompetensi Teknis, Kompetensi Manajerial, dan Kompetensi Sosial Kultural sesuai standar kompetensi Jabatan yang ditetapkan;</li>
                             <li>Memiliki pengalaman Jabatan dalam bidang tugas yang terkait dengan Jabatan yang akan diduduki secara kumulatif paling kurang selama 5 (lima) tahun;</li>
-                            <li>Sedang atau pernah menduduki Jabatan administrator atau JF jenjang ahli madya paling singkat 2 (dua) tahun;</li>
+                            <li>Sedang atau pernah menduduki Jabatan Administrator atau Jabatan Fungsional jenjang ahli madya paling singkat 2 (dua) tahun;</li>
                             <li>Memiliki rekam jejak jabatan, integritas, dan moralitas yang baik.</li>
                         </ol>
                     </li>
@@ -140,10 +140,10 @@
                             <li>Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;</li>
                             <li>SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;</li>
                             <li>SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;</li>
-                            <li>Surat pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;</li>
-                            <li>Surat Pertanyaan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri dari pada saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;</li>
-                            <li>Surat Pernyataan tidak terkait langsung ataupun tidak langsung dengan kepemilikan dan kepengurusan media massa lainnya yang ditandatangani yang bersangkutan di atas materai Rp10.000;</li>
-                            <li>Pakta Integritas yang menyatakan kesetiaan pada Pancasila dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 serta memiliki integritas dan dedikasi untuk mempertahankan persatuan dan kesatuan bangsa, jika terpilih sebagai Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;</li>
+                            <li>Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;</li>
+                            <li>Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;</li>
+                            <li>Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000;
+                            <li>Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa,yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;
                             <li>Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000;</li>
                             <li>Surat izin atasan langsung bagi pelamar ASN.</li>
                         </ol>
@@ -154,12 +154,13 @@
             <div class="landing-tab-panel" id="landing-tab-ketentuan-lain-lain" role="tabpanel" aria-labelledby="tab-btn-ketentuan-lain-lain" data-landing-panel="ketentuan-lain-lain" hidden>
                 <h3>IV. KETENTUAN LAIN-LAIN</h3>
                 <ol class="landing-ordered-list">
-                    <li>Hanya pelamar yang memenuhi seluruh persyaratan administrasi yang dapat mengikuti tahapan seleksi selanjutnya;</li>
-                    <li>Seluruh proses seleksi Calon Dewan Direksi LPP RRI Tahun 2026–2031 tidak dipungut biaya dalam bentuk apa pun;</li>
+                    <li>Hanya pelamar yang memenuhi seluruh persyaratan dan lolos administrasi yang dapat mengikuti tahapan seleksi selanjutnya;</li>
+                    <li>Seluruh proses seleksi Calon Dewan Direksi LPP RRI Tahun 2026–2031 <strong>TIDAK DIKENAKAN BIAYA ATAUPUN PUNGUTAN</strong> dalam bentuk apapun;</li>
                     <li>Informasi dan perkembangan seleksi diumumkan melalui laman <a href="https://seleksidireksi.rri.go.id" target="_blank" rel="noopener noreferrer">seleksidireksi.rri.go.id</a> dan/atau email resmi Sekretariat Panitia Seleksi. Pelamar wajib memantau informasi tersebut secara berkala;</li>
+                    <li>Kelalaian tidak mengikuti perkembangan informasi seleksi menjadi tanggung jawab pelamar;</li>
                     <li>Seluruh biaya transportasi, akomodasi, administrasi, dan kebutuhan pribadi selama proses seleksi menjadi tanggung jawab masing-masing pelamar;</li>
                     <li>Panitia Seleksi berhak menggugurkan pelamar apabila ditemukan ketidakbenaran atau ketidaksesuaian data dan dokumen yang disampaikan;</li>
-                    <li>Keputusan Panitia Seleksi Calon Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia Tahun 2026-2031 bersifat final dan mengikat serta tidak dapat diganggu gugat.</li>
+                    <li>Keputusan Panitia Seleksi Calon Dewan Direksi LPP RRI Tahun 2026-2031 bersifat final dan mengikat serta tidak dapat diganggu gugat.</li>
                 </ol>
             </div>
         </div>
@@ -172,12 +173,16 @@
         <h3>Pengumuman Terbaru</h3>
         <ul class="link-list">
             <li>
-                <a href="<?= base_url('Pengumuman Seleksi Direksi.pdf') ?>" target="_blank" rel="noopener noreferrer" download>
+                <a
+                 >
                     Unduh Pengumuman Seleksi Calon Anggota Dewan Direksi LPP RRI Tahun 2026-2031 (PDF)
                 </a>
             </li>
-            <li><span>Pemanggilan Seleksi Wawancara <small>Belum tersedia</small></span></li>
-            <li><span>Penerimaan Masukan Rekam Jejak <small>Belum tersedia</small></span></li>
+            <li><span>Pengumuman Hasil Seleksi Administrasi dan Jadwal Seleksi Tes Penulisan Makalah Calon Dewan Direksi <small>Belum tersedia</small></span></li>
+
+<li><span>Pengumuman Hasil Seleksi Tes Penulisan Makalah dan Jadwal Seleksi Tes Asesmen Psikologi serta Penerimaan Masukan Rekam Jejak <small>Belum tersedia</small></span></li>
+
+<li><span>Pengumuman Pemanggilan Seleksi Wawancara Calon Dewan Direksi LPP RRI <small>Belum tersedia</small></span></li>
         </ul>
         <p class="info-card-note">Periksa halaman ini secara berkala untuk pengumuman dan perubahan jadwal.</p>
     </article>

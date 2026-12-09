@@ -67,11 +67,11 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
             'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;',
             'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
             'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
-            'Surat pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
-            'Surat Pertanyaan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri dari pada saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
-            'Surat Pernyataan tidak terkait langsung ataupun tidak langsung dengan kepemilikan dan kepengurusan media massa lainnya yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
-            'Pakta Integritas yang menyatakan kesetiaan pada Pancasila dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 serta memiliki integritas dan dedikasi untuk mempertahankan persatuan dan kesatuan bangsa, jika terpilih sebagai Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
-            'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp.10.000;',
+            'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
+            'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+            'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+            'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
+            'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000;',
             'Surat izin atasan langsung bagi pelamar ASN.',
         ], array_values($names));
         $this->assertSame([
@@ -97,6 +97,11 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
             $this->assertArrayHasKey(8, $docs, "SK Pangkat Terakhir (key 8) should be present for '{$position}'");
             $this->assertArrayHasKey(9, $docs, "SK Jabatan Terakhir (key 9) should be present for '{$position}'");
             $this->assertArrayHasKey(16, $docs, "Surat izin atasan langsung for ASN applicants should be present for '{$position}'");
+            $this->assertSame(
+                'SURAT IZIN MENGIKUTI SELEKSI DEWAN DIREKSI.docx',
+                $docs[16]['file'],
+                "The ASN supervisor approval document should be downloadable for '{$position}'"
+            );
         }
 
         foreach ($nonPnsPositions as $position) {
