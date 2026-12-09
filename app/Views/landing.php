@@ -161,11 +161,6 @@
                     <li>Panitia Seleksi berhak menggugurkan pelamar apabila ditemukan ketidakbenaran atau ketidaksesuaian data dan dokumen yang disampaikan;</li>
                     <li>Keputusan Panitia Seleksi Calon Dewan Direksi Lembaga Penyiaran Publik Radio Republik Indonesia Tahun 2026-2031 bersifat final dan mengikat serta tidak dapat diganggu gugat.</li>
                 </ol>
-                <div class="landing-doc-signature">
-                    <p>Jakarta, 23 April 2026</p>
-                    <p>Ketua Panitia Seleksi Calon Dewan Direksi<br>Lembaga Penyiaran Publik Radio Republik Indonesia<br>Tahun 2026-2031</p>
-                    <p><strong>Drs. Soleman Yusuf, M.M.</strong></p>
-                </div>
             </div>
         </div>
     </div>
