@@ -351,14 +351,15 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     $name = 'drh[' . $sectionKey . '][' . $field['key'] . ']';
                                     $id = 'drh-' . $sectionKey . '-' . $field['key'];
                                     $fieldRequired = empty($section['optional']) && ($field['required'] ?? true);
+                                    $spouseFieldAttributes = $sectionKey === 'spouse' ? ' data-drh-spouse-field' : '';
                                     $birthCityOther = (string) ($drhData[$sectionKey]['birth_city_other'] ?? '');
                                 ?>
                                 <div class="form-group <?= $field['type'] === 'textarea' ? 'drh-field-wide' : '' ?>">
-                                    <label for="<?= esc($id) ?>"><?= esc($field['label']) ?><?= $fieldRequired ? ' <span class="required-mark" aria-hidden="true">*</span>' : '' ?></label>
+                                    <label for="<?= esc($id) ?>"><?= esc($field['label']) ?><?= $fieldRequired || $sectionKey === 'spouse' ? ' <span class="required-mark" aria-hidden="true" data-drh-required-mark>' . ($fieldRequired ? '*' : '') . '</span>' : '' ?></label>
                                     <?php if ($field['type'] === 'textarea'): ?>
-                                        <textarea id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" rows="3" <?= $fieldRequired ? 'required' : '' ?>><?= esc($value) ?></textarea>
+                                        <textarea id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" rows="3"<?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>><?= esc($value) ?></textarea>
                                     <?php elseif ($field['type'] === 'province'): ?>
-                                        <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" data-birth-province <?= $fieldRequired ? 'required' : '' ?>>
+                                        <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" data-birth-province<?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>>
                                             <option value="">Pilih provinsi</option>
                                             <?php foreach ($birthPlaceRegions['provinces'] as $province): ?>
                                                 <option value="<?= esc($province['name']) ?>" <?= $value === $province['name'] ? 'selected' : '' ?>><?= esc($province['name']) ?></option>
@@ -368,6 +369,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                         <div class="birth-place-group" data-birth-place-group>
                                             <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control"
                                                 data-birth-city data-selected-city="<?= esc($value) ?>"
+                                                <?= $spouseFieldAttributes ?>
                                                 <?= $fieldRequired ? 'required' : '' ?> disabled>
                                                 <option value="">Pilih provinsi terlebih dahulu</option>
                                             </select>
@@ -380,7 +382,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                             </div>
                                         </div>
                                     <?php elseif ($field['type'] === 'select'): ?>
-                                        <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" <?= $fieldRequired ? 'required' : '' ?>>
+                                        <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control"<?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>>
                                             <option value="">Pilih</option>
                                             <?php foreach ($field['options'] as $optionValue => $optionLabel): ?>
                                                 <?php $optionValue = is_int($optionValue) ? $optionLabel : $optionValue; ?>
@@ -388,7 +390,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                             <?php endforeach; ?>
                                         </select>
                                     <?php else: ?>
-                                        <input id="<?= esc($id) ?>" type="<?= esc($field['type']) ?>" name="<?= esc($name) ?>" class="form-control" value="<?= esc($value) ?>" <?= $field['type'] === 'date' ? 'max="' . date('Y-m-d') . '"' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'birth_date' ? 'data-drh-birth-date' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'age' ? 'data-drh-age readonly aria-live="polite" placeholder="Otomatis dihitung dari tanggal lahir"' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'position' ? 'readonly' : '' ?> <?= $fieldRequired ? 'required' : '' ?>>
+                                        <input id="<?= esc($id) ?>" type="<?= esc($field['type']) ?>" name="<?= esc($name) ?>" class="form-control" value="<?= esc($value) ?>" <?= $field['type'] === 'date' ? 'max="' . date('Y-m-d') . '"' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'birth_date' ? 'data-drh-birth-date' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'age' ? 'data-drh-age readonly aria-live="polite" placeholder="Otomatis dihitung dari tanggal lahir"' : '' ?> <?= $sectionKey === 'personal' && $field['key'] === 'position' ? 'readonly' : '' ?><?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>>
                                     <?php endif; ?>
                                     <?php if ($sectionKey === 'personal' && $field['key'] === 'position'): ?>
                                         <small class="form-hint">Jabatan mengikuti pilihan saat pendaftaran dan tidak dapat diubah dari DRH.</small>
@@ -935,6 +937,20 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         }
         delete field.dataset.drhErrorId;
     };
+    const updateSpouseRequiredFields = () => {
+        const maritalStatus = drhForm.querySelector('[name="drh[personal][marital_status]"]');
+        const spouseRequired = maritalStatus?.value.trim().toLowerCase() !== 'belum kawin';
+        drhForm.querySelectorAll('[data-drh-spouse-field]').forEach((field) => {
+            field.required = spouseRequired;
+            const requiredMark = field.closest('.form-group')?.querySelector('[data-drh-required-mark]');
+            if (requiredMark) {
+                requiredMark.textContent = spouseRequired ? '*' : '';
+            }
+            if (!spouseRequired) {
+                clearDrhFieldError(field);
+            }
+        });
+    };
     const updateDrhFieldError = (field) => {
         if (field.validity.valid) {
             clearDrhFieldError(field);
@@ -1070,6 +1086,9 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         });
         drhForm.addEventListener('change', (event) => {
             if (event.target.matches('input, select, textarea')) {
+                if (event.target.matches('[name="drh[personal][marital_status]"]')) {
+                    updateSpouseRequiredFields();
+                }
                 updateDrhFieldError(event.target);
                 updateDrhProgress();
                 scheduleDrhDraftSave();
@@ -1079,6 +1098,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         const requestedDrhTab = initialHash.startsWith('drh-') ? initialHash.slice(4) : 'personal';
         const requestedIndex = drhTabs.findIndex((tab) => tab.dataset.drhTab === requestedDrhTab);
         activateDrhTab(requestedIndex >= 0 ? requestedDrhTab : 'personal', false);
+        updateSpouseRequiredFields();
         updateDrhProgress();
 
         drhTabs.forEach((tab, index) => {

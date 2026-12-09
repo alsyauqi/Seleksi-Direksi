@@ -48,7 +48,10 @@ class Candidate extends BaseController
             'candidatePhoto' => $candidatePhoto,
             'drhData' => $drhData,
             'drhSavedAt' => $drhSavedAt,
-            'drhSchema' => $this->drhSchema(CandidatePosition::requiresNip($applicationPosition)),
+            'drhSchema' => $this->drhSchema(
+                CandidatePosition::requiresNip($applicationPosition),
+                $this->isUnmarriedStatus((string) ($drhData['personal']['marital_status'] ?? ''))
+            ),
             'nipRequired' => CandidatePosition::requiresNip($applicationPosition),
             'birthPlaceRegions' => $birthPlaceRegions,
             'candidate' => [
@@ -339,7 +342,10 @@ class Candidate extends BaseController
         }
         $submitted['personal']['position'] = $applicationPosition;
 
-        $schema = $this->drhSchema(CandidatePosition::requiresNip($applicationPosition));
+        $schema = $this->drhSchema(
+            CandidatePosition::requiresNip($applicationPosition),
+            $this->isUnmarriedStatus((string) ($submitted['personal']['marital_status'] ?? ''))
+        );
         $birthPlaceRegions = $this->birthPlaceRegions();
         $provincesByName = [];
         foreach ($birthPlaceRegions['provinces'] as $province) {
@@ -850,7 +856,12 @@ class Candidate extends BaseController
         return sprintf('%d tahun %d bulan', $age->y, $age->m);
     }
 
-    protected function drhSchema(bool $nipRequired = false): array
+    protected function isUnmarriedStatus(string $status): bool
+    {
+        return mb_strtolower(trim($status)) === 'belum kawin';
+    }
+
+    protected function drhSchema(bool $nipRequired = false, bool $spouseOptional = false): array
     {
         return [
             'personal' => [
@@ -880,6 +891,7 @@ class Candidate extends BaseController
             ],
             'spouse' => [
                 'title' => 'B. Keterangan Keluarga - Istri/Suami',
+                'optional' => $spouseOptional,
                 'fields' => [
                     ['key' => 'name', 'label' => 'Nama Lengkap', 'type' => 'text'],
                     ['key' => 'birth_province', 'label' => 'Provinsi Tempat Lahir', 'type' => 'province'],
@@ -1093,6 +1105,9 @@ class Candidate extends BaseController
 
         return $this->response
             ->setHeader('Content-Disposition', (in_array($mime, $inlineTypes, true) && ! $asAttachment ? 'inline' : 'attachment') . '; filename="' . $safeName . '"')
+            ->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->setHeader('Pragma', 'no-cache')
+            ->setHeader('Expires', '0')
             ->setHeader('X-Content-Type-Options', 'nosniff')
             ->setContentType(in_array($mime, $inlineTypes, true) ? $mime : 'application/octet-stream')
             ->setBody($body);

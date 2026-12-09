@@ -123,6 +123,30 @@ final class CandidateDrhPdfGeneratorTest extends CIUnitTestCase
         }
     }
 
+    public function testRegeneratingPdfUsesUpdatedDrhData(): void
+    {
+        $generator = new CandidateDrhPdfGenerator();
+        $testOutputPath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'test_drh_updated_data.pdf';
+        $drhData = [
+            'personal' => ['full_name' => 'Calon Direksi'],
+            'spouse' => ['name' => 'Nama Sebelumnya'],
+        ];
+
+        try {
+            $generator->generate($drhData, $testOutputPath);
+            $drhData['spouse']['name'] = 'Nama Terbaru';
+            $generator->generate($drhData, $testOutputPath);
+
+            $extracted = $this->extractPdfText(file_get_contents($testOutputPath));
+            $this->assertStringContainsString('Nama Terbaru', $extracted);
+            $this->assertStringNotContainsString('Nama Sebelumnya', $extracted);
+        } finally {
+            if (is_file($testOutputPath)) {
+                unlink($testOutputPath);
+            }
+        }
+    }
+
     public function testGenerateEmbedsCandidatePhotoWhenProvided(): void
     {
         $generator = new CandidateDrhPdfGenerator();
