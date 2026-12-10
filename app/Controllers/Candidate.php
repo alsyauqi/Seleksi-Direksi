@@ -21,9 +21,6 @@ class Candidate extends BaseController
 
         $applicationPosition = (string) session()->get('applied_position');
         $documents = $this->buildDocumentList($applicationPosition);
-        $uploadedCount = count(array_filter($documents, static fn ($document) => $document['uploaded']));
-        $revisionCount = count(array_filter($documents, static fn ($document) => $document['review_status'] === 'revision'));
-        $approvedCount = count(array_filter($documents, static fn ($document) => $document['review_status'] === 'approved'));
         $birthPlaceRegions = $this->birthPlaceRegions();
         $profile = db_connect()->table('candidate_profile_data')
             ->where('candidate_id', (int) session()->get('user_id'))
@@ -59,10 +56,6 @@ class Candidate extends BaseController
                 'email' => session()->get('email'),
                 'position' => $applicationPosition,
             ],
-            'uploadedCount' => $uploadedCount,
-            'revisionCount' => $revisionCount,
-            'approvedCount' => $approvedCount,
-            'progressPercent' => count($documents) ? (int) round(($uploadedCount / count($documents)) * 100) : 0,
         ]);
     }
 
@@ -208,6 +201,31 @@ class Candidate extends BaseController
         $uploadedFiles = [];
         $errors = [];
         $targetDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR . $candidateId;
+        $db = db_connect();
+        $storedDocumentKeys = $db->table('candidate_documents')
+            ->select('document_key')
+            ->where('candidate_id', $candidateId)
+            ->get()->getResultArray();
+        $storedDocumentKeys = array_fill_keys(
+            array_map(static fn (array $row): int => (int) $row['document_key'], $storedDocumentKeys),
+            true
+        );
+        $missingDocuments = [];
+        $documentDefinitions = CandidateDocumentCatalog::forPosition((string) session()->get('applied_position'));
+        foreach ($documentDefinitions as $documentKey => $definition) {
+            $file = $files[$documentKey] ?? null;
+            if (! isset($storedDocumentKeys[$documentKey])
+                && ($file === null || $file->getError() !== UPLOAD_ERR_OK)) {
+                $missingDocuments[] = $definition['name'];
+            }
+        }
+        if ($missingDocuments !== []) {
+            session()->setFlashdata(
+                'error',
+                'Lengkapi semua dokumen sebelum menyimpan. Berkas yang belum diunggah: ' . implode(', ', $missingDocuments) . '.'
+            );
+            return redirect()->to('/candidate#required');
+        }
 
         if (! is_dir($targetDir) && ! mkdir($targetDir, 0750, true) && ! is_dir($targetDir)) {
             log_message('error', 'Unable to create candidate upload directory for candidate {candidateId}.', ['candidateId' => $candidateId]);
@@ -215,7 +233,7 @@ class Candidate extends BaseController
             return redirect()->to('/candidate#' . $returnTab);
         }
 
-        foreach (CandidateDocumentCatalog::forPosition((string) session()->get('applied_position')) as $documentKey => $definition) {
+        foreach ($documentDefinitions as $documentKey => $definition) {
             $file = $files[$documentKey] ?? null;
             if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
                 continue;
@@ -252,7 +270,6 @@ class Candidate extends BaseController
                 continue;
             }
 
-            $db = db_connect();
             $existing = $db->table('candidate_documents')
                 ->where('candidate_id', $candidateId)
                 ->where('document_key', $documentKey)
@@ -304,7 +321,7 @@ class Candidate extends BaseController
         if ($uploadedFiles !== []) {
             $allDocuments = $this->buildDocumentList((string) session()->get('applied_position'));
             $emailSent = $this->sendUploadThankYouEmail($uploadedFiles, $allDocuments);
-            $successMessage = count($uploadedFiles) . ' dokumen berhasil diunggah dengan status Sudah Upload dan menunggu verifikasi admin.';
+            $successMessage = count($uploadedFiles) . ' dokumen berhasil diunggah.';
             if ($emailSent) {
                 $successMessage .= ' Ringkasan dokumen yang telah disubmit telah dikirim ke email Anda.';
             }
@@ -1150,13 +1167,8 @@ class Candidate extends BaseController
                 $lines[] = '';
                 $lines[] = 'Daftar seluruh dokumen yang telah Anda submit (' . count($submittedDocs) . ' dari ' . count($allDocuments) . ' dokumen):';
                 foreach ($submittedDocs as $doc) {
-                    $statusLabel = match ($doc['review_status'] ?? 'pending') {
-                        'approved' => 'Berkas telah dilengkapi',
-                        'revision' => 'Tidak lengkap',
-                        default => 'Sudah Upload / Menunggu Verifikasi',
-                    };
                     $lines[] = $doc['display_number'] . '. ' . $doc['name']
-                        . ' (' . ($doc['original_name'] ?? '-') . ') [' . $statusLabel . ']';
+                        . ' (' . ($doc['original_name'] ?? '-') . ') [Berkas telah diunggah]';
                 }
             }
 

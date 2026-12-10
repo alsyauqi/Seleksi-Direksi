@@ -55,7 +55,8 @@ final class EmailNotificationTest extends CIUnitTestCase
                 'name' => 'Kartu Tanda Penduduk (KTP)',
                 'uploaded' => true,
                 'original_name' => 'ktp_budi.pdf',
-                'review_status' => 'pending',
+                'review_status' => 'revision',
+                'review_note' => 'Scan buram, harap unggah ulang.',
             ],
             [
                 'display_number' => 2,
@@ -75,31 +76,32 @@ final class EmailNotificationTest extends CIUnitTestCase
         $this->assertStringContainsString('Yth. Budi Santoso,', $body);
         $this->assertStringContainsString('ktp_budi.pdf', $body);
         $this->assertStringContainsString('1 dari 2 dokumen', $body);
+        $this->assertStringContainsString('[Berkas telah diunggah]', $body);
+        $this->assertStringNotContainsString('Tidak lengkap', $body);
+        $this->assertStringNotContainsString('Menunggu review', $body);
+        $this->assertStringNotContainsString('Scan buram', $body);
         $this->assertStringContainsString('2. Nomor Pokok Wajib Pajak (NPWP)', $body);
     }
 
-    public function testAdminRevisionEmailSendsReasonToCandidate(): void
+    public function testAdminRevisionDoesNotEmailCandidate(): void
     {
         $mockEmail = new MockEmail(new EmailConfig());
         $mockEmail->returnValue = true;
         Services::injectMock('email', $mockEmail);
 
         $controller = new Admin();
-        $method = new ReflectionMethod(Admin::class, 'sendRevisionEmail');
+        $method = new ReflectionMethod(Admin::class, 'sendReviewStatusEmail');
         $method->setAccessible(true);
 
-        $method->invoke(
+        $result = $method->invoke(
             $controller,
             ['fullname' => 'Budi Santoso', 'email' => 'budi@example.com'],
             'Kartu Tanda Penduduk (KTP)',
-            'Scan buram, harap unggah ulang.'
+            'revision'
         );
 
-        $this->assertSame('budi@example.com', $mockEmail->archive['recipients'][0] ?? null);
-        $this->assertSame('Status dokumen seleksi: Tidak Memenuhi Syarat', $mockEmail->archive['subject'] ?? null);
-        $body = (string) ($mockEmail->archive['body'] ?? '');
-        $this->assertStringContainsString('Kartu Tanda Penduduk (KTP)', $body);
-        $this->assertStringContainsString('Scan buram, harap unggah ulang.', $body);
+        $this->assertFalse($result);
+        $this->assertNull($mockEmail->archive);
     }
 
     public function testAdminApprovedEmailNotifiesCandidate(): void
@@ -121,9 +123,10 @@ final class EmailNotificationTest extends CIUnitTestCase
 
         $this->assertTrue($result);
         $this->assertSame('budi@example.com', $mockEmail->archive['recipients'][0] ?? null);
-        $this->assertSame('Status dokumen seleksi: Memenuhi Syarat', $mockEmail->archive['subject'] ?? null);
+        $this->assertSame('Konfirmasi dokumen seleksi LPP RRI', $mockEmail->archive['subject'] ?? null);
         $body = (string) ($mockEmail->archive['body'] ?? '');
         $this->assertStringContainsString('Kartu Tanda Penduduk (KTP)', $body);
-        $this->assertStringContainsString('Memenuhi Syarat', $body);
+        $this->assertStringContainsString('telah tercatat dalam berkas pendaftaran', $body);
+        $this->assertStringNotContainsString('Berkas telah dilengkapi', $body);
     }
 }

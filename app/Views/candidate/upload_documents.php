@@ -29,22 +29,22 @@
 
         <div class="status-tabs" role="group" aria-label="Filter dokumen">
             <button type="button" class="status-tab active" data-filter="all" aria-pressed="true">Semua</button>
-            <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum Upload</button>
-            <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Sudah Upload</button>
+            <button type="button" class="status-tab" data-filter="pending" aria-pressed="false">Belum diunggah</button>
+            <button type="button" class="status-tab" data-filter="uploaded" aria-pressed="false">Berkas telah diunggah</button>
         </div>
 
         <form action="<?= base_url('candidate/documents') ?>" method="POST" enctype="multipart/form-data" class="formal-doc-form">
             <?= csrf_field() ?>
             <?php foreach ($documents as $document): ?>
-                <div class="formal-doc-row" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? esc($document['review_status']) : 'none' ?>">
+                <div class="formal-doc-row" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-required="1">
                     <div class="formal-doc-left">
                         <div class="formal-doc-label-wrap">
                             <span class="formal-doc-label"><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></span>
                             <small class="formal-doc-note">Dokumen wajib · Maks. <?= (int) $document['max_size_mb'] ?> MB</small>
                         </div>
                         <div class="formal-doc-meta">
-                            <span class="upload-status <?= ! $document['uploaded'] ? 'status-pending' : ($document['review_status'] === 'revision' ? 'status-warning' : ($document['review_status'] === 'approved' ? 'status-success' : 'status-review')) ?>" data-saved-status="<?= esc($document['review_status']) ?>" data-saved-state="<?= $document['uploaded'] ? esc($document['review_status']) : 'not_uploaded' ?>" aria-live="polite">
-                                        <?= $document['uploaded'] ? esc($document['review_status'] === 'pending' ? 'Sudah Upload' : ($document['review_status'] === 'approved' ? 'Berkas telah dilengkapi' : ($document['review_status'] === 'revision' ? 'Tidak lengkap' : 'Selesai'))) : 'Belum' ?>
+                            <span class="upload-status <?= $document['uploaded'] ? 'status-success' : 'status-pending' ?>" data-saved-state="<?= $document['uploaded'] ? 'uploaded' : 'not_uploaded' ?>" aria-live="polite">
+                                        <?= $document['uploaded'] ? 'Berkas telah diunggah' : 'Belum diunggah' ?>
                             </span>
                             <span class="selected-file-name" data-saved-name="<?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?>"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                         </div>
@@ -77,16 +77,13 @@
                             <span>Pilih file</span>
                         </label>
                     </div>
-                    <?php if (! empty($document['review_note'])): ?>
-                        <p class="doc-review-note"><strong>Catatan admin:</strong> <?= esc($document['review_note']) ?></p>
-                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
 
             <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen pada kategori filter ini.</p>
 
             <div class="formal-submit-row">
-                <button type="submit" class="btn btn-primary">Upload semua dokumen</button>
+                <button type="submit" class="btn btn-primary">Simpan Semua Dokumen</button>
             </div>
         </form>
     </section>
@@ -95,6 +92,7 @@
 <script>
     const statusTabs = document.querySelectorAll('.status-tab');
     const docRows = document.querySelectorAll('.formal-doc-row');
+    const uploadForm = document.querySelector('.formal-doc-form');
 
     statusTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -147,17 +145,34 @@
             } else {
                 this.setCustomValidity('');
                 const isUploaded = row.dataset.uploaded === '1';
-                const savedStatus = status.dataset.savedStatus;
-                status.textContent = isUploaded
-                    ? (savedStatus === 'approved' ? 'Berkas telah dilengkapi' : (savedStatus === 'revision' ? 'Tidak lengkap' : 'Sudah Upload'))
-                    : 'Belum';
-                status.classList.toggle('status-success', status.dataset.savedState === 'approved');
-                status.classList.toggle('status-warning', status.dataset.savedState === 'revision');
-                status.classList.toggle('status-review', isUploaded && status.dataset.savedState === 'pending');
+                status.textContent = isUploaded ? 'Berkas telah diunggah' : 'Belum diunggah';
+                status.classList.toggle('status-success', status.dataset.savedState === 'uploaded');
                 status.classList.toggle('status-pending', status.dataset.savedState === 'not_uploaded');
                 selectedName.textContent = selectedName.dataset.savedName;
             }
         });
+    });
+
+    uploadForm?.addEventListener('submit', (event) => {
+        const missingRow = Array.from(docRows).find((row) =>
+            row.dataset.required === '1'
+            && row.dataset.uploaded !== '1'
+            && !row.querySelector('input[type="file"]').files.length
+        );
+        if (!missingRow) {
+            return;
+        }
+
+        event.preventDefault();
+        const allTab = document.querySelector('[data-filter="all"]');
+        if (allTab && !allTab.classList.contains('active')) {
+            allTab.click();
+        }
+        const input = missingRow.querySelector('input[type="file"]');
+        input.setCustomValidity('Pilih berkas ini sebelum menyimpan semua dokumen.');
+        missingRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input.focus();
+        input.reportValidity();
     });
 </script>
 <?= $this->endSection() ?>

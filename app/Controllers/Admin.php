@@ -205,13 +205,11 @@ class Admin extends BaseController
             return redirect()->to($returnUrl);
         }
 
-        if ($candidate && in_array($action, ['approved', 'revision'], true)) {
-            $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action, $note);
+        if ($candidate && $action === 'approved') {
+            $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action);
         }
 
-        session()->setFlashdata('success', $action === 'approved'
-            ? 'Status dokumen diubah menjadi Berkas telah dilengkapi dan notifikasi telah dikirim kepada kandidat.'
-            : 'Status dokumen diubah menjadi Tidak lengkap dan catatan telah dikirim kepada kandidat.');
+        session()->setFlashdata('success', 'Hasil review dokumen berhasil disimpan.');
         return redirect()->to($returnUrl);
     }
 
@@ -261,8 +259,12 @@ class Admin extends BaseController
         return true;
     }
 
-    protected function sendReviewStatusEmail(array $candidate, string $documentName, string $action, string $note = ''): bool
+    protected function sendReviewStatusEmail(array $candidate, string $documentName, string $action): bool
     {
+        if ($action !== 'approved') {
+            return false;
+        }
+
         try {
             $recipientEmail = trim((string) ($candidate['email'] ?? ''));
             if ($recipientEmail === '') {
@@ -274,20 +276,10 @@ class Admin extends BaseController
             $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
             $email->setTo($recipientEmail);
 
-            if ($action === 'approved') {
-                $email->setSubject('Status dokumen seleksi: Berkas telah dilengkapi');
-                $message = "Yth. " . $candidate['fullname'] . ",\n\n"
-                    . "Dokumen \"" . $documentName . "\" telah diverifikasi admin dan berstatus Berkas telah dilengkapi.\n\n"
-                    . "Silakan pantau status dokumen lainnya melalui dashboard kandidat.\n\n"
-                    . "Salam hangat,\nPanitia Seleksi LPP RRI";
-            } else {
-                $email->setSubject('Status dokumen seleksi: Tidak lengkap');
-                $message = "Yth. " . $candidate['fullname'] . ",\n\n"
-                    . "Dokumen \"" . $documentName . "\" berstatus Tidak lengkap setelah diverifikasi admin dan perlu dilengkapi.\n\n"
-                    . "Catatan admin: " . $note . "\n\n"
-                    . "Silakan masuk ke dashboard kandidat dan unggah kembali dokumen tersebut.\n\n"
-                    . "Salam hangat,\nPanitia Seleksi LPP RRI";
-            }
+            $email->setSubject('Konfirmasi dokumen seleksi LPP RRI');
+            $message = "Yth. " . $candidate['fullname'] . ",\n\n"
+                . "Dokumen \"" . $documentName . "\" telah tercatat dalam berkas pendaftaran Anda.\n\n"
+                . "Salam hangat,\nPanitia Seleksi LPP RRI";
 
             $email->setMessage($message);
 
@@ -307,8 +299,4 @@ class Admin extends BaseController
         }
     }
 
-    protected function sendRevisionEmail(array $candidate, string $documentName, string $note): void
-    {
-        $this->sendReviewStatusEmail($candidate, $documentName, 'revision', $note);
-    }
 }
