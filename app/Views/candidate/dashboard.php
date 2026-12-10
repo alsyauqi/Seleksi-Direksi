@@ -111,33 +111,27 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         </ol>
     </header>
 
-    <?php
-        $nextStepState = $missingRequiredDocumentCount === 0 && $nextIncompleteDrhTab === null
-            ? 'step-done'
-            : '';
-    ?>
-    <section class="candidate-next-step <?= $nextStepState ?>" aria-labelledby="candidate-next-step-title">
-        <div class="candidate-next-step-body">
-            <span class="eyebrow eyebrow-dark">Langkah berikutnya</span>
-            <?php if ($missingRequiredDocumentCount > 0): ?>
-                <h2 id="candidate-next-step-title">Unggah dokumen persyaratan</h2>
-                <p><?= $missingRequiredDocumentCount ?> dari <?= count($requiredDocuments) ?> dokumen wajib belum diunggah. Lengkapi semua berkas sebelum menyimpan.</p>
-            <?php elseif ($nextIncompleteDrhTab !== null): ?>
-                <h2 id="candidate-next-step-title">Lengkapi Daftar Riwayat Hidup</h2>
-                <p>Masih ada kolom wajib yang belum lengkap. Draf tersimpan otomatis saat Anda mengisi.</p>
-            <?php else: ?>
-                <h2 id="candidate-next-step-title">Berkas telah diunggah</h2>
-                <p>Seluruh berkas wajib telah berhasil diunggah.</p>
-            <?php endif; ?>
-        </div>
-        <div class="candidate-next-step-action">
-            <?php if ($missingRequiredDocumentCount > 0): ?>
-                <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextMissingDocument['id'] ?>">Unggah dokumen</button>
-            <?php elseif ($nextIncompleteDrhTab !== null): ?>
-                <button type="button" class="btn btn-primary" data-open-candidate-tab="drh" data-target-drh-tab="<?= esc($nextIncompleteDrhTab) ?>">Lengkapi DRH</button>
-            <?php endif; ?>
-        </div>
-    </section>
+    <?php if ($missingRequiredDocumentCount > 0 || $nextIncompleteDrhTab !== null): ?>
+        <section class="candidate-next-step" aria-labelledby="candidate-next-step-title">
+            <div class="candidate-next-step-body">
+                <span class="eyebrow eyebrow-dark">Langkah berikutnya</span>
+                <?php if ($missingRequiredDocumentCount > 0): ?>
+                    <h2 id="candidate-next-step-title">Unggah dokumen persyaratan</h2>
+                    <p><?= $missingRequiredDocumentCount ?> dari <?= count($requiredDocuments) ?> dokumen wajib belum diunggah. Lengkapi semua berkas sebelum menyimpan.</p>
+                <?php else: ?>
+                    <h2 id="candidate-next-step-title">Lengkapi Daftar Riwayat Hidup</h2>
+                    <p>Masih ada kolom wajib yang belum lengkap. Draf tersimpan otomatis saat Anda mengisi.</p>
+                <?php endif; ?>
+            </div>
+            <div class="candidate-next-step-action">
+                <?php if ($missingRequiredDocumentCount > 0): ?>
+                    <button type="button" class="btn btn-primary" data-open-candidate-tab="upload" data-target-document="<?= (int) $nextMissingDocument['id'] ?>">Unggah dokumen</button>
+                <?php else: ?>
+                    <button type="button" class="btn btn-primary" data-open-candidate-tab="drh" data-target-drh-tab="<?= esc($nextIncompleteDrhTab) ?>">Lengkapi DRH</button>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <section class="summary-grid modern-grid">
         <article class="summary-card summary-highlight">
@@ -469,7 +463,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             </div>
         </div>
 
-        <form action="<?= esc(parse_url(base_url('candidate/documents'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
+        <form action="<?= esc(parse_url(base_url('candidate/documents'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" <?= $missingRequiredDocumentCount > 0 ? 'data-doc-upload-form' : '' ?>>
             <?= csrf_field() ?>
             <input type="hidden" name="return_tab" value="required">
             <?php foreach ([
@@ -535,10 +529,12 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                        data-preview-title="<?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?>"
                                        data-preview-filename="<?= esc($document['original_name'] ?? 'Dokumen tersimpan') ?>">Lihat file tersimpan</a>
                                 <?php endif; ?>
-                                <label class="document-file-picker">
-                                    <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
-                                    <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
-                                </label>
+                                <?php if ($missingRequiredDocumentCount > 0): ?>
+                                    <label class="document-file-picker">
+                                        <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                                        <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
+                                    </label>
+                                <?php endif; ?>
                                 <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>
                             </div>
                         <?php endforeach; ?>
@@ -546,17 +542,19 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 </div>
             <?php endforeach; ?>
             <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen yang cocok dengan pencarian atau filter ini.</p>
-            <div class="doc-upload-actions-shell" data-doc-actions-shell>
-                <div class="form-actions form-actions-sticky">
-                    <div>
-                        <p>Pilih semua berkas wajib yang belum diunggah sebelum menyimpan. Berkas lama diganti bila Anda memilih file baru.</p>
-                        <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
-                    </div>
-                    <div class="form-actions-buttons">
-                        <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
+            <?php if ($missingRequiredDocumentCount > 0): ?>
+                <div class="doc-upload-actions-shell" data-doc-actions-shell>
+                    <div class="form-actions form-actions-sticky">
+                        <div>
+                            <p>Pilih semua berkas wajib yang belum diunggah sebelum menyimpan. Berkas lama diganti bila Anda memilih file baru.</p>
+                            <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
+                        </div>
+                        <div class="form-actions-buttons">
+                            <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
+                        </div>
                     </div>
                 </div>
-            </div>
+            <?php endif; ?>
         </form>
     </section>
 

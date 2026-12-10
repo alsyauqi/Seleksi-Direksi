@@ -2,10 +2,12 @@
 
 <?= $this->section('content') ?>
 <?php
-$selectedReviewCounts = ['pending' => 0, 'revision' => 0, 'approved' => 0];
+$selectedReviewCounts = ['pending' => 0, 'verified' => 0];
 foreach ($selectedDocuments as $selectedDocument) {
-    if (isset($selectedReviewCounts[$selectedDocument['review_status']])) {
-        $selectedReviewCounts[$selectedDocument['review_status']]++;
+    if ($selectedDocument['review_status'] === 'pending') {
+        $selectedReviewCounts['pending']++;
+    } elseif (in_array($selectedDocument['review_status'], ['approved', 'revision'], true)) {
+        $selectedReviewCounts['verified']++;
     }
 }
 $drhSectionTitles = [
@@ -93,51 +95,33 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                 <div class="meta">Akun kandidat terdaftar</div>
             </div>
         </article>
-        <article class="summary-card summary-card-pending admin-stat-card">
-            <div class="summary-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
-                </svg>
-            </div>
-            <div class="summary-card-body">
-                <span class="label">Menunggu Review</span>
-                <span class="value"><?= (int) $totals['pending'] ?></span>
-                <div class="meta">Dokumen baru diunggah</div>
-            </div>
-        </article>
-        <article class="summary-card <?= (int) $totals['revision'] > 0 ? 'summary-revision-warning' : 'summary-revision-neutral' ?> admin-stat-card">
-            <div class="summary-card-icon" aria-hidden="true">
-                <?php if ((int) $totals['revision'] > 0): ?>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" y1="9" x2="12" y2="13"/>
-                    <line x1="12" y1="17" x2="12.01" y2="17"/>
-                </svg>
-                <?php else: ?>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                <?php endif; ?>
-            </div>
-            <div class="summary-card-body">
-                <span class="label">Tidak lengkap</span>
-                <span class="value"><?= (int) $totals['revision'] ?></span>
-                <div class="meta">Berkas perlu dilengkapi kandidat</div>
-            </div>
-        </article>
         <article class="summary-card summary-card-approved admin-stat-card">
             <div class="summary-card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="9 11 12 14 22 4"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
                 </svg>
             </div>
             <div class="summary-card-body">
-                <span class="label">Disetujui</span>
+                <span class="label">Kandidat dengan Berkas Lengkap</span>
+                <span class="value"><?= (int) $totals['complete_candidates'] ?></span>
+                <div class="meta">Seluruh berkas wajib sudah diunggah</div>
+            </div>
+        </article>
+        <article class="summary-card admin-stat-card">
+            <div class="summary-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+            </div>
+            <div class="summary-card-body">
+                <span class="label">Total Berkas Diunggah</span>
                 <span class="value"><?= (int) $totals['uploaded'] ?></span>
-                <div class="meta">Berkas telah dilengkapi</div>
+                <div class="meta">Akumulasi berkas seluruh kandidat</div>
             </div>
         </article>
     </section>
@@ -182,8 +166,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                             <label for="candidate-status-filter">Status</label>
                             <select id="candidate-status-filter" class="form-control filter-select" data-candidate-status-filter>
                                 <option value="all">Semua status</option>
-                                <option value="pending">Menunggu review</option>
-                                <option value="revision">Tidak lengkap</option>
+                                <option value="complete">Sudah lengkap</option>
                                 <option value="incomplete">Belum lengkap</option>
                             </select>
                         </div>
@@ -205,12 +188,9 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                     <?php foreach ($candidates as $candidate): ?>
                         <a class="admin-candidate-card <?= $selected && $selected['id'] === $candidate['id'] ? 'selected' : '' ?>"
                            href="<?= base_url('admin?candidate=' . $candidate['id']) ?>"
+                           data-candidate-id="<?= (int) $candidate['id'] ?>"
                            data-candidate-search-item="<?= esc($candidate['fullname'] . ' ' . $candidate['email'] . ' ' . $candidate['nik']) ?>"
-                           data-candidate-status="<?= esc(implode(' ', array_filter([
-                               $candidate['pending_count'] > 0 ? 'pending' : '',
-                               $candidate['revision_count'] > 0 ? 'revision' : '',
-                               $candidate['uploaded_count'] < $candidate['document_total'] ? 'incomplete' : '',
-                           ]))) ?>"
+                           data-candidate-status="<?= $candidate['is_complete'] ? 'complete' : 'incomplete' ?>"
                            data-candidate-position="<?= esc($candidate['position']) ?>"
                            <?= $selected && $selected['id'] === $candidate['id'] ? 'aria-current="page"' : '' ?>>
                             <div class="admin-candidate-heading">
@@ -220,8 +200,8 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                         <span class="candidate-position"><?= esc($candidate['position']) ?></span>
                                     <?php endif; ?>
                                 </div>
-                                <span class="status-pill <?= $candidate['revision_count'] > 0 ? 'warning' : ($candidate['progress'] === 100 ? 'success' : 'info') ?>">
-                                    <?= $candidate['revision_count'] > 0 ? '⚠ Perlu Revisi' : ($candidate['progress'] === 100 ? '✓ Lengkap' : '◷ Belum Lengkap') ?>
+                                <span class="status-pill <?= $candidate['revision_count'] > 0 ? 'warning' : ($candidate['is_complete'] ? 'success' : 'info') ?>">
+                                    <?= $candidate['revision_count'] > 0 ? 'Tidak sesuai' : ($candidate['is_complete'] ? 'Sudah lengkap' : 'Belum lengkap') ?>
                                 </span>
                             </div>
                             <div class="candidate-meta">
@@ -260,24 +240,23 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
             <?php else: ?>
                 <div class="panel-header admin-selected-header">
                     <div>
-                        <h3>
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                            </svg>
-                            Detail Review
-                        </h3>
+                
                         <div class="selected-candidate-meta">
-                            <strong><?= esc($selected['fullname']) ?></strong>
-                            <?php if (! empty($selected['position'])): ?>
-                                <span class="meta-badge"><?= esc($selected['position']) ?></span>
-                            <?php endif; ?>
+                            <div class="selected-candidate-identity">
+                                <strong><?= esc($selected['fullname']) ?></strong>
+                                <?php if (! empty($selected['position'])): ?>
+                                    <span class="meta-badge">Kandidat <?= esc($selected['position']) ?></span>
+                                <?php endif; ?>
+                            </div>
                             <span><?= esc($selected['email']) ?></span>
-                            <span class="meta-divider">·</span>
-                            <small>NIK <?= esc($selected['nik']) ?></small>
                         </div>
                     </div>
-                    <span class="status-pill info"><?= $selected['uploaded_count'] ?>/<?= (int) $documentTotal ?> dokumen</span>
+                    <div class="panel-header-actions">
+                        <?php if ($selected['uploaded_count'] > 0): ?>
+                            <a class="btn btn-outline btn-small admin-download-button" href="<?= base_url('admin/download-documents/' . (int) $selected['id']) ?>">Unduh Semua Berkas (.zip)</a>
+                        <?php endif; ?>
+                        <span class="status-pill info"><?= $selected['uploaded_count'] ?>/<?= (int) $documentTotal ?> dokumen</span>
+                    </div>
                 </div>
 
                 <!-- Review Summary -->
@@ -286,31 +265,21 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                         <strong><?= $selectedReviewCounts['pending'] ?></strong>
                         <span>Menunggu</span>
                     </div>
-                    <div class="review-stat is-revision">
-                        <strong><?= $selectedReviewCounts['revision'] ?></strong>
-                        <span>Revisi</span>
-                    </div>
                     <div class="review-stat is-approved">
-                        <strong><?= $selectedReviewCounts['approved'] ?></strong>
-                        <span>Disetujui</span>
+                        <strong><?= $selectedReviewCounts['verified'] ?></strong>
+                        <span>Terverifikasi</span>
                     </div>
                 </div>
 
                 <!-- Tabs -->
                 <nav class="candidate-tabs" role="tablist" aria-label="Data kandidat" data-admin-tabs>
                     <button type="button" class="candidate-tab" id="admin-tab-drh" role="tab" aria-selected="false" aria-controls="admin-panel-drh" tabindex="-1" data-admin-tab="drh">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
-                        Data Pribadi & DRH
+                        <span>1. Data Pribadi &amp; DRH</span>
+                        <span class="tab-badge <?= $drhData !== [] ? 'is-done' : '' ?>"><?= $drhData !== [] ? 'Tersedia' : 'Belum diisi' ?></span>
                     </button>
                     <button type="button" class="candidate-tab active" id="admin-tab-documents" role="tab" aria-selected="true" aria-controls="admin-panel-personal admin-panel-required" tabindex="0" data-admin-tab="documents">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                        </svg>
-                        Dokumen & Review
+                        <span>2. Dokumen &amp; Review</span>
+                        <span class="tab-badge <?= $selected['uploaded_count'] === $documentTotal ? 'is-done' : '' ?>"><?= $selected['uploaded_count'] ?>/<?= (int) $documentTotal ?></span>
                     </button>
                 </nav>
 
@@ -376,8 +345,8 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                         <?php if ($document['group'] !== $panelKey) { continue; } ?>
                                         <?php
                                             $statusLabel = match ($document['review_status']) {
-                                                'approved' => 'Berkas telah dilengkapi',
-                                                'revision' => 'Tidak lengkap',
+                                                'approved' => 'Sesuai',
+                                                'revision' => 'Tidak sesuai',
                                                 'pending' => 'Menunggu Review',
                                                 default => 'Belum Diunggah',
                                             };
@@ -388,8 +357,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                 default => 'status-muted',
                                             };
                                             $statusIcon = match ($document['review_status']) {
-                                                'approved' => '✓',
-                                                'revision' => '⚠',
+                                                'approved', 'revision' => '',
                                                 'pending' => '◷',
                                                 default => '—',
                                             };
@@ -407,7 +375,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                         <small class="not-uploaded">Kandidat belum mengunggah dokumen ini.</small>
                                                     <?php endif; ?>
                                                 </div>
-                                                <span class="status-pill <?= $statusClass ?>"><?= $statusIcon ?> <?= $statusLabel ?></span>
+                                                <span class="status-pill <?= $statusClass ?>"><?= $statusIcon !== '' ? $statusIcon . ' ' : '' ?><?= $statusLabel ?></span>
                                             </div>
 
                                             <?php if ($document['uploaded']): ?>
@@ -433,13 +401,13 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                         <div class="review-form-fields">
                                                             <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" aria-controls="review-note-field-<?= (int) $document['id'] ?>" required>
                                                                 <option value="" <?= in_array($document['review_status'], ['pending', 'not_uploaded'], true) ? 'selected' : '' ?> disabled>Pilih hasil review</option>
-                                                                <option value="approved" <?= $document['review_status'] === 'approved' ? 'selected' : '' ?>>✓ Berkas telah dilengkapi</option>
-                                                                <option value="revision" <?= $document['review_status'] === 'revision' ? 'selected' : '' ?>>⚠ Tidak lengkap</option>
+                                                                <option value="approved" <?= $document['review_status'] === 'approved' ? 'selected' : '' ?>>Sesuai</option>
+                                                                <option value="revision" <?= $document['review_status'] === 'revision' ? 'selected' : '' ?>>Tidak Sesuai</option>
                                                             </select>
                                                             <div id="review-note-field-<?= (int) $document['id'] ?>" class="review-note-field" <?= $document['review_status'] === 'revision' ? '' : 'hidden' ?>>
-                                                                <label for="review-note-<?= (int) $document['id'] ?>">Catatan untuk kandidat <span>(wajib jika berkas tidak lengkap)</span></label>
+                                                                <label for="review-note-<?= (int) $document['id'] ?>">Catatan panitia <span>(wajib jika tidak sesuai)</span></label>
                                                                 <textarea id="review-note-<?= (int) $document['id'] ?>" name="review_note" class="form-control review-note" rows="8" placeholder="Jelaskan dokumen atau bagian yang perlu dilengkapi..." aria-describedby="review-note-help-<?= (int) $document['id'] ?>" <?= $document['review_status'] === 'revision' ? 'required' : '' ?>><?= esc($document['review_status'] === 'revision' ? $document['review_note'] : '') ?></textarea>
-                                                                <small id="review-note-help-<?= (int) $document['id'] ?>" class="review-note-help">Catatan ini akan dikirim kepada kandidat agar perbaikan dapat dilakukan dengan jelas.</small>
+                                                                <small id="review-note-help-<?= (int) $document['id'] ?>" class="review-note-help">Catatan ini hanya terlihat oleh panitia dan tidak ditampilkan kepada kandidat.</small>
                                                             </div>
                                                             <button type="submit" class="btn btn-primary btn-small">
                                                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -491,9 +459,10 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
 </dialog>
 
 <script>
-    const adminTabs = document.querySelectorAll('[data-admin-tab]');
-    const adminPanels = document.querySelectorAll('[data-admin-panel]');
-    const activateAdminTab = (tabKey, updateHash = true) => {
+    const getAdminDocumentPanel = () => document.querySelector('.admin-document-panel');
+    const activateAdminTab = (panel, tabKey, updateHash = true) => {
+        const adminTabs = Array.from(panel.querySelectorAll('[data-admin-tab]'));
+        const adminPanels = Array.from(panel.querySelectorAll('[data-admin-panel]'));
         adminTabs.forEach((tab) => {
             const active = tab.dataset.adminTab === tabKey;
             tab.classList.toggle('active', active);
@@ -504,58 +473,72 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
             panel.hidden = panel.dataset.adminPanel !== tabKey;
         });
         if (updateHash) {
-            history.replaceState(null, '', '#admin-' + tabKey);
+            const url = new URL(window.location.href);
+            url.hash = 'admin-' + tabKey;
+            history.replaceState(history.state, '', url);
         }
     };
-    adminTabs.forEach((tab) => {
-        tab.addEventListener('click', () => activateAdminTab(tab.dataset.adminTab));
-        tab.addEventListener('keydown', (event) => {
-            const tabs = Array.from(adminTabs);
-            const currentIndex = tabs.indexOf(tab);
-            const nextIndex = event.key === 'ArrowRight'
-                ? (currentIndex + 1) % tabs.length
-                : (event.key === 'ArrowLeft' ? (currentIndex - 1 + tabs.length) % tabs.length : -1);
-            if (event.key === 'Home' || event.key === 'End') {
-                event.preventDefault();
-                tabs[event.key === 'Home' ? 0 : tabs.length - 1].click();
-                tabs[event.key === 'Home' ? 0 : tabs.length - 1].focus();
-            } else if (nextIndex >= 0) {
-                event.preventDefault();
-                tabs[nextIndex].click();
-                tabs[nextIndex].focus();
-            }
+
+    const initializeAdminTabs = (panel) => {
+        if (!panel) {
+            return;
+        }
+        const adminTabs = Array.from(panel.querySelectorAll('[data-admin-tab]'));
+        const adminPanels = Array.from(panel.querySelectorAll('[data-admin-panel]'));
+        adminTabs.forEach((tab) => {
+            tab.addEventListener('click', () => activateAdminTab(panel, tab.dataset.adminTab));
+            tab.addEventListener('keydown', (event) => {
+                const tabs = Array.from(adminTabs);
+                const currentIndex = tabs.indexOf(tab);
+                const nextIndex = event.key === 'ArrowRight'
+                    ? (currentIndex + 1) % tabs.length
+                    : (event.key === 'ArrowLeft' ? (currentIndex - 1 + tabs.length) % tabs.length : -1);
+                if (event.key === 'Home' || event.key === 'End') {
+                    event.preventDefault();
+                    tabs[event.key === 'Home' ? 0 : tabs.length - 1].click();
+                    tabs[event.key === 'Home' ? 0 : tabs.length - 1].focus();
+                } else if (nextIndex >= 0) {
+                    event.preventDefault();
+                    tabs[nextIndex].click();
+                    tabs[nextIndex].focus();
+                }
+            });
         });
-    });
-    const requestedAdminTabFromHash = location.hash.startsWith('#admin-') ? location.hash.slice(7) : 'documents';
-    const requestedAdminTab = ['personal', 'required'].includes(requestedAdminTabFromHash)
-        ? 'documents'
-        : requestedAdminTabFromHash;
-    const adminTabExists = Array.from(adminPanels).some((panel) => panel.dataset.adminPanel === requestedAdminTab);
-    activateAdminTab(adminTabExists ? requestedAdminTab : 'documents', false);
+        const requestedAdminTabFromHash = location.hash.startsWith('#admin-') ? location.hash.slice(7) : 'documents';
+        const requestedAdminTab = ['personal', 'required'].includes(requestedAdminTabFromHash)
+            ? 'documents'
+            : requestedAdminTabFromHash;
+        const adminTabExists = adminPanels.some((adminPanel) => adminPanel.dataset.adminPanel === requestedAdminTab);
+        activateAdminTab(panel, adminTabExists ? requestedAdminTab : 'documents', false);
+    };
+    initializeAdminTabs(getAdminDocumentPanel());
 
     const candidateSearch = document.querySelector('[data-candidate-search]');
     const candidateStatusFilter = document.querySelector('[data-candidate-status-filter]');
     const candidatePositionFilter = document.querySelector('[data-candidate-position-filter]');
+    const queueItems = Array.from(document.querySelectorAll('[data-candidate-search-item]'));
+    const visibleCount = document.querySelector('[data-candidate-search-count]');
+    const noMatches = document.querySelector('[data-candidate-search-empty]');
+    const filterCandidates = () => {
+        if (!candidateSearch || !candidateStatusFilter || !candidatePositionFilter || !visibleCount || !noMatches) {
+            return;
+        }
+        const query = candidateSearch.value.trim().toLocaleLowerCase('id');
+        const status = candidateStatusFilter.value;
+        const position = candidatePositionFilter.value;
+        let visible = 0;
+        queueItems.forEach((item) => {
+            const matchesQuery = item.dataset.candidateSearchItem.toLocaleLowerCase('id').includes(query);
+            const matchesStatus = status === 'all' || item.dataset.candidateStatus.split(' ').includes(status);
+            const matchesPosition = position === 'all' || item.dataset.candidatePosition === position;
+            const matches = matchesQuery && matchesStatus && matchesPosition;
+            item.hidden = !matches;
+            visible += matches ? 1 : 0;
+        });
+        visibleCount.textContent = visible + ' dari ' + queueItems.length + ' kandidat ditampilkan';
+        noMatches.hidden = visible > 0;
+    };
     if (candidateSearch && candidateStatusFilter && candidatePositionFilter) {
-        const queueItems = Array.from(document.querySelectorAll('[data-candidate-search-item]'));
-        const visibleCount = document.querySelector('[data-candidate-search-count]');
-        const noMatches = document.querySelector('[data-candidate-search-empty]');
-        const filterCandidates = () => {
-            const query = candidateSearch.value.trim().toLocaleLowerCase('id');
-            const status = candidateStatusFilter.value;
-            const position = candidatePositionFilter.value;
-            let visible = 0;
-            queueItems.forEach((item) => {
-                const matchesQuery = item.dataset.candidateSearchItem.toLocaleLowerCase('id').includes(query);
-                const matchesStatus = status === 'all' || item.dataset.candidateStatus.split(' ').includes(status);
-                const matchesPosition = position === 'all' || item.dataset.candidatePosition === position;
-                const matches = matchesQuery && matchesStatus && matchesPosition;
-                item.hidden = !matches;
-                visible += matches ? 1 : 0;
-            });
-            visibleCount.textContent = visible + ' dari ' + queueItems.length + ' kandidat ditampilkan';
-            noMatches.hidden = visible > 0;
-        };
         candidateSearch.addEventListener('input', filterCandidates);
         candidateStatusFilter.addEventListener('change', filterCandidates);
         candidatePositionFilter.addEventListener('change', filterCandidates);
@@ -568,20 +551,103 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         });
     }
 
-    document.querySelectorAll('.admin-review-form').forEach((form) => {
-        const action = form.querySelector('.review-action');
-        const note = form.querySelector('.review-note');
-        const noteField = form.querySelector('.review-note-field');
-        const updateRequirement = () => {
-            const needsNote = action.value === 'revision';
-            noteField.hidden = !needsNote;
-            note.required = needsNote;
-            if (!needsNote) {
-                note.value = '';
+    const initializeReviewForms = (panel) => {
+        panel.querySelectorAll('.admin-review-form').forEach((form) => {
+            const action = form.querySelector('.review-action');
+            const note = form.querySelector('.review-note');
+            const noteField = form.querySelector('.review-note-field');
+            const updateRequirement = () => {
+                const needsNote = action.value === 'revision';
+                noteField.hidden = !needsNote;
+                note.required = needsNote;
+                if (!needsNote) {
+                    note.value = '';
+                }
+            };
+            action.addEventListener('change', updateRequirement);
+            updateRequirement();
+        });
+    };
+    initializeReviewForms(getAdminDocumentPanel());
+
+    let candidateLoadSequence = 0;
+    const updateSelectedCandidateCard = (candidateId) => {
+        queueItems.forEach((item) => {
+            const selected = candidateId !== null && item.dataset.candidateId === candidateId;
+            item.classList.toggle('selected', selected);
+            if (selected) {
+                item.setAttribute('aria-current', 'page');
+            } else {
+                item.removeAttribute('aria-current');
             }
-        };
-        action.addEventListener('change', updateRequirement);
-        updateRequirement();
+        });
+    };
+    const loadCandidateDetails = async (targetUrl, pushHistory) => {
+        const sequence = ++candidateLoadSequence;
+        const currentPanel = getAdminDocumentPanel();
+        const activeTab = currentPanel?.querySelector('[data-admin-tab].active')?.dataset.adminTab || 'documents';
+        currentPanel?.setAttribute('aria-busy', 'true');
+        try {
+            const response = await fetch(targetUrl, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+            });
+            if (!response.ok) {
+                throw new Error('Candidate detail request failed with status ' + response.status);
+            }
+            const html = await response.text();
+            const parsedPage = new DOMParser().parseFromString(html, 'text/html');
+            const nextPanel = parsedPage.querySelector('.admin-document-panel');
+            if (!nextPanel || sequence !== candidateLoadSequence) {
+                if (!nextPanel) {
+                    throw new Error('Candidate detail panel was not found in the response.');
+                }
+                return;
+            }
+
+            const scrollPosition = window.scrollY;
+            const replacement = document.importNode(nextPanel, true);
+            currentPanel.replaceWith(replacement);
+            if (pushHistory) {
+                const url = new URL(targetUrl, window.location.href);
+                url.hash = 'admin-' + (activeTab === 'drh' ? 'drh' : 'documents');
+                window.history.pushState({ candidate: url.searchParams.get('candidate') }, '', url);
+            }
+            updateSelectedCandidateCard(new URL(targetUrl, window.location.href).searchParams.get('candidate'));
+            initializeAdminTabs(replacement);
+            initializeReviewForms(replacement);
+            window.scrollTo(window.scrollX, scrollPosition);
+        } catch (error) {
+            if (sequence !== candidateLoadSequence) {
+                return;
+            }
+            const panel = getAdminDocumentPanel();
+            panel?.removeAttribute('aria-busy');
+            if (panel) {
+                let errorMessage = panel.querySelector('[data-candidate-load-error]');
+                if (!errorMessage) {
+                    errorMessage = document.createElement('p');
+                    errorMessage.className = 'alert alert-error';
+                    errorMessage.setAttribute('role', 'alert');
+                    errorMessage.dataset.candidateLoadError = '';
+                    panel.prepend(errorMessage);
+                }
+                errorMessage.textContent = 'Detail kandidat gagal dimuat. Silakan coba pilih kembali.';
+            }
+            console.error(error);
+        }
+    };
+
+    document.addEventListener('click', (event) => {
+        const candidateCard = event.target.closest('.admin-candidate-card');
+        if (!candidateCard || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+        event.preventDefault();
+        loadCandidateDetails(candidateCard.href, true);
+    });
+    window.addEventListener('popstate', () => {
+        loadCandidateDetails(window.location.href, false);
     });
 
     const previewModal = document.querySelector('[data-preview-modal]');
@@ -593,10 +659,11 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
         const modalBody = previewModal.querySelector('[data-preview-modal-body]');
         const prevBtn = previewModal.querySelector('[data-preview-modal-prev]');
         const nextBtn = previewModal.querySelector('[data-preview-modal-next]');
-        const triggers = Array.from(document.querySelectorAll('[data-preview-trigger]'));
         let activePreviewIndex = -1;
+        const getPreviewTriggers = () => Array.from(document.querySelectorAll('[data-preview-trigger]'));
 
         const renderPreviewAt = (index) => {
+            const triggers = getPreviewTriggers();
             const trigger = triggers[index];
             if (!trigger) { return; }
             activePreviewIndex = index;
@@ -639,18 +706,24 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
             previewModal.close();
             modalBody.replaceChildren();
         };
-        triggers.forEach((trigger, index) => {
-            trigger.addEventListener('click', (event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) { return; }
-                event.preventDefault();
-                renderPreviewAt(index);
-                previewModal.showModal();
-            });
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-preview-trigger]');
+            if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+            const index = getPreviewTriggers().indexOf(trigger);
+            if (index < 0) {
+                return;
+            }
+            event.preventDefault();
+            renderPreviewAt(index);
+            previewModal.showModal();
         });
         prevBtn?.addEventListener('click', () => renderPreviewAt(activePreviewIndex - 1));
         nextBtn?.addEventListener('click', () => renderPreviewAt(activePreviewIndex + 1));
         document.addEventListener('keydown', (event) => {
             if (!previewModal.open) { return; }
+            const triggers = getPreviewTriggers();
             if (event.key === 'ArrowLeft' && activePreviewIndex > 0) {
                 event.preventDefault();
                 renderPreviewAt(activePreviewIndex - 1);

@@ -25,19 +25,17 @@ class Admin extends BaseController
         }
 
         $candidates = [];
-        $totalPending = 0;
-        $totalRevisions = 0;
         $totalUploaded = 0;
+        $totalCompleteCandidates = 0;
         foreach ($users as $user) {
             $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''));
             $applicableKeys = array_fill_keys(array_keys($catalog), true);
             $docs = array_intersect_key($documentsByCandidate[(int) $user['id']] ?? [], $applicableKeys);
             $uploaded = count($docs);
             $revisions = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'revision'));
-            $pending = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'pending'));
-            $totalUploaded += count(array_filter($docs, static fn ($doc) => $doc['review_status'] !== 'revision'));
-            $totalRevisions += $revisions;
-            $totalPending += $pending;
+            $totalUploaded += $uploaded;
+            $isComplete = $uploaded === count($catalog) && $revisions === 0;
+            $totalCompleteCandidates += $isComplete ? 1 : 0;
             $candidates[] = [
                 'id' => (int) $user['id'],
                 'nik' => $user['nik'],
@@ -49,7 +47,7 @@ class Admin extends BaseController
                 'document_total' => count($catalog),
                 'progress' => count($catalog) ? (int) round(($uploaded / count($catalog)) * 100) : 0,
                 'revision_count' => $revisions,
-                'pending_count' => $pending,
+                'is_complete' => $isComplete,
             ];
         }
 
@@ -103,8 +101,7 @@ class Admin extends BaseController
             'totals' => [
                 'candidates' => count($candidates),
                 'uploaded' => $totalUploaded,
-                'revision' => $totalRevisions,
-                'pending' => $totalPending,
+                'complete_candidates' => $totalCompleteCandidates,
             ],
         ]);
     }
@@ -178,7 +175,7 @@ class Admin extends BaseController
 
         if (! isset($catalog[$documentKey]) || ! in_array($action, ['approved', 'revision'], true)
             || ($action === 'revision' && $note === '')) {
-            session()->setFlashdata('error', 'Keputusan review tidak valid. Dokumen berstatus Tidak lengkap wajib disertai catatan.');
+            session()->setFlashdata('error', 'Keputusan review tidak valid. Dokumen berstatus Tidak sesuai wajib disertai catatan.');
             return redirect()->to($returnUrl);
         }
 
@@ -247,6 +244,94 @@ class Admin extends BaseController
             ->setHeader('X-Content-Type-Options', 'nosniff')
             ->setContentType(in_array($mime, $inlineTypes, true) ? $mime : 'application/octet-stream')
             ->setBody($body);
+    }
+
+    public function downloadCandidateDocuments(int $candidateId)
+    {
+        if (! $this->requireAdmin()) {
+            return redirect()->to('/login');
+        }
+
+        $db = db_connect();
+        $candidate = $db->table('portal_users')
+            ->where('id', $candidateId)
+            ->where('role', 'candidate')
+            ->get()->getRowArray();
+        if (! $candidate) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $definitions = CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''));
+        $records = $db->table('candidate_documents')
+            ->where('candidate_id', $candidateId)
+            ->get()->getResultArray();
+        $recordsByKey = [];
+        foreach ($records as $record) {
+            $recordsByKey[(int) $record['document_key']] = $record;
+        }
+
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'rri-documents-');
+        if ($temporaryPath === false) {
+            throw new \RuntimeException('Unable to create a temporary document archive.');
+        }
+        $archivePath = $temporaryPath . '.zip';
+
+        try {
+            if (! unlink($temporaryPath)) {
+                throw new \RuntimeException('Unable to prepare a temporary document archive.');
+            }
+
+            $archive = new \PharData($archivePath, 0, null, \Phar::ZIP);
+            $displayNumber = 0;
+            $addedFiles = 0;
+            foreach ($definitions as $documentKey => $definition) {
+                $displayNumber++;
+                $record = $recordsByKey[$documentKey] ?? null;
+                if ($record === null) {
+                    continue;
+                }
+
+                $storedFilename = basename((string) $record['stored_filename']);
+                $filePath = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'candidate' . DIRECTORY_SEPARATOR
+                    . $candidateId . DIRECTORY_SEPARATOR . $storedFilename;
+                if (! is_file($filePath)) {
+                    log_message('error', 'Unable to find candidate document for bulk download: {path}', ['path' => $filePath]);
+                    throw new \RuntimeException('A stored candidate document is missing.');
+                }
+
+                $extension = strtolower(pathinfo($storedFilename, PATHINFO_EXTENSION));
+                $allowedExtensions = $definition['extensions'] ?? ['pdf'];
+                if (! in_array($extension, $allowedExtensions, true)) {
+                    log_message('error', 'Invalid candidate document extension in bulk download: {path}', ['path' => $filePath]);
+                    throw new \RuntimeException('A stored candidate document has an invalid file extension.');
+                }
+
+                $safeDocumentName = str_replace(['/', '\\', ':', '*', '?', '"', '<', '>', '|'], '-', $definition['name']);
+                $archive->addFile($filePath, $displayNumber . '. ' . $safeDocumentName . '.' . $extension);
+                $addedFiles++;
+            }
+            unset($archive);
+
+            if ($addedFiles === 0) {
+                session()->setFlashdata('error', 'Kandidat ini belum mengunggah dokumen.');
+                return redirect()->to('/admin?candidate=' . $candidateId);
+            }
+
+            $archiveContents = file_get_contents($archivePath);
+            if ($archiveContents === false) {
+                log_message('error', 'Unable to read candidate document archive: {path}', ['path' => $archivePath]);
+                throw new \RuntimeException('Unable to read the candidate document archive.');
+            }
+
+            return $this->response->download('dokumen-kandidat-' . $candidateId . '.zip', $archiveContents, true);
+        } finally {
+            unset($archive);
+            foreach ([$temporaryPath, $archivePath] as $path) {
+                if (is_file($path) && ! unlink($path)) {
+                    log_message('error', 'Unable to remove temporary candidate document archive: {path}', ['path' => $path]);
+                }
+            }
+        }
     }
 
     protected function requireAdmin(): bool

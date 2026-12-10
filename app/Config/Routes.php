@@ -39,4 +39,5 @@ $routes->group('admin', static function ($routes) {
     $routes->get('/', 'Admin::index');
     $routes->post('review', 'Admin::reviewDocument');
     $routes->get('view-upload/(:num)/(:num)', 'Admin::viewCandidateDocument/$1/$2');
+    $routes->get('download-documents/(:num)', 'Admin::downloadCandidateDocuments/$1');
 });
