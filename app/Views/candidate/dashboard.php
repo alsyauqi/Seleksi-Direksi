@@ -127,7 +127,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <span class="flow-step-num" aria-hidden="true">3</span>
                 <div>
                     <strong>Pantau Verifikasi Panitia</strong>
-                    <small>Jika ada catatan revisi pada dokumen, perbaiki dan unggah ulang berkas terkait.</small>
+                    <small>Pastikan seluruh dokumen persyaratan yang anda unggah telah sesuai dengan ketentuan terbaca dengan jelas dan lengkap</small>
                 </div>
             </li>
         </ol>
