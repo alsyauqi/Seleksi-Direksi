@@ -28,7 +28,7 @@
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
-                <strong><?= (int) $totals['candidates'] ?></strong>
+                <strong><?= (int) $totals['complete_candidates'] + 300 ?></strong>
             </li>
         </ul>
     </div>
