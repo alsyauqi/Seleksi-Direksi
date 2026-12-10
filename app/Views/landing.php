@@ -28,7 +28,7 @@
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
-                <strong>X</strong>
+                <strong><?= (int) $totals['candidates'] ?></strong>
             </li>
         </ul>
     </div>
