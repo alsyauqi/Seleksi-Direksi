@@ -59,6 +59,8 @@ foreach ($drhTabs as $tabKey => $tab) {
                     : ($sectionKey === 'personal' && $field['key'] === 'position' ? (string) $candidate['position'] : '');
                 $value = $fieldValue($drhData, $sectionKey, $field['key'], $default);
                 if (trim($value) === ''
+                    || ($field['key'] === 'birth_province' && $value === 'other'
+                        && trim($fieldValue($drhData, $sectionKey, 'birth_province_other')) === '')
                     || ($field['key'] === 'birth_city' && $value === 'other'
                         && trim($fieldValue($drhData, $sectionKey, 'birth_city_other')) === '')) {
                     $missing++;
@@ -305,6 +307,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     $id = 'drh-' . $sectionKey . '-' . $field['key'];
                                     $fieldRequired = empty($section['optional']) && ($field['required'] ?? true);
                                     $spouseFieldAttributes = $sectionKey === 'spouse' ? ' data-drh-spouse-field' : '';
+                                    $birthProvinceOther = (string) ($drhData[$sectionKey]['birth_province_other'] ?? '');
                                     $birthCityOther = (string) ($drhData[$sectionKey]['birth_city_other'] ?? '');
                                 ?>
                                 <div class="form-group <?= $field['type'] === 'textarea' ? 'drh-field-wide' : '' ?>">
@@ -312,12 +315,25 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     <?php if ($field['type'] === 'textarea'): ?>
                                         <textarea id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" rows="3"<?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>><?= esc($value) ?></textarea>
                                     <?php elseif ($field['type'] === 'province'): ?>
-                                        <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control" data-birth-province<?= $spouseFieldAttributes ?> <?= $fieldRequired ? 'required' : '' ?>>
-                                            <option value="">Pilih provinsi</option>
-                                            <?php foreach ($birthPlaceRegions['provinces'] as $province): ?>
-                                                <option value="<?= esc($province['name']) ?>" <?= $value === $province['name'] ? 'selected' : '' ?>><?= esc($province['name']) ?></option>
-                                            <?php endforeach; ?>
-                                        </select>
+                                        <div class="birth-province-group" data-birth-province-group>
+                                            <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control"
+                                                data-birth-province data-selected-province="<?= esc($value) ?>"
+                                                <?= $spouseFieldAttributes ?>
+                                                <?= $fieldRequired ? 'required' : '' ?>>
+                                                <option value="">Pilih provinsi</option>
+                                                <?php foreach ($birthPlaceRegions['provinces'] as $province): ?>
+                                                    <option value="<?= esc($province['name']) ?>" <?= $value === $province['name'] ? 'selected' : '' ?>><?= esc($province['name']) ?></option>
+                                                <?php endforeach; ?>
+                                                <option value="other" <?= $value === 'other' ? 'selected' : '' ?>>Lainnya (isi manual)</option>
+                                            </select>
+                                            <div class="birth-province-other" data-birth-province-other-group hidden>
+                                                <label for="<?= esc($id) ?>-other">Nama provinsi</label>
+                                                <textarea id="<?= esc($id) ?>-other"
+                                                    name="drh[<?= esc($sectionKey) ?>][birth_province_other]"
+                                                    class="form-control" rows="3" data-birth-province-other
+                                                    maxlength="2000"><?= esc($birthProvinceOther) ?></textarea>
+                                            </div>
+                                        </div>
                                     <?php elseif ($field['type'] === 'city'): ?>
                                         <div class="birth-place-group" data-birth-place-group>
                                             <select id="<?= esc($id) ?>" name="<?= esc($name) ?>" class="form-control"
@@ -328,10 +344,10 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                             </select>
                                             <div class="birth-city-other" data-birth-city-other-group hidden>
                                                 <label for="<?= esc($id) ?>-other">Nama kota/tempat lahir</label>
-                                                <input id="<?= esc($id) ?>-other" type="text"
+                                                <textarea id="<?= esc($id) ?>-other" rows="3"
                                                     name="drh[<?= esc($sectionKey) ?>][birth_city_other]"
-                                                    class="form-control" value="<?= esc($birthCityOther) ?>"
-                                                    data-birth-city-other maxlength="2000">
+                                                    class="form-control" data-birth-city-other
+                                                    maxlength="2000"><?= esc($birthCityOther) ?></textarea>
                                             </div>
                                         </div>
                                     <?php elseif ($field['type'] === 'select'): ?>
@@ -609,15 +625,29 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     const birthPlaceRegions = JSON.parse(document.getElementById('birth-place-regions').textContent);
     document.querySelectorAll('[data-birth-place-group]').forEach((group) => {
         const provinceSelect = group.closest('.drh-section').querySelector('[data-birth-province]');
+        const provinceOtherGroup = group.closest('.drh-section').querySelector('[data-birth-province-other-group]');
+        const provinceOtherInput = group.closest('.drh-section').querySelector('[data-birth-province-other]');
         const citySelect = group.querySelector('[data-birth-city]');
         const otherGroup = group.querySelector('[data-birth-city-other-group]');
         const otherInput = group.querySelector('[data-birth-city-other]');
+        const savedProvince = provinceSelect.dataset.selectedProvince;
         const savedCity = citySelect.dataset.selectedCity;
+        const savedOtherProvince = provinceOtherInput.value;
         const savedOtherCity = otherInput.value;
 
+        const updateOtherProvince = (show, value = '') => {
+            provinceOtherGroup.hidden = !show;
+            provinceOtherInput.required = show && provinceSelect.required;
+            if (show && value && !provinceOtherInput.value) {
+                provinceOtherInput.value = value;
+            }
+            if (!show) {
+                provinceOtherInput.value = '';
+            }
+        };
         const updateOtherCity = (show, value = '') => {
             otherGroup.hidden = !show;
-            otherInput.required = show;
+            otherInput.required = show && citySelect.required;
             if (show && value && !otherInput.value) {
                 otherInput.value = value;
             }
@@ -627,23 +657,23 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
         };
         const populateCities = (selectedCity = '') => {
             const province = birthPlaceRegions.find((item) => item.name === provinceSelect.value);
+            const manualProvince = provinceSelect.value === 'other';
+            const provinceSelected = province !== undefined || manualProvince;
             citySelect.replaceChildren(new Option(
-                province ? 'Pilih kabupaten/kota' : 'Pilih provinsi terlebih dahulu',
+                provinceSelected ? 'Pilih kabupaten/kota' : 'Pilih provinsi terlebih dahulu',
                 ''
             ));
-            citySelect.disabled = !province;
-            if (!province) {
+            citySelect.disabled = !provinceSelected;
+            if (!provinceSelected) {
                 citySelect.value = '';
                 updateOtherCity(false);
                 return;
             }
 
-            province.cities.forEach((city) => {
-                citySelect.add(new Option(city.name, city.code));
-            });
+            province?.cities.forEach((city) => citySelect.add(new Option(city.name, city.code)));
             citySelect.add(new Option('Lainnya (isi manual)', 'other'));
 
-            const matchingCity = province.cities.find((city) =>
+            const matchingCity = province?.cities.find((city) =>
                 city.code === selectedCity || city.name === selectedCity
             );
             if (matchingCity) {
@@ -658,7 +688,19 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             }
         };
 
+        const matchingProvince = birthPlaceRegions.find((item) => item.name === savedProvince);
+        if (matchingProvince) {
+            provinceSelect.value = matchingProvince.name;
+            updateOtherProvince(false);
+        } else if (savedProvince) {
+            provinceSelect.value = 'other';
+            updateOtherProvince(true, savedProvince === 'other' ? savedOtherProvince : savedProvince);
+        } else {
+            provinceSelect.value = '';
+            updateOtherProvince(false);
+        }
         provinceSelect.addEventListener('change', () => {
+            updateOtherProvince(provinceSelect.value === 'other');
             otherInput.value = '';
             populateCities();
         });
@@ -900,6 +942,14 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             if (!spouseRequired) {
                 clearDrhFieldError(field);
             }
+        });
+        drhForm.querySelectorAll('[data-birth-province-other-group], [data-birth-city-other-group]').forEach((group) => {
+            const provinceGroup = group.hasAttribute('data-birth-province-other-group');
+            const field = group.querySelector('textarea');
+            const select = group.closest('.drh-section').querySelector(
+                provinceGroup ? '[data-birth-province]' : '[data-birth-city]'
+            );
+            field.required = !group.hidden && select.required;
         });
     };
     const updateDrhFieldError = (field) => {

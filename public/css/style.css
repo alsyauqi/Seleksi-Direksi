@@ -985,8 +985,9 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
 }
 
 /* Birth place */
-.birth-place-group, .birth-city-other { display: grid; gap: var(--s3); }
+.birth-place-group, .birth-province-group, .birth-city-other, .birth-province-other { display: grid; gap: var(--s3); }
 .birth-city-other[hidden] { display: none !important; }
+.birth-province-other[hidden] { display: none !important; }
 
 /* Segmented radio (gender etc.) */
 .segmented-options { display: flex; gap: var(--s2); flex-wrap: wrap; }

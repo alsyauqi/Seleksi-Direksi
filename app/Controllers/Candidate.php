@@ -436,39 +436,52 @@ class Candidate extends BaseController
 
         foreach (['personal', 'spouse'] as $sectionKey) {
             $locationError = null;
-            $provinceName = $clean[$sectionKey]['birth_province'] ?? '';
+            $provinceValue = $clean[$sectionKey]['birth_province'] ?? '';
             $cityValue = $clean[$sectionKey]['birth_city'] ?? '';
-            if ($provinceName === '' || $cityValue === '') {
-                continue;
-            }
-
-            $province = $provincesByName[$provinceName] ?? null;
-            if ($province === null) {
-                $locationError = 'Provinsi tempat lahir tidak valid.';
-            } elseif ($cityValue === 'other') {
-                $submittedSection = $submitted[$sectionKey] ?? [];
-                $submittedSection = is_array($submittedSection) ? $submittedSection : [];
-                $otherCity = $submittedSection['birth_city_other'] ?? '';
-                $otherCity = is_scalar($otherCity) ? mb_substr(trim((string) $otherCity), 0, 2000) : '';
-                if ($otherCity === '') {
-                    $locationError = 'Nama kota/tempat lahir lainnya wajib diisi.';
-                } else {
-                    $clean[$sectionKey]['birth_city'] = $otherCity;
-                    $locationError = null;
-                }
-            } else {
-                $selectedCity = null;
-                foreach ($province['cities'] as $city) {
-                    if ($city['code'] === $cityValue || $city['name'] === $cityValue) {
-                        $selectedCity = $city;
-                        break;
+            $submittedSection = $submitted[$sectionKey] ?? [];
+            $submittedSection = is_array($submittedSection) ? $submittedSection : [];
+            if ($provinceValue === 'other') {
+                $otherProvince = $submittedSection['birth_province_other'] ?? '';
+                $otherProvince = is_scalar($otherProvince) ? mb_substr(trim((string) $otherProvince), 0, 2000) : '';
+                if ($otherProvince === '') {
+                    $locationError = 'Nama provinsi lainnya wajib diisi.';
+                } elseif ($cityValue === 'other') {
+                    $otherCity = $submittedSection['birth_city_other'] ?? '';
+                    $otherCity = is_scalar($otherCity) ? mb_substr(trim((string) $otherCity), 0, 2000) : '';
+                    if ($otherCity === '') {
+                        $locationError = 'Nama kota/tempat lahir lainnya wajib diisi.';
+                    } else {
+                        $clean[$sectionKey]['birth_province'] = $otherProvince;
+                        $clean[$sectionKey]['birth_city'] = $otherCity;
                     }
-                }
-                if ($selectedCity === null) {
+                } elseif ($cityValue !== '') {
                     $locationError = 'Kota/kabupaten tidak sesuai dengan provinsi yang dipilih.';
+                }
+            } elseif ($provinceValue !== '' && $cityValue !== '') {
+                $province = $provincesByName[$provinceValue] ?? null;
+                if ($province === null) {
+                    $locationError = 'Provinsi tempat lahir tidak valid.';
+                } elseif ($cityValue === 'other') {
+                    $otherCity = $submittedSection['birth_city_other'] ?? '';
+                    $otherCity = is_scalar($otherCity) ? mb_substr(trim((string) $otherCity), 0, 2000) : '';
+                    if ($otherCity === '') {
+                        $locationError = 'Nama kota/tempat lahir lainnya wajib diisi.';
+                    } else {
+                        $clean[$sectionKey]['birth_city'] = $otherCity;
+                    }
                 } else {
-                    $clean[$sectionKey]['birth_city'] = $selectedCity['name'];
-                    $locationError = null;
+                    $selectedCity = null;
+                    foreach ($province['cities'] as $city) {
+                        if ($city['code'] === $cityValue || $city['name'] === $cityValue) {
+                            $selectedCity = $city;
+                            break;
+                        }
+                    }
+                    if ($selectedCity === null) {
+                        $locationError = 'Kota/kabupaten tidak sesuai dengan provinsi yang dipilih.';
+                    } else {
+                        $clean[$sectionKey]['birth_city'] = $selectedCity['name'];
+                    }
                 }
             }
 
@@ -585,6 +598,10 @@ class Candidate extends BaseController
                     : (is_scalar($value) ? mb_substr(trim((string) $value), 0, 2000) : '');
             }
             if (in_array($sectionKey, ['personal', 'spouse'], true)) {
+                $otherProvince = $input['birth_province_other'] ?? '';
+                $clean[$sectionKey]['birth_province_other'] = is_scalar($otherProvince)
+                    ? mb_substr(trim((string) $otherProvince), 0, 2000)
+                    : '';
                 $otherCity = $input['birth_city_other'] ?? '';
                 $clean[$sectionKey]['birth_city_other'] = is_scalar($otherCity)
                     ? mb_substr(trim((string) $otherCity), 0, 2000)
