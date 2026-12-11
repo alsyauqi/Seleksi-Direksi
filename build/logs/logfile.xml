@@ -1,65 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="CandidateDocumentCatalogTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" tests="6" assertions="55" errors="0" failures="3" skipped="0" time="0.036565">
-    <testcase name="testRequiredDocumentsHaveTwoMegabyteMaximum" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="11" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="16" time="0.017318"/>
-    <testcase name="testOnlyPhotoAllowsJpgAndAllOtherDocumentsAllowPdf" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="20" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="2" time="0.010272">
-      <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testOnlyPhotoAllowsJpgAndAllOtherDocumentsAllowPdf&#13;
-Failed asserting that two strings are identical.
---- Expected
-+++ Actual
-@@ @@
--'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;'
-+'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG'
-&#13;
-C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:25</failure>
-    </testcase>
-    <testcase name="testDownloadableFormFilesAreConfigured" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="33" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="9" time="0.001891">
-      <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testDownloadableFormFilesAreConfigured&#13;
-Failed asserting that 'SURAT IZIN MENGIKUTI SELEKSI DEWAN DIREKSI.docx' is null.
-&#13;
-C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:45</failure>
-    </testcase>
-    <testcase name="testCandidateDocumentCatalogFollowsRequestedNumberedOrder" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="52" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.001829">
-      <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testCandidateDocumentCatalogFollowsRequestedNumberedOrder&#13;
-Failed asserting that two arrays are identical.
---- Expected
-+++ Actual
-@@ @@
- Array &amp;0 [
--    0 =&gt; 'Kartu Tanda Penduduk (KTP) dengan format PDF;',
--    1 =&gt; 'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF;',
--    2 =&gt; 'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;',
--    3 =&gt; 'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF;',
--    4 =&gt; 'Daftar Riwayat Hidup (DRH) dengan format PDF;',
-+    0 =&gt; 'Kartu Tanda Penduduk (KTP) dengan format PDF',
-+    1 =&gt; 'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF',
-+    2 =&gt; 'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG',
-+    3 =&gt; 'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF',
-+    4 =&gt; 'Daftar Riwayat Hidup (DRH) dengan format PDF',
-     5 =&gt; 'Surat Keterangan Kesehatan (digabung menjadi 1 file dengan format PDF) yang terdiri atas:',
--    6 =&gt; 'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;',
--    7 =&gt; 'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
--    8 =&gt; 'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
--    9 =&gt; 'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
--    10 =&gt; 'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
--    11 =&gt; 'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
--    12 =&gt; 'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
--    13 =&gt; 'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000;',
--    14 =&gt; 'Surat izin atasan langsung bagi pelamar ASN.',
-+    6 =&gt; 'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF',
-+    7 =&gt; 'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
-+    8 =&gt; 'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
-+    9 =&gt; 'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000',
-+    10 =&gt; 'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000',
-+    11 =&gt; 'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000',
-+    12 =&gt; 'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000',
-+    13 =&gt; 'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000',
-+    14 =&gt; 'Surat izin atasan langsung bagi pelamar ASN',
- ]
-&#13;
-C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:60</failure>
-    </testcase>
-    <testcase name="testPositionSpecificDocumentsAreOnlyForFinanceAndHrDirectors" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="84" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="26" time="0.004542"/>
-    <testcase name="testDrhDocumentKeyConstant" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="116" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.000714"/>
+  <testsuite name="CandidateDrhPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" tests="4" assertions="30" errors="0" failures="0" skipped="0" time="2.338851">
+    <testcase name="testAddressTextUsesTheSameVerticalSpacingAsRuledLines" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="11" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="11" time="1.831538"/>
+    <testcase name="testGenerateCreatesValidPdfUsingArialFont" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="69" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="13" time="0.269703"/>
+    <testcase name="testRegeneratingPdfUsesUpdatedDrhData" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="184" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="2" time="0.154806"/>
+    <testcase name="testGenerateEmbedsCandidatePhotoWhenProvided" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="208" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="4" time="0.082804"/>
   </testsuite>
 </testsuites>

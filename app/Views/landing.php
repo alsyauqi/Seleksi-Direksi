@@ -226,13 +226,6 @@
         <div class="timeline-item">
             <span class="timeline-step">05</span>
             <div>
-                <h4>Tes Kesehatan</h4>
-                <p>Pemeriksaan kondisi fisik dan mental untuk memastikan kandidat mampu menjalankan tugas secara optimal. </p>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <span class="timeline-step">06</span>
-            <div>
                 <h4>Uji Kelayakan dan Kepatutan</h4>
                 <p>Evaluasi integritas, rekam jejak, serta komitmen moral kandidat terhadap nilai-nilai organisasi dan jabatan yang dilamar. </p>
             </div>

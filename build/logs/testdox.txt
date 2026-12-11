@@ -1,8 +1,6 @@
-Candidate Document Catalog
- [x] Required documents have two megabyte maximum
- [ ] Only photo allows jpg and all other documents allow pdf
- [ ] Downloadable form files are configured
- [ ] Candidate document catalog follows requested numbered order
- [x] Position specific documents are only for finance and hr directors
- [x] Drh document key constant
+Candidate Drh Pdf Generator
+ [x] Address text uses the same vertical spacing as ruled lines
+ [x] Generate creates valid pdf using arial font
+ [x] Regenerating pdf uses updated drh data
+ [x] Generate embeds candidate photo when provided
 
