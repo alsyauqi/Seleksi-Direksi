@@ -57,6 +57,7 @@ $drhFieldLabels = [
 ];
 $candidatePositions = array_values(array_unique(array_filter(array_column($candidates, 'position'))));
 sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
+$savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
 ?>
 <div class="dashboard-shell admin-dashboard-shell">
     <!-- Header -->
@@ -362,7 +363,8 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                 default => '—',
                                             };
                                         ?>
-                                        <article class="admin-document-card" data-review="<?= esc($document['review_status']) ?>">
+                                        <?php $justSavedReview = $savedReviewTarget === $selected['id'] . ':' . $document['id']; ?>
+                                        <article id="review-document-<?= (int) $document['id'] ?>" class="admin-document-card" data-review="<?= esc($document['review_status']) ?>">
                                             <div class="admin-document-heading">
                                                 <div>
                                                     <strong><?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?></strong>
@@ -393,11 +395,10 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                                                         Pratinjau
                                                     </a>
-                                                    <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form">
+                                                    <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form" <?= $justSavedReview ? 'hidden' : '' ?>>
                                                         <?= csrf_field() ?>
                                                         <input type="hidden" name="candidate_id" value="<?= (int) $selected['id'] ?>">
                                                         <input type="hidden" name="document_key" value="<?= (int) $document['id'] ?>">
-                                                        <input type="hidden" name="return_tab" value="<?= esc($panelKey) ?>">
                                                         <div class="review-form-fields">
                                                             <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" aria-controls="review-note-field-<?= (int) $document['id'] ?>" required>
                                                                 <option value="" <?= in_array($document['review_status'], ['pending', 'not_uploaded'], true) ? 'selected' : '' ?> disabled>Pilih hasil review</option>
@@ -415,6 +416,11 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                                                             </button>
                                                         </div>
                                                     </form>
+                                                    <?php if ($justSavedReview): ?>
+                                                        <button type="button" class="btn btn-outline btn-small" data-review-edit-trigger aria-controls="review-action-<?= (int) $document['id'] ?>">
+                                                            Ubah hasil review
+                                                        </button>
+                                                    <?php endif; ?>
                                                 </div>
                                                 <?php if ($document['review_status'] === 'revision' && $document['review_note']): ?>
                                                     <div class="doc-review-note">
@@ -556,6 +562,7 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
             const action = form.querySelector('.review-action');
             const note = form.querySelector('.review-note');
             const noteField = form.querySelector('.review-note-field');
+            const editButton = form.parentElement.querySelector('[data-review-edit-trigger]');
             const updateRequirement = () => {
                 const needsNote = action.value === 'revision';
                 noteField.hidden = !needsNote;
@@ -565,6 +572,11 @@ sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
                 }
             };
             action.addEventListener('change', updateRequirement);
+            editButton?.addEventListener('click', () => {
+                form.hidden = false;
+                editButton.hidden = true;
+                action.focus({ preventScroll: true });
+            });
             updateRequirement();
         });
     };

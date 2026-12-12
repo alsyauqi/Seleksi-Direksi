@@ -159,11 +159,7 @@ class Admin extends BaseController
         $documentKey = (int) $this->request->getPost('document_key');
         $action = (string) $this->request->getPost('action');
         $note = trim((string) $this->request->getPost('review_note'));
-        $returnTab = (string) $this->request->getPost('return_tab');
-        if (! in_array($returnTab, ['personal', 'drh', 'required'], true)) {
-            $returnTab = 'personal';
-        }
-        $returnUrl = '/admin?candidate=' . $candidateId . '#admin-' . $returnTab;
+        $returnUrl = '/admin?candidate=' . $candidateId . '#review-document-' . $documentKey;
         $db = db_connect();
         $candidate = $db->table('portal_users')
             ->where('id', $candidateId)
@@ -206,6 +202,7 @@ class Admin extends BaseController
             $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action);
         }
 
+        session()->setFlashdata('saved_review_target', $candidateId . ':' . $documentKey);
         session()->setFlashdata('success', 'Hasil review dokumen berhasil disimpan.');
         return redirect()->to($returnUrl);
     }

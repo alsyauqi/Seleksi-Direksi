@@ -1195,6 +1195,7 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--brand); }
     grid-template-columns: minmax(130px, 0.65fr) minmax(170px, 1.3fr) auto;
     align-items: start; gap: var(--s2);
 }
+.admin-review-form[hidden] { display: none; }
 .admin-review-form .form-control { min-width: 0; padding: 8px var(--s3); font-size: var(--text-sm); }
 
 /* Admin stats header */
