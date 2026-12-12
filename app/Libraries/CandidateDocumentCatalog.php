@@ -40,12 +40,22 @@ class CandidateDocumentCatalog
         ];
     }
 
-    public static function forPosition(string $position): array
+    public static function forPosition(string $position, string $occupation = ''): array
     {
+        $occupationIndicatesNonPns = preg_match(
+            '/(?<![\p{L}\p{N}])(?:non|bukan)\s*[- ]*\s*(?:PNS|ASN|pegawai\s+negeri\s+sipil|aparatur\s+sipil\s+negara)(?![\p{L}\p{N}])/iu',
+            $occupation
+        ) === 1;
+        $occupationIndicatesPns = ! $occupationIndicatesNonPns && preg_match(
+            '/(?<![\p{L}\p{N}])(?:PNS|ASN|pegawai\s+negeri\s+sipil|aparatur\s+sipil\s+negara)(?![\p{L}\p{N}])/iu',
+            $occupation
+        ) === 1;
+
         return array_filter(
             self::all(),
             static fn (array $document): bool => ! isset($document['positions'])
                 || in_array($position, $document['positions'], true)
+                || $occupationIndicatesPns
         );
     }
 }

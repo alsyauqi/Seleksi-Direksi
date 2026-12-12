@@ -55,4 +55,30 @@ abstract class BaseController extends Controller
 
         // E.g.: $this->session = \Config\Services::session();
     }
+
+    /**
+     * @param list<int> $candidateIds
+     * @return array<int, string>
+     */
+    protected function candidateOccupations(array $candidateIds): array
+    {
+        if ($candidateIds === []) {
+            return [];
+        }
+
+        $builder = db_connect()->table('candidate_registration_forms')
+            ->select('candidate_id, form_data')
+            ->whereIn('candidate_id', $candidateIds);
+
+        $occupations = [];
+        foreach ($builder->get()->getResultArray() as $record) {
+            $formData = json_decode($record['form_data'], true);
+            $occupation = is_array($formData) && is_scalar($formData['occupation'] ?? null)
+                ? trim((string) $formData['occupation'])
+                : '';
+            $occupations[(int) $record['candidate_id']] = $occupation;
+        }
+
+        return $occupations;
+    }
 }

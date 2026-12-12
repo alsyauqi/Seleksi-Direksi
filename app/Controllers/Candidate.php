@@ -20,7 +20,9 @@ class Candidate extends BaseController
         }
 
         $applicationPosition = (string) session()->get('applied_position');
-        $documents = $this->buildDocumentList($applicationPosition);
+        $candidateId = (int) session()->get('user_id');
+        $occupation = $this->candidateOccupations([$candidateId])[$candidateId] ?? '';
+        $documents = $this->buildDocumentList($applicationPosition, $occupation);
         $birthPlaceRegions = $this->birthPlaceRegions();
         $profile = db_connect()->table('candidate_profile_data')
             ->where('candidate_id', (int) session()->get('user_id'))
@@ -176,7 +178,9 @@ class Candidate extends BaseController
             return redirect()->to('/candidate/position');
         }
 
-        $documents = $this->buildDocumentList((string) session()->get('applied_position'));
+        $candidateId = (int) session()->get('user_id');
+        $occupation = $this->candidateOccupations([$candidateId])[$candidateId] ?? '';
+        $documents = $this->buildDocumentList((string) session()->get('applied_position'), $occupation);
         $completedCount = count(array_filter($documents, static fn ($document) => $document['uploaded']));
 
         return view('candidate/upload_documents', [
@@ -211,7 +215,11 @@ class Candidate extends BaseController
             true
         );
         $missingDocuments = [];
-        $documentDefinitions = CandidateDocumentCatalog::forPosition((string) session()->get('applied_position'));
+        $occupation = $this->candidateOccupations([$candidateId])[$candidateId] ?? '';
+        $documentDefinitions = CandidateDocumentCatalog::forPosition(
+            (string) session()->get('applied_position'),
+            $occupation
+        );
         foreach ($documentDefinitions as $documentKey => $definition) {
             $file = $files[$documentKey] ?? null;
             if (! isset($storedDocumentKeys[$documentKey])
@@ -319,7 +327,7 @@ class Candidate extends BaseController
         }
 
         if ($uploadedFiles !== []) {
-            $allDocuments = $this->buildDocumentList((string) session()->get('applied_position'));
+            $allDocuments = $this->buildDocumentList((string) session()->get('applied_position'), $occupation);
             $emailSent = $this->sendUploadThankYouEmail($uploadedFiles, $allDocuments);
             $successMessage = count($uploadedFiles) . ' dokumen berhasil diunggah.';
             if ($emailSent) {
@@ -691,7 +699,7 @@ class Candidate extends BaseController
         return $this->streamDocument($candidateId, $document['stored_filename'], true);
     }
 
-    protected function buildDocumentList(string $position): array
+    protected function buildDocumentList(string $position, string $occupation): array
     {
         $candidateId = (int) session()->get('user_id');
         $storedRows = db_connect()->table('candidate_documents')
@@ -704,7 +712,7 @@ class Candidate extends BaseController
 
         $documents = [];
         $displayNumber = 0;
-        foreach (CandidateDocumentCatalog::forPosition($position) as $documentKey => $definition) {
+        foreach (CandidateDocumentCatalog::forPosition($position, $occupation) as $documentKey => $definition) {
             $displayNumber++;
             $upload = $stored[$documentKey] ?? null;
             $generatedDownloads = [

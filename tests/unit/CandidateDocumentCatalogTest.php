@@ -113,6 +113,30 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
         }
     }
 
+    public function testPnsDocumentsAreRequiredWhenOccupationIdentifiesPnsOrAsn(): void
+    {
+        foreach ([
+            'Pegawai Negeri Sipil',
+            'PNS',
+            'Aparatur Sipil Negara',
+            'ASN',
+            'pegawai negeri sipil (PNS)',
+        ] as $occupation) {
+            $documents = CandidateDocumentCatalog::forPosition('Direktur Utama', $occupation);
+
+            $this->assertArrayHasKey(8, $documents, "SK Pangkat Terakhir should be required for '{$occupation}'");
+            $this->assertArrayHasKey(9, $documents, "SK Jabatan Terakhir should be required for '{$occupation}'");
+            $this->assertArrayHasKey(16, $documents, "Surat izin atasan should be required for '{$occupation}'");
+        }
+
+        foreach (['Pegawai Swasta', 'Pegawai Non-ASN', 'PNSN'] as $occupation) {
+            $otherOccupationDocuments = CandidateDocumentCatalog::forPosition('Direktur Utama', $occupation);
+            $this->assertArrayNotHasKey(8, $otherOccupationDocuments);
+            $this->assertArrayNotHasKey(9, $otherOccupationDocuments);
+            $this->assertArrayNotHasKey(16, $otherOccupationDocuments);
+        }
+    }
+
     public function testDrhDocumentKeyConstant(): void
     {
         $this->assertSame(15, CandidateDocumentCatalog::DRH_DOCUMENT_KEY);

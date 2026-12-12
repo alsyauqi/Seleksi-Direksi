@@ -18,6 +18,10 @@ class Admin extends BaseController
             ->where('role', 'candidate')
             ->orderBy('created_at', 'DESC')
             ->get()->getResultArray();
+        $occupations = $this->candidateOccupations(array_map(
+            static fn (array $user): int => (int) $user['id'],
+            $users
+        ));
         $allDocuments = $db->table('candidate_documents')->get()->getResultArray();
         $documentsByCandidate = [];
         foreach ($allDocuments as $document) {
@@ -28,7 +32,8 @@ class Admin extends BaseController
         $totalUploaded = 0;
         $totalCompleteCandidates = 0;
         foreach ($users as $user) {
-            $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''));
+            $occupation = $occupations[(int) $user['id']] ?? '';
+            $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''), $occupation);
             $applicableKeys = array_fill_keys(array_keys($catalog), true);
             $docs = array_intersect_key($documentsByCandidate[(int) $user['id']] ?? [], $applicableKeys);
             $uploaded = count($docs);
@@ -42,6 +47,7 @@ class Admin extends BaseController
                 'fullname' => $user['fullname'],
                 'email' => $user['email'],
                 'position' => (string) ($user['applied_position'] ?? ''),
+                'occupation' => $occupation,
                 'created_at' => $user['created_at'],
                 'uploaded_count' => $uploaded,
                 'document_total' => count($catalog),
@@ -62,10 +68,12 @@ class Admin extends BaseController
 
         $selectedDocuments = [];
         $drhData = [];
-        $documentTotal = $selected ? count(CandidateDocumentCatalog::forPosition($selected['position'])) : count(CandidateDocumentCatalog::all());
+        $documentTotal = $selected
+            ? count(CandidateDocumentCatalog::forPosition($selected['position'], $selected['occupation']))
+            : count(CandidateDocumentCatalog::all());
         if ($selected) {
             $displayNumber = 0;
-            foreach (CandidateDocumentCatalog::forPosition($selected['position']) as $key => $definition) {
+            foreach (CandidateDocumentCatalog::forPosition($selected['position'], $selected['occupation']) as $key => $definition) {
                 $displayNumber++;
                 $record = $documentsByCandidate[$selectedId][$key] ?? null;
                 $selectedDocuments[] = [
@@ -165,8 +173,11 @@ class Admin extends BaseController
             ->where('id', $candidateId)
             ->where('role', 'candidate')
             ->get()->getRowArray();
+        $occupation = $candidate
+            ? ($this->candidateOccupations([$candidateId])[$candidateId] ?? '')
+            : '';
         $catalog = $candidate
-            ? CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''))
+            ? CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''), $occupation)
             : [];
 
         if (! isset($catalog[$documentKey]) || ! in_array($action, ['approved', 'revision'], true)
@@ -258,7 +269,8 @@ class Admin extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
-        $definitions = CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''));
+        $occupation = $this->candidateOccupations([$candidateId])[$candidateId] ?? '';
+        $definitions = CandidateDocumentCatalog::forPosition((string) ($candidate['applied_position'] ?? ''), $occupation);
         $records = $db->table('candidate_documents')
             ->where('candidate_id', $candidateId)
             ->get()->getResultArray();

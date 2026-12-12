@@ -13,6 +13,10 @@ class Home extends BaseController
             ->table('portal_users')
             ->where('role', 'candidate')
             ->get()->getResultArray();
+        $occupations = $this->candidateOccupations(array_map(
+            static fn (array $user): int => (int) $user['id'],
+            $users
+        ));
         $documents = $db->table('candidate_documents')->get()->getResultArray();
         $documentsByCandidate = [];
         foreach ($documents as $document) {
@@ -21,7 +25,10 @@ class Home extends BaseController
 
         $completeCandidateCount = 0;
         foreach ($users as $user) {
-            $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''));
+            $catalog = CandidateDocumentCatalog::forPosition(
+                (string) ($user['applied_position'] ?? ''),
+                $occupations[(int) $user['id']] ?? ''
+            );
             $applicableKeys = array_fill_keys(array_keys($catalog), true);
             $candidateDocuments = array_intersect_key(
                 $documentsByCandidate[(int) $user['id']] ?? [],
