@@ -494,6 +494,9 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     $savedDocumentLabel = $document['uploaded'] ? 'Berkas telah diunggah' : 'Belum diunggah';
                                     $documentSearchText = $document['display_number'] . ' ' . $document['display_name']
                                         . ' ' . implode(' ', $document['sub_items']);
+                                    $isDrhDocument = (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY;
+                                    $showDownloadLink = $document['download_url'] !== null
+                                        && (! $isDrhDocument || $document['generated']);
                             ?>
                                     <div class="doc-upload-item" id="candidate-document-<?= (int) $document['id'] ?>" data-status="<?= $document['uploaded'] ? 'uploaded' : 'pending' ?>" data-uploaded="<?= $document['uploaded'] ? '1' : '0' ?>" data-required="<?= empty($document['additional']) ? '1' : '0' ?>" data-review="<?= $document['uploaded'] ? 'uploaded' : 'none' ?>" data-doc-name="<?= esc(mb_strtolower($documentSearchText, 'UTF-8')) ?>">
                                 <div class="doc-header-row">
@@ -510,7 +513,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                                 <?php endif; ?>
                                             </div>
                                         </div>
-                                    <?php if ($document['download_url']): ?>
+                                    <?php if ($showDownloadLink): ?>
                                         <div class="doc-download-links">
                                             <a href="<?= esc($document['download_url']) ?>" class="btn btn-secondary btn-small" target="_blank" rel="noopener noreferrer" <?= $document['generated'] ? '' : 'download' ?>>
                                                 <?= $document['generated'] ? 'Unduh Dokumen yang telah terisi secara Otomatis' : 'Unduh Form' ?>
@@ -527,7 +530,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                     </span>
                                     <span class="selected-file-name" data-saved-name="<?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?>"><?= esc($document['original_name'] ?? 'Belum ada file dipilih') ?></span>
                                 </div>
-                                <?php if ((int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY): ?>
+                                <?php if ($isDrhDocument): ?>
                                     <p class="doc-review-note">
                                         <?= $document['generated']
                                             ? 'PDF ini terisi otomatis dari data Daftar Riwayat Hidup yang disimpan.'
@@ -547,7 +550,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                 <?php endif; ?>
                                 <?php if ($missingRequiredDocumentCount > 0): ?>
                                     <label class="document-file-picker">
-                                        <span><?= (int) $document['id'] === \App\Libraries\CandidateDocumentCatalog::DRH_DOCUMENT_KEY ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                                        <span><?= $isDrhDocument ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
                                         <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
                                     </label>
                                 <?php endif; ?>
