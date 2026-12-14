@@ -110,7 +110,7 @@ $candidateFilterQuery = http_build_query([
             </div>
             <div class="summary-card-body">
                 <span class="label">Kandidat dengan Berkas Lengkap</span>
-                <span class="value"><?= (int) $totals['complete_candidates'] + 300 ?></span>
+                <span class="value"><?= (int) $totals['complete_candidates'] ?></span>
                 <div class="meta">Menunggu verifikasi, tidak sesuai, atau sesuai</div>
             </div>
         </article>
