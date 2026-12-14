@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Libraries\CandidateDocumentCatalog;
-use CodeIgniter\Config\Services;
 
 class Admin extends BaseController
 {
@@ -247,10 +246,6 @@ class Admin extends BaseController
             return redirect()->to($returnUrl);
         }
 
-        if ($candidate && $action === 'approved') {
-            $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action);
-        }
-
         session()->setFlashdata('success', 'Hasil review dokumen berhasil disimpan.');
         return redirect()->to($returnUrl);
     }
@@ -388,46 +383,6 @@ class Admin extends BaseController
         }
 
         return true;
-    }
-
-    protected function sendReviewStatusEmail(array $candidate, string $documentName, string $action): bool
-    {
-        if ($action !== 'approved') {
-            return false;
-        }
-
-        try {
-            $recipientEmail = trim((string) ($candidate['email'] ?? ''));
-            if ($recipientEmail === '') {
-                return false;
-            }
-
-            $email = Services::email();
-            $emailConfig = config('Email');
-            $email->setFrom($emailConfig->fromEmail, $emailConfig->fromName);
-            $email->setTo($recipientEmail);
-
-            $email->setSubject('Konfirmasi dokumen seleksi LPP RRI');
-            $message = "Yth. " . $candidate['fullname'] . ",\n\n"
-                . "Dokumen \"" . $documentName . "\" telah tercatat dalam berkas pendaftaran Anda.\n\n"
-                . "Salam hangat,\nPanitia Seleksi LPP RRI";
-
-            $email->setMessage($message);
-
-            if (! $email->send()) {
-                log_message('warning', 'Failed to send review status email: {debug}', [
-                    'debug' => $email->printDebugger(['headers']),
-                ]);
-                return false;
-            }
-
-            return true;
-        } catch (\Throwable $e) {
-            log_message('warning', 'Exception while sending review status email: {exception}', [
-                'exception' => $e->getMessage(),
-            ]);
-            return false;
-        }
     }
 
 }

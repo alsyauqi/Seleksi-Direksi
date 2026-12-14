@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="AdminReviewDisplayTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.029614">
-    <testcase name="testSavedReviewShowsTheNoteAndCollapsesTheReviewForm" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" line="10" class="AdminReviewDisplayTest" classname="AdminReviewDisplayTest" assertions="7" time="0.029614"/>
+  <testsuite name="AdminReviewDisplayTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="1.525880">
+    <testcase name="testSavedReviewShowsTheNoteAndCollapsesTheReviewForm" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" line="10" class="AdminReviewDisplayTest" classname="AdminReviewDisplayTest" assertions="7" time="1.525880"/>
   </testsuite>
 </testsuites>
