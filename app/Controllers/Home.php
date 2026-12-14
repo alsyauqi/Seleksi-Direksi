@@ -34,12 +34,8 @@ class Home extends BaseController
                 $documentsByCandidate[(int) $user['id']] ?? [],
                 $applicableKeys
             );
-            $revisions = count(array_filter(
-                $candidateDocuments,
-                static fn ($document) => $document['review_status'] === 'revision'
-            ));
 
-            if (count($candidateDocuments) === count($catalog) && $revisions === 0) {
+            if (count($candidateDocuments) === count($catalog)) {
                 $completeCandidateCount++;
             }
         }

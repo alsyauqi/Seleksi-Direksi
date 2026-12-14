@@ -1,6 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="AdminReviewDisplayTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="1.525880">
-    <testcase name="testSavedReviewShowsTheNoteAndCollapsesTheReviewForm" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" line="10" class="AdminReviewDisplayTest" classname="AdminReviewDisplayTest" assertions="7" time="1.525880"/>
+  <testsuite name="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\phpunit.xml.dist" tests="25" assertions="150" errors="4" failures="3" skipped="0" time="3.732678">
+    <testsuite name="App" tests="25" assertions="150" errors="4" failures="3" skipped="0" time="3.732678">
+      <testsuite name="ExampleDatabaseTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.000000">
+        <testcase name="testModelFindAll" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" line="17" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="0" time="0.000000">
+          <error type="CodeIgniter\Database\Exceptions\DatabaseException">ExampleDatabaseTest::testModelFindAll&#13;
+CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.&#13;
+Main connection [SQLite3]: Class "SQLite3" not found
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php:457
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:60
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php:82
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php:58
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php:251</error>
+        </testcase>
+        <testcase name="testSoftDeleteLeavesRow" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\database\ExampleDatabaseTest.php" line="28" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="0" time="0.000000">
+          <error type="CodeIgniter\Database\Exceptions\DatabaseException">ExampleDatabaseTest::testSoftDeleteLeavesRow&#13;
+CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.&#13;
+Main connection [SQLite3]: Class "SQLite3" not found
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\BaseConnection.php:457
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Database\SQLite3\Connection.php:60
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php:82
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\DatabaseTestTrait.php:58
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\system\Test\CIUnitTestCase.php:251</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="ExampleSessionTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\session\ExampleSessionTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.035615">
+        <testcase name="testSessionSimple" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\session\ExampleSessionTest.php" line="11" class="ExampleSessionTest" classname="ExampleSessionTest" assertions="1" time="0.035615"/>
+      </testsuite>
+      <testsuite name="AdminDrhDisplayTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminDrhDisplayTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.094277">
+        <testcase name="testBirthCityRegionCodeIsDisplayedAsItsName" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminDrhDisplayTest.php" line="11" class="AdminDrhDisplayTest" classname="AdminDrhDisplayTest" assertions="1" time="0.094277"/>
+      </testsuite>
+      <testsuite name="AdminReviewDisplayTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.013587">
+        <testcase name="testSavedReviewShowsTheNoteAndCollapsesTheReviewForm" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\AdminReviewDisplayTest.php" line="10" class="AdminReviewDisplayTest" classname="AdminReviewDisplayTest" assertions="7" time="0.013587"/>
+      </testsuite>
+      <testsuite name="CandidateDocumentCatalogTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" tests="7" assertions="79" errors="0" failures="3" skipped="0" time="0.510184">
+        <testcase name="testRequiredDocumentsHaveTwoMegabyteMaximum" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="11" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="16" time="0.054148"/>
+        <testcase name="testOnlyPhotoAllowsJpgAndAllOtherDocumentsAllowPdf" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="20" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="2" time="0.281411">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testOnlyPhotoAllowsJpgAndAllOtherDocumentsAllowPdf&#13;
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;'
++'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG'
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:25</failure>
+        </testcase>
+        <testcase name="testDownloadableFormFilesAreConfigured" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="33" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="9" time="0.020789">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testDownloadableFormFilesAreConfigured&#13;
+Failed asserting that 'SURAT IZIN MENGIKUTI SELEKSI DEWAN DIREKSI.docx' is null.
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:45</failure>
+        </testcase>
+        <testcase name="testCandidateDocumentCatalogFollowsRequestedNumberedOrder" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="52" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.002952">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">CandidateDocumentCatalogTest::testCandidateDocumentCatalogFollowsRequestedNumberedOrder&#13;
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
+-    0 =&gt; 'Kartu Tanda Penduduk (KTP) dengan format PDF;',
+-    1 =&gt; 'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF;',
+-    2 =&gt; 'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;',
+-    3 =&gt; 'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF;',
+-    4 =&gt; 'Daftar Riwayat Hidup (DRH) dengan format PDF;',
++    0 =&gt; 'Kartu Tanda Penduduk (KTP) dengan format PDF',
++    1 =&gt; 'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF',
++    2 =&gt; 'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG',
++    3 =&gt; 'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF',
++    4 =&gt; 'Daftar Riwayat Hidup (DRH) dengan format PDF',
+     5 =&gt; 'Surat Keterangan Kesehatan (digabung menjadi 1 file dengan format PDF) yang terdiri atas:',
+-    6 =&gt; 'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;',
+-    7 =&gt; 'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
+-    8 =&gt; 'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
+-    9 =&gt; 'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
+-    10 =&gt; 'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+-    11 =&gt; 'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
+-    12 =&gt; 'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
+-    13 =&gt; 'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000;',
+-    14 =&gt; 'Surat izin atasan langsung bagi pelamar ASN.',
++    6 =&gt; 'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF',
++    7 =&gt; 'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
++    8 =&gt; 'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
++    9 =&gt; 'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000 dengan format PDF',
++    10 =&gt; 'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000 dengan format PDF',
++    11 =&gt; 'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000 dengan format PDF',
++    12 =&gt; 'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000 dengan format PDF',
++    13 =&gt; 'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000 dengan format PDF',
++    14 =&gt; 'Surat izin atasan langsung bagi pelamar ASN dengan format PDF',
+ ]
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php:60</failure>
+        </testcase>
+        <testcase name="testPositionSpecificDocumentsAreOnlyForFinanceAndHrDirectors" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="84" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="26" time="0.145156"/>
+        <testcase name="testPnsDocumentsAreRequiredWhenOccupationIdentifiesPnsOrAsn" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="116" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="24" time="0.004705"/>
+        <testcase name="testDrhDocumentKeyConstant" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDocumentCatalogTest.php" line="140" class="CandidateDocumentCatalogTest" classname="CandidateDocumentCatalogTest" assertions="1" time="0.001024"/>
+      </testsuite>
+      <testsuite name="CandidateDrhPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" tests="4" assertions="30" errors="0" failures="0" skipped="0" time="1.885119">
+        <testcase name="testAddressTextUsesTheSameVerticalSpacingAsRuledLines" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="11" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="11" time="1.302583"/>
+        <testcase name="testGenerateCreatesValidPdfUsingArialFont" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="69" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="13" time="0.279014"/>
+        <testcase name="testRegeneratingPdfUsesUpdatedDrhData" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="184" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="2" time="0.192593"/>
+        <testcase name="testGenerateEmbedsCandidatePhotoWhenProvided" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhPdfGeneratorTest.php" line="208" class="CandidateDrhPdfGeneratorTest" classname="CandidateDrhPdfGeneratorTest" assertions="4" time="0.110929"/>
+      </testsuite>
+      <testsuite name="CandidateDrhSchemaTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhSchemaTest.php" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.051282">
+        <testcase name="testSpouseFieldsAreOptionalForUnmarriedCandidates" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateDrhSchemaTest.php" line="11" class="CandidateDrhSchemaTest" classname="CandidateDrhSchemaTest" assertions="2" time="0.051282"/>
+      </testsuite>
+      <testsuite name="CandidatePositionTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidatePositionTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="0.034634">
+        <testcase name="testAvailablePositionsAndNipRequirements" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidatePositionTest.php" line="11" class="CandidatePositionTest" classname="CandidatePositionTest" assertions="9" time="0.034634"/>
+      </testsuite>
+      <testsuite name="CandidateRegistrationPdfGeneratorTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateRegistrationPdfGeneratorTest.php" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.191104">
+        <testcase name="testGenerateCreatesSinglePagePdf" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\CandidateRegistrationPdfGeneratorTest.php" line="11" class="CandidateRegistrationPdfGeneratorTest" classname="CandidateRegistrationPdfGeneratorTest" assertions="3" time="0.191104"/>
+      </testsuite>
+      <testsuite name="EmailNotificationTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" tests="4" assertions="15" errors="2" failures="0" skipped="0" time="0.270112">
+        <testcase name="testEmailConfigDefaultsToRriSmtp" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="22" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="4" time="0.150690"/>
+        <testcase name="testCandidateUploadThankYouEmailBuildsFullSubmittedSummary" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="32" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="11" time="0.108302"/>
+        <testcase name="testAdminRevisionDoesNotEmailCandidate" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="86" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="0" time="0.005562">
+          <error type="ReflectionException">EmailNotificationTest::testAdminRevisionDoesNotEmailCandidate&#13;
+ReflectionException: Method App\Controllers\Admin::sendReviewStatusEmail() does not exist
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php:93</error>
+        </testcase>
+        <testcase name="testAdminApprovedEmailNotifiesCandidate" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php" line="107" class="EmailNotificationTest" classname="EmailNotificationTest" assertions="0" time="0.005558">
+          <error type="ReflectionException">EmailNotificationTest::testAdminApprovedEmailNotifiesCandidate&#13;
+ReflectionException: Method App\Controllers\Admin::sendReviewStatusEmail() does not exist
+&#13;
+C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\EmailNotificationTest.php:114</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="HealthTest" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.646765">
+        <testcase name="testIsDefinedAppPath" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" line="13" class="HealthTest" classname="HealthTest" assertions="1" time="0.002353"/>
+        <testcase name="testBaseUrlHasBeenSet" file="C:\Users\Ali Syauqi\Documents\GitHub\Seleksi Direksi\tests\unit\HealthTest.php" line="18" class="HealthTest" classname="HealthTest" assertions="2" time="0.644412"/>
+      </testsuite>
+    </testsuite>
   </testsuite>
 </testsuites>

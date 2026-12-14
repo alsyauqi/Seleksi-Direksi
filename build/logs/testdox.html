@@ -51,9 +51,63 @@
         </style>
     </head>
     <body>
+        <h2>Admin Drh Display</h2>
+        <ul>
+            <li class="success">Birth city region code is displayed as its name</li>
+        </ul>
         <h2>Admin Review Display</h2>
         <ul>
             <li class="success">Saved review shows the note and collapses the review form</li>
+        </ul>
+        <h2>Candidate Document Catalog</h2>
+        <ul>
+            <li class="success">Required documents have two megabyte maximum</li>
+            <li class="defect">Only photo allows jpg and all other documents allow pdf</li>
+            <li class="defect">Downloadable form files are configured</li>
+            <li class="defect">Candidate document catalog follows requested numbered order</li>
+            <li class="success">Position specific documents are only for finance and hr directors</li>
+            <li class="success">Pns documents are required when occupation identifies pns or asn</li>
+            <li class="success">Drh document key constant</li>
+        </ul>
+        <h2>Candidate Drh Pdf Generator</h2>
+        <ul>
+            <li class="success">Address text uses the same vertical spacing as ruled lines</li>
+            <li class="success">Generate creates valid pdf using arial font</li>
+            <li class="success">Regenerating pdf uses updated drh data</li>
+            <li class="success">Generate embeds candidate photo when provided</li>
+        </ul>
+        <h2>Candidate Drh Schema</h2>
+        <ul>
+            <li class="success">Spouse fields are optional for unmarried candidates</li>
+        </ul>
+        <h2>Candidate Position</h2>
+        <ul>
+            <li class="success">Available positions and nip requirements</li>
+        </ul>
+        <h2>Candidate Registration Pdf Generator</h2>
+        <ul>
+            <li class="success">Generate creates single page pdf</li>
+        </ul>
+        <h2>Email Notification</h2>
+        <ul>
+            <li class="success">Email config defaults to rri smtp</li>
+            <li class="success">Candidate upload thank you email builds full submitted summary</li>
+            <li class="defect">Admin revision does not email candidate</li>
+            <li class="defect">Admin approved email notifies candidate</li>
+        </ul>
+        <h2>Example Database</h2>
+        <ul>
+            <li class="defect">Model find all</li>
+            <li class="defect">Soft delete leaves row</li>
+        </ul>
+        <h2>Example Session</h2>
+        <ul>
+            <li class="success">Session simple</li>
+        </ul>
+        <h2>Health</h2>
+        <ul>
+            <li class="success">Is defined app path</li>
+            <li class="success">Base url has been set</li>
         </ul>
     </body>
 </html>
