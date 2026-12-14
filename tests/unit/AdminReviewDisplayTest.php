@@ -9,8 +9,6 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
 {
     public function testSavedReviewShowsTheNoteAndCollapsesTheReviewForm(): void
     {
-        session()->setFlashdata('saved_review_target', '1:6');
-
         $html = view('admin/dashboard', [
             'candidates' => [[
                 'id' => 1,
@@ -19,10 +17,13 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
                 'email' => 'kandidat@example.test',
                 'nik' => '1234567890123456',
                 'revision_count' => 1,
-                'is_complete' => false,
+                'is_complete' => true,
+                'is_complete_suitable' => false,
+                'is_complete_unsuitable' => true,
                 'progress' => 100,
                 'uploaded_count' => 1,
                 'document_total' => 1,
+                'created_at' => '2026-12-12 10:00:00',
             ]],
             'selected' => [
                 'id' => 1,
@@ -45,10 +46,15 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
             ]],
             'drhData' => [],
             'documentTotal' => 1,
+            'filters' => [
+                'status' => 'complete_revision',
+                'search' => 'Kandidat',
+                'position' => 'Direktur',
+            ],
             'totals' => [
                 'candidates' => 1,
-                'uploaded' => 1,
                 'complete_candidates' => 0,
+                'complete_unverified_candidates' => 0,
             ],
         ]);
 
@@ -56,5 +62,8 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
         $this->assertMatchesRegularExpression('/<form[^>]*class="admin-review-form" hidden>/', $html);
         $this->assertStringContainsString('Ubah hasil review', $html);
         $this->assertStringContainsString('Dokumen yang dilampirkan belum sesuai.', $html);
+        $this->assertStringContainsString('Terdaftar 12/12/2026 10:00', $html);
+        $this->assertStringContainsString('filter_status" value="complete_revision"', $html);
+        $this->assertStringContainsString('Lengkap sesuai', $html);
     }
 }

@@ -29,8 +29,8 @@ class Admin extends BaseController
         }
 
         $candidates = [];
-        $totalUploaded = 0;
         $totalCompleteCandidates = 0;
+        $totalCompleteUnverifiedCandidates = 0;
         foreach ($users as $user) {
             $occupation = $occupations[(int) $user['id']] ?? '';
             $catalog = CandidateDocumentCatalog::forPosition((string) ($user['applied_position'] ?? ''), $occupation);
@@ -38,9 +38,14 @@ class Admin extends BaseController
             $docs = array_intersect_key($documentsByCandidate[(int) $user['id']] ?? [], $applicableKeys);
             $uploaded = count($docs);
             $revisions = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'revision'));
-            $totalUploaded += $uploaded;
-            $isComplete = $uploaded === count($catalog) && $revisions === 0;
+            $approved = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'approved'));
+            $pending = count(array_filter($docs, static fn ($doc) => $doc['review_status'] === 'pending'));
+            $isComplete = $uploaded === count($catalog);
+            $isCompleteSuitable = $isComplete && $approved === count($catalog);
+            $isCompleteUnsuitable = $isComplete && $revisions > 0;
+            $isCompleteUnverified = $isComplete && $pending > 0;
             $totalCompleteCandidates += $isComplete ? 1 : 0;
+            $totalCompleteUnverifiedCandidates += $isCompleteUnverified ? 1 : 0;
             $candidates[] = [
                 'id' => (int) $user['id'],
                 'nik' => $user['nik'],
@@ -53,8 +58,23 @@ class Admin extends BaseController
                 'document_total' => count($catalog),
                 'progress' => count($catalog) ? (int) round(($uploaded / count($catalog)) * 100) : 0,
                 'revision_count' => $revisions,
+                'is_complete_suitable' => $isCompleteSuitable,
+                'is_complete_unsuitable' => $isCompleteUnsuitable,
+                'is_complete_unverified' => $isCompleteUnverified,
                 'is_complete' => $isComplete,
             ];
+        }
+
+        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_revision', 'complete_approved'];
+        $filterStatus = (string) $this->request->getGet('filter_status');
+        if (! in_array($filterStatus, $filterStatuses, true)) {
+            $filterStatus = 'all';
+        }
+        $filterSearch = trim((string) $this->request->getGet('filter_search'));
+        $filterPosition = (string) $this->request->getGet('filter_position');
+        $candidatePositions = array_values(array_unique(array_filter(array_column($candidates, 'position'))));
+        if ($filterPosition !== 'all' && ! in_array($filterPosition, $candidatePositions, true)) {
+            $filterPosition = 'all';
         }
 
         $selectedId = (int) $this->request->getGet('candidate');
@@ -106,10 +126,15 @@ class Admin extends BaseController
             'selectedDocuments' => $selectedDocuments,
             'drhData' => $drhData,
             'documentTotal' => $documentTotal,
+            'filters' => [
+                'status' => $filterStatus,
+                'search' => $filterSearch,
+                'position' => $filterPosition ?: 'all',
+            ],
             'totals' => [
                 'candidates' => count($candidates),
-                'uploaded' => $totalUploaded,
                 'complete_candidates' => $totalCompleteCandidates,
+                'complete_unverified_candidates' => $totalCompleteUnverifiedCandidates,
             ],
         ]);
     }
@@ -167,7 +192,20 @@ class Admin extends BaseController
         $documentKey = (int) $this->request->getPost('document_key');
         $action = (string) $this->request->getPost('action');
         $note = trim((string) $this->request->getPost('review_note'));
-        $returnUrl = '/admin?candidate=' . $candidateId . '#review-document-' . $documentKey;
+        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_revision', 'complete_approved'];
+        $filterStatus = (string) $this->request->getPost('filter_status');
+        if (! in_array($filterStatus, $filterStatuses, true)) {
+            $filterStatus = 'all';
+        }
+        $filterSearch = trim((string) $this->request->getPost('filter_search'));
+        $filterPosition = trim((string) $this->request->getPost('filter_position'));
+        $returnQuery = http_build_query([
+            'candidate' => $candidateId,
+            'filter_status' => $filterStatus,
+            'filter_search' => $filterSearch,
+            'filter_position' => $filterPosition ?: 'all',
+        ]);
+        $returnUrl = '/admin?' . $returnQuery . '#review-document-' . $documentKey;
         $db = db_connect();
         $candidate = $db->table('portal_users')
             ->where('id', $candidateId)
@@ -213,7 +251,6 @@ class Admin extends BaseController
             $this->sendReviewStatusEmail($candidate, $catalog[$documentKey]['name'], $action);
         }
 
-        session()->setFlashdata('saved_review_target', $candidateId . ':' . $documentKey);
         session()->setFlashdata('success', 'Hasil review dokumen berhasil disimpan.');
         return redirect()->to($returnUrl);
     }

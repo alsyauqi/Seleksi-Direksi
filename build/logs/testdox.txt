@@ -1,6 +1,3 @@
-Candidate Drh Pdf Generator
- [x] Address text uses the same vertical spacing as ruled lines
- [x] Generate creates valid pdf using arial font
- [x] Regenerating pdf uses updated drh data
- [x] Generate embeds candidate photo when provided
+Admin Review Display
+ [x] Saved review shows the note and collapses the review form
 

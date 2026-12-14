@@ -7110,6 +7110,13 @@ select.form-control {
     font-weight: 600;
     white-space: nowrap;
 }
+.candidate-created-at {
+    display: block;
+    margin-top: var(--s2);
+    color: var(--text-light);
+    font-size: var(--text-xs);
+    text-align: right;
+}
 
 /* --- Empty States --- */
 .empty-state-large {

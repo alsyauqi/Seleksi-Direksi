@@ -57,7 +57,12 @@ $drhFieldLabels = [
 ];
 $candidatePositions = array_values(array_unique(array_filter(array_column($candidates, 'position'))));
 sort($candidatePositions, SORT_NATURAL | SORT_FLAG_CASE);
-$savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
+$filters = $filters ?? ['status' => 'all', 'search' => '', 'position' => 'all'];
+$candidateFilterQuery = http_build_query([
+    'filter_status' => $filters['status'],
+    'filter_search' => $filters['search'],
+    'filter_position' => $filters['position'],
+]);
 ?>
 <div class="dashboard-shell admin-dashboard-shell">
     <!-- Header -->
@@ -106,7 +111,7 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
             <div class="summary-card-body">
                 <span class="label">Kandidat dengan Berkas Lengkap</span>
                 <span class="value"><?= (int) $totals['complete_candidates'] ?></span>
-                <div class="meta">Seluruh berkas wajib sudah diunggah</div>
+                <div class="meta">Menunggu verifikasi, tidak sesuai, atau sesuai</div>
             </div>
         </article>
         <article class="summary-card admin-stat-card">
@@ -120,9 +125,9 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                 </svg>
             </div>
             <div class="summary-card-body">
-                <span class="label">Total Berkas Diunggah</span>
-                <span class="value"><?= (int) $totals['uploaded'] ?></span>
-                <div class="meta">Akumulasi berkas seluruh kandidat</div>
+                <span class="label">Kandidat Lengkap Belum Diverifikasi</span>
+                <span class="value"><?= (int) $totals['complete_unverified_candidates'] ?></span>
+                <div class="meta">Seluruh berkas sudah diunggah dan masih menunggu review</div>
             </div>
         </article>
     </section>
@@ -160,23 +165,25 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                             <circle cx="11" cy="11" r="8"/>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                         </svg>
-                        <input id="candidate-search" class="form-control search-input" type="search" placeholder="Cari nama, email, atau NIK..." autocomplete="off" data-candidate-search>
+                        <input id="candidate-search" class="form-control search-input" type="search" value="<?= esc($filters['search']) ?>" placeholder="Cari nama, email, atau NIK..." autocomplete="off" data-candidate-search>
                     </div>
                     <div class="admin-queue-filters">
                         <div class="filter-group">
                             <label for="candidate-status-filter">Status</label>
                             <select id="candidate-status-filter" class="form-control filter-select" data-candidate-status-filter>
-                                <option value="all">Semua status</option>
-                                <option value="complete">Sudah lengkap</option>
-                                <option value="incomplete">Belum lengkap</option>
+                                <option value="all" <?= $filters['status'] === 'all' ? 'selected' : '' ?>>Semua status</option>
+                                <option value="complete" <?= $filters['status'] === 'complete' ? 'selected' : '' ?>>Sudah lengkap</option>
+                                <option value="incomplete" <?= $filters['status'] === 'incomplete' ? 'selected' : '' ?>>Belum lengkap</option>
+                                <option value="complete_revision" <?= $filters['status'] === 'complete_revision' ? 'selected' : '' ?>>Lengkap tidak sesuai</option>
+                                <option value="complete_approved" <?= $filters['status'] === 'complete_approved' ? 'selected' : '' ?>>Lengkap sesuai</option>
                             </select>
                         </div>
                         <div class="filter-group">
                             <label for="candidate-position-filter">Jabatan</label>
                             <select id="candidate-position-filter" class="form-control filter-select" data-candidate-position-filter>
-                                <option value="all">Semua jabatan</option>
+                                <option value="all" <?= $filters['position'] === 'all' ? 'selected' : '' ?>>Semua jabatan</option>
                                 <?php foreach ($candidatePositions as $position): ?>
-                                    <option value="<?= esc($position) ?>"><?= esc($position) ?></option>
+                                    <option value="<?= esc($position) ?>" <?= $filters['position'] === $position ? 'selected' : '' ?>><?= esc($position) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -188,10 +195,14 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                 <div class="admin-candidate-list" data-candidate-list>
                     <?php foreach ($candidates as $candidate): ?>
                         <a class="admin-candidate-card <?= $selected && $selected['id'] === $candidate['id'] ? 'selected' : '' ?>"
-                           href="<?= base_url('admin?candidate=' . $candidate['id']) ?>"
+                           href="<?= esc(base_url('admin?candidate=' . $candidate['id'] . '&' . $candidateFilterQuery)) ?>"
                            data-candidate-id="<?= (int) $candidate['id'] ?>"
                            data-candidate-search-item="<?= esc($candidate['fullname'] . ' ' . $candidate['email'] . ' ' . $candidate['nik']) ?>"
-                           data-candidate-status="<?= $candidate['is_complete'] ? 'complete' : 'incomplete' ?>"
+                           data-candidate-status="<?= esc(implode(' ', array_filter([
+                               $candidate['is_complete'] ? 'complete' : 'incomplete',
+                               $candidate['is_complete_unsuitable'] ? 'complete_revision' : '',
+                               $candidate['is_complete_suitable'] ? 'complete_approved' : '',
+                           ]))) ?>"
                            data-candidate-position="<?= esc($candidate['position']) ?>"
                            <?= $selected && $selected['id'] === $candidate['id'] ? 'aria-current="page"' : '' ?>>
                             <div class="admin-candidate-heading">
@@ -201,8 +212,8 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                                         <span class="candidate-position"><?= esc($candidate['position']) ?></span>
                                     <?php endif; ?>
                                 </div>
-                                <span class="status-pill <?= $candidate['revision_count'] > 0 ? 'warning' : ($candidate['is_complete'] ? 'success' : 'info') ?>">
-                                    <?= $candidate['revision_count'] > 0 ? 'Tidak sesuai' : ($candidate['is_complete'] ? 'Sudah lengkap' : 'Belum lengkap') ?>
+                                <span class="status-pill <?= $candidate['is_complete_unsuitable'] ? 'warning' : ($candidate['is_complete_suitable'] ? 'success' : ($candidate['is_complete'] ? 'info' : 'neutral')) ?>">
+                                    <?= $candidate['is_complete_unsuitable'] ? 'Lengkap tidak sesuai' : ($candidate['is_complete_suitable'] ? 'Lengkap sesuai' : ($candidate['is_complete'] ? 'Belum diverifikasi' : 'Belum lengkap')) ?>
                                 </span>
                             </div>
                             <div class="candidate-meta">
@@ -215,6 +226,9 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                                 </div>
                                 <small><?= $candidate['uploaded_count'] ?>/<?= (int) $candidate['document_total'] ?> dokumen</small>
                             </div>
+                            <?php if (! empty($candidate['created_at'])): ?>
+                                <small class="candidate-created-at">Terdaftar <?= esc(date('d/m/Y H:i', strtotime($candidate['created_at']))) ?></small>
+                            <?php endif; ?>
                         </a>
                     <?php endforeach; ?>
                     <div class="empty-state admin-empty-actions" data-candidate-search-empty hidden>
@@ -363,7 +377,7 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                                                 default => '—',
                                             };
                                         ?>
-                                        <?php $justSavedReview = $savedReviewTarget === $selected['id'] . ':' . $document['id']; ?>
+                                        <?php $reviewNoteSaved = $document['review_status'] === 'revision' && trim((string) $document['review_note']) !== ''; ?>
                                         <article id="review-document-<?= (int) $document['id'] ?>" class="admin-document-card" data-review="<?= esc($document['review_status']) ?>">
                                             <div class="admin-document-heading">
                                                 <div>
@@ -395,10 +409,13 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                                                         Pratinjau
                                                     </a>
-                                                    <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form" <?= $justSavedReview ? 'hidden' : '' ?>>
+                                                    <form action="<?= base_url('admin/review') ?>" method="post" class="admin-review-form" <?= $reviewNoteSaved ? 'hidden' : '' ?>>
                                                         <?= csrf_field() ?>
                                                         <input type="hidden" name="candidate_id" value="<?= (int) $selected['id'] ?>">
                                                         <input type="hidden" name="document_key" value="<?= (int) $document['id'] ?>">
+                                                        <input type="hidden" name="filter_status" value="<?= esc($filters['status']) ?>" data-review-filter-status>
+                                                        <input type="hidden" name="filter_search" value="<?= esc($filters['search']) ?>" data-review-filter-search>
+                                                        <input type="hidden" name="filter_position" value="<?= esc($filters['position']) ?>" data-review-filter-position>
                                                         <div class="review-form-fields">
                                                             <select id="review-action-<?= (int) $document['id'] ?>" name="action" class="form-control review-action" aria-controls="review-note-field-<?= (int) $document['id'] ?>" required>
                                                                 <option value="" <?= in_array($document['review_status'], ['pending', 'not_uploaded'], true) ? 'selected' : '' ?> disabled>Pilih hasil review</option>
@@ -416,7 +433,7 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
                                                             </button>
                                                         </div>
                                                     </form>
-                                                    <?php if ($justSavedReview): ?>
+                                                    <?php if ($reviewNoteSaved): ?>
                                                         <button type="button" class="btn btn-outline btn-small" data-review-edit-trigger aria-controls="review-action-<?= (int) $document['id'] ?>">
                                                             Ubah hasil review
                                                         </button>
@@ -525,6 +542,23 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
     const queueItems = Array.from(document.querySelectorAll('[data-candidate-search-item]'));
     const visibleCount = document.querySelector('[data-candidate-search-count]');
     const noMatches = document.querySelector('[data-candidate-search-empty]');
+    const syncCandidateFilterState = () => {
+        if (!candidateSearch || !candidateStatusFilter || !candidatePositionFilter) {
+            return;
+        }
+        queueItems.forEach((item) => {
+            const url = new URL(item.href, window.location.href);
+            url.searchParams.set('filter_status', candidateStatusFilter.value);
+            url.searchParams.set('filter_search', candidateSearch.value.trim());
+            url.searchParams.set('filter_position', candidatePositionFilter.value);
+            item.href = url.toString();
+        });
+        document.querySelectorAll('.admin-review-form').forEach((form) => {
+            form.querySelector('[data-review-filter-status]').value = candidateStatusFilter.value;
+            form.querySelector('[data-review-filter-search]').value = candidateSearch.value.trim();
+            form.querySelector('[data-review-filter-position]').value = candidatePositionFilter.value;
+        });
+    };
     const filterCandidates = () => {
         if (!candidateSearch || !candidateStatusFilter || !candidatePositionFilter || !visibleCount || !noMatches) {
             return;
@@ -543,6 +577,7 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
         });
         visibleCount.textContent = visible + ' dari ' + queueItems.length + ' kandidat ditampilkan';
         noMatches.hidden = visible > 0;
+        syncCandidateFilterState();
     };
     if (candidateSearch && candidateStatusFilter && candidatePositionFilter) {
         candidateSearch.addEventListener('input', filterCandidates);
@@ -555,6 +590,7 @@ $savedReviewTarget = (string) session()->getFlashdata('saved_review_target');
             filterCandidates();
             candidateSearch.focus();
         });
+        filterCandidates();
     }
 
     const initializeReviewForms = (panel) => {
