@@ -107,7 +107,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 <span class="flow-step-num" aria-hidden="true">2</span>
                 <div>
                     <strong>Unggah Dokumen Persyaratan</strong>
-                    <small>Seluruh berkas wajib diunggah secara bersamaan dalam satu kali pengiriman (maksimal 2 MB per berkas). Berkas lama otomatis terganti saat unggah ulang.</small>
+                    <small>Lengkapi semua berkas wajib. Setelah tersimpan, Anda dapat mengunggah ulang berkas tertentu (maksimal 2 MB per berkas); berkas lama akan diganti.</small>
                 </div>
             </li>
         </ol>
@@ -479,7 +479,7 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
             </div>
         </div>
 
-        <form action="<?= esc(parse_url(base_url('candidate/documents'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" <?= $missingRequiredDocumentCount > 0 ? 'data-doc-upload-form' : '' ?>>
+        <form action="<?= esc(parse_url(base_url('candidate/documents'), PHP_URL_PATH)) ?>" method="post" enctype="multipart/form-data" class="doc-upload-form" data-doc-upload-form>
             <?= csrf_field() ?>
             <input type="hidden" name="return_tab" value="required">
             <?php foreach ([
@@ -548,12 +548,10 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                                        data-preview-title="<?= (int) $document['display_number'] ?>. <?= esc($document['name']) ?>"
                                        data-preview-filename="<?= esc($document['original_name'] ?? 'Dokumen tersimpan') ?>">Lihat file tersimpan</a>
                                 <?php endif; ?>
-                                <?php if ($missingRequiredDocumentCount > 0): ?>
-                                    <label class="document-file-picker">
-                                        <span><?= $isDrhDocument ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
-                                        <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
-                                    </label>
-                                <?php endif; ?>
+                                <label class="document-file-picker">
+                                    <span><?= $isDrhDocument ? 'Unggah salinan yang sudah ditandatangani (opsional)' : ($document['uploaded'] ? 'Pilih atau seret file pengganti' : 'Pilih atau seret file ke sini') ?> (<?= implode('/', array_map('strtoupper', $document['extensions'])) ?>, maks. <?= (int) $document['max_size_mb'] ?> MB)</span>
+                                    <input type="file" name="documents[<?= (int) $document['id'] ?>]" accept="<?= esc($document['accept']) ?>" data-max-size="<?= (int) $document['max_size_mb'] ?>">
+                                </label>
                                 <p class="file-validation-message" data-file-validation-message role="alert" hidden></p>
                             </div>
                         <?php endforeach; ?>
@@ -561,19 +559,21 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
                 </div>
             <?php endforeach; ?>
             <p class="empty-state" data-filter-empty hidden>Tidak ada dokumen yang cocok dengan pencarian atau filter ini.</p>
-            <?php if ($missingRequiredDocumentCount > 0): ?>
-                <div class="doc-upload-actions-shell" data-doc-actions-shell>
-                    <div class="form-actions form-actions-sticky">
-                        <div>
+            <div class="doc-upload-actions-shell" data-doc-actions-shell>
+                <div class="form-actions form-actions-sticky">
+                    <div>
+                        <?php if ($missingRequiredDocumentCount > 0): ?>
                             <p>Pilih semua berkas wajib yang belum diunggah sebelum menyimpan. Berkas lama diganti bila Anda memilih file baru.</p>
-                            <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
-                        </div>
-                        <div class="form-actions-buttons">
-                            <button type="submit" class="btn btn-primary" data-doc-submit>Simpan Semua Dokumen</button>
-                        </div>
+                        <?php else: ?>
+                            <p>Pilih berkas yang ingin diunggah ulang. Berkas lama akan diganti dan dokumen akan perlu diverifikasi kembali.</p>
+                        <?php endif; ?>
+                        <span class="upload-selected-count" data-selected-count aria-live="polite" hidden></span>
+                    </div>
+                    <div class="form-actions-buttons">
+                        <button type="submit" class="btn btn-primary" data-doc-submit><?= $missingRequiredDocumentCount > 0 ? 'Simpan Semua Dokumen' : 'Simpan atau Ganti Dokumen' ?></button>
                     </div>
                 </div>
-            <?php endif; ?>
+            </div>
         </form>
     </section>
 
