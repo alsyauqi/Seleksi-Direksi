@@ -935,7 +935,8 @@ foreach ($drhMissingByTab as $tabKey => $missing) {
     };
     const updateSpouseRequiredFields = () => {
         const maritalStatus = drhForm.querySelector('[name="drh[personal][marital_status]"]');
-        const spouseRequired = maritalStatus?.value.trim().toLowerCase() !== 'belum kawin';
+        const status = (maritalStatus?.value || '').trim().toLowerCase();
+        const spouseRequired = !['belum kawin', 'janda', 'duda'].includes(status);
         drhForm.querySelectorAll('[data-drh-spouse-field]').forEach((field) => {
             field.required = spouseRequired;
             const requiredMark = field.closest('.form-group')?.querySelector('[data-drh-required-mark]');

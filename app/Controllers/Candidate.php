@@ -49,7 +49,7 @@ class Candidate extends BaseController
             'drhSavedAt' => $drhSavedAt,
             'drhSchema' => $this->drhSchema(
                 CandidatePosition::requiresNip($applicationPosition),
-                $this->isUnmarriedStatus((string) ($drhData['personal']['marital_status'] ?? ''))
+                $this->isSpouseOptionalStatus((string) ($drhData['personal']['marital_status'] ?? ''))
             ),
             'nipRequired' => CandidatePosition::requiresNip($applicationPosition),
             'birthPlaceRegions' => $birthPlaceRegions,
@@ -369,7 +369,7 @@ class Candidate extends BaseController
 
         $schema = $this->drhSchema(
             CandidatePosition::requiresNip($applicationPosition),
-            $this->isUnmarriedStatus((string) ($submitted['personal']['marital_status'] ?? ''))
+            $this->isSpouseOptionalStatus((string) ($submitted['personal']['marital_status'] ?? ''))
         );
         $birthPlaceRegions = $this->birthPlaceRegions();
         $provincesByName = [];
@@ -898,9 +898,9 @@ class Candidate extends BaseController
         return sprintf('%d tahun %d bulan', $age->y, $age->m);
     }
 
-    protected function isUnmarriedStatus(string $status): bool
+    protected function isSpouseOptionalStatus(string $status): bool
     {
-        return mb_strtolower(trim($status)) === 'belum kawin';
+        return in_array(mb_strtolower(trim($status)), ['belum kawin', 'janda', 'duda'], true);
     }
 
     protected function drhSchema(bool $nipRequired = false, bool $spouseOptional = false): array
