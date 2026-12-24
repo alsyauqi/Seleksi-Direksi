@@ -42,7 +42,7 @@ class Admin extends BaseController
             $isComplete = $uploaded === count($catalog);
             $isCompleteSuitable = $isComplete && $approved === count($catalog);
             $isCompleteUnsuitable = $isComplete && $revisions > 0;
-            $isCompleteUnverified = $isComplete && $pending > 0;
+            $isCompleteUnverified = $this->isCompleteUnverified($isComplete, $pending, $revisions);
             $totalCompleteCandidates += $isComplete ? 1 : 0;
             $totalCompleteUnverifiedCandidates += $isCompleteUnverified ? 1 : 0;
             $candidates[] = [
@@ -136,6 +136,11 @@ class Admin extends BaseController
                 'complete_unverified_candidates' => $totalCompleteUnverifiedCandidates,
             ],
         ]);
+    }
+
+    protected function isCompleteUnverified(bool $isComplete, int $pendingCount, int $revisionCount): bool
+    {
+        return $isComplete && $pendingCount > 0 && $revisionCount === 0;
     }
 
     protected function formatDrhBirthCityCodes(array $drhData, array $regions): array
