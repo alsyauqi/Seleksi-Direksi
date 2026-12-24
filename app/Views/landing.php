@@ -10,7 +10,7 @@
             Masa pendaftaran dimulai pada
         </p>
          <p class="hero-date">
-            <strong>09 Desember s.d. 23 Desember 2026</strong>
+            <strong>09 Desember s.d. 27 Desember 2026</strong>
         </p>
         <div class="hero-actions">
             <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
@@ -24,7 +24,7 @@
         <ul class="status-list">
             <li>
                 <span>Batas Akhir Pendaftaran</span>
-                <strong>23 Desember 2026</strong>
+                <strong>27 Desember 2026</strong>
             </li>
             <li>
                 <span>Jumlah Pendaftar</span>
