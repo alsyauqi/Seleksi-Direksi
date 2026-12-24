@@ -13,7 +13,7 @@ class Candidate extends BaseController
     public function index()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');
@@ -64,7 +64,7 @@ class Candidate extends BaseController
     public function selectPosition()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $candidateId = (int) session()->get('user_id');
@@ -94,7 +94,7 @@ class Candidate extends BaseController
     public function savePosition()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $candidateId = (int) session()->get('user_id');
@@ -172,7 +172,7 @@ class Candidate extends BaseController
     public function documents()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');
@@ -193,7 +193,7 @@ class Candidate extends BaseController
     public function processDocuments()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');
@@ -348,7 +348,7 @@ class Candidate extends BaseController
     public function saveDrh()
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');
@@ -649,7 +649,7 @@ class Candidate extends BaseController
     public function viewUploadedDocument(int $documentKey)
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');
@@ -681,7 +681,7 @@ class Candidate extends BaseController
     protected function downloadGeneratedDocument(int $documentKey)
     {
         if (! $this->requireCandidate()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
         if (! $this->hasCandidatePosition()) {
             return redirect()->to('/candidate/position');

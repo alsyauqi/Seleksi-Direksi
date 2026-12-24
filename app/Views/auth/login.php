@@ -9,7 +9,7 @@
             <p>Silakan masuk untuk melanjutkan proses pendaftaran seleksi.</p>
         </div>
 
-        <form action="<?= base_url('login') ?>" method="POST" class="auth-form">
+        <form action="<?= url_to('auth.login.submit') ?>" method="POST" class="auth-form">
             <?= csrf_field() ?>
             <div class="form-group">
                 <label for="email">Email</label>
@@ -32,11 +32,6 @@
                 <span class="btn-label">Masuk</span>
             </button>
         </form>
-
-        <div class="auth-footer">
-            <span>Belum punya akun?</span>
-            <a href="<?= base_url('register') ?>">Daftar di sini</a>
-        </div>
     </div>
     
     <!-- Form submit loading state -->

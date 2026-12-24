@@ -88,8 +88,8 @@ class Auth extends BaseController
             return redirect()->back()->withInput();
         }
 
-        session()->setFlashdata('success', 'Akun berhasil dibuat. Silakan masuk untuk melanjutkan.');
-        return redirect()->to('/login');
+        session()->setFlashdata('success', 'Akun berhasil dibuat. Gunakan alamat akses portal yang diberikan panitia untuk melanjutkan.');
+        return redirect()->to('/register/success');
     }
 
     public function registrationSuccess()
@@ -223,14 +223,14 @@ class Auth extends BaseController
             return redirect()->to('/reset-password?token=' . rawurlencode($token));
         }
 
-        session()->setFlashdata('success', 'Password berhasil diperbarui. Silakan masuk dengan password baru.');
-        return redirect()->to('/login');
+        session()->setFlashdata('success', 'Password berhasil diperbarui.');
+        return redirect()->to('/');
     }
 
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/login');
+        return redirect()->to('/');
     }
 
     private function findValidPasswordResetToken(string $token): ?array

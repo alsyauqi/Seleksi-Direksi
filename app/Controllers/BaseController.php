@@ -56,6 +56,13 @@ abstract class BaseController extends Controller
         // E.g.: $this->session = \Config\Services::session();
     }
 
+    protected function redirectGuestToHome()
+    {
+        session()->setFlashdata('error', 'Gunakan alamat akses portal yang diberikan panitia untuk masuk.');
+
+        return redirect()->to('/');
+    }
+
     /**
      * @param list<int> $candidateIds
      * @return array<int, string>

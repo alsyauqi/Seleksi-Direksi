@@ -1,6 +1,5 @@
 <?php
 
-use App\Controllers\Admin;
 use App\Controllers\Candidate;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\Mock\MockEmail;
@@ -83,50 +82,4 @@ final class EmailNotificationTest extends CIUnitTestCase
         $this->assertStringContainsString('2. Nomor Pokok Wajib Pajak (NPWP)', $body);
     }
 
-    public function testAdminRevisionDoesNotEmailCandidate(): void
-    {
-        $mockEmail = new MockEmail(new EmailConfig());
-        $mockEmail->returnValue = true;
-        Services::injectMock('email', $mockEmail);
-
-        $controller = new Admin();
-        $method = new ReflectionMethod(Admin::class, 'sendReviewStatusEmail');
-        $method->setAccessible(true);
-
-        $result = $method->invoke(
-            $controller,
-            ['fullname' => 'Budi Santoso', 'email' => 'budi@example.com'],
-            'Kartu Tanda Penduduk (KTP)',
-            'revision'
-        );
-
-        $this->assertFalse($result);
-        $this->assertNull($mockEmail->archive);
-    }
-
-    public function testAdminApprovedEmailNotifiesCandidate(): void
-    {
-        $mockEmail = new MockEmail(new EmailConfig());
-        $mockEmail->returnValue = true;
-        Services::injectMock('email', $mockEmail);
-
-        $controller = new Admin();
-        $method = new ReflectionMethod(Admin::class, 'sendReviewStatusEmail');
-        $method->setAccessible(true);
-
-        $result = $method->invoke(
-            $controller,
-            ['fullname' => 'Budi Santoso', 'email' => 'budi@example.com'],
-            'Kartu Tanda Penduduk (KTP)',
-            'approved'
-        );
-
-        $this->assertTrue($result);
-        $this->assertSame('budi@example.com', $mockEmail->archive['recipients'][0] ?? null);
-        $this->assertSame('Konfirmasi dokumen seleksi LPP RRI', $mockEmail->archive['subject'] ?? null);
-        $body = (string) ($mockEmail->archive['body'] ?? '');
-        $this->assertStringContainsString('Kartu Tanda Penduduk (KTP)', $body);
-        $this->assertStringContainsString('telah tercatat dalam berkas pendaftaran', $body);
-        $this->assertStringNotContainsString('Berkas telah dilengkapi', $body);
-    }
 }

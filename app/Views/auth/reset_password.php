@@ -43,7 +43,7 @@
         <?php endif; ?>
 
         <div class="auth-footer">
-            <a href="<?= base_url('login') ?>">Kembali ke halaman masuk</a>
+            <a href="<?= base_url('/') ?>">Kembali ke beranda</a>
         </div>
     </div>
 </div>

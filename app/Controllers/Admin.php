@@ -9,7 +9,7 @@ class Admin extends BaseController
     public function index()
     {
         if (! $this->requireAdmin()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $db = db_connect();
@@ -184,7 +184,7 @@ class Admin extends BaseController
     public function reviewDocument()
     {
         if (! $this->requireAdmin()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $candidateId = (int) $this->request->getPost('candidate_id');
@@ -253,7 +253,7 @@ class Admin extends BaseController
     public function viewCandidateDocument(int $candidateId, int $documentKey)
     {
         if (! $this->requireAdmin()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $document = db_connect()->table('candidate_documents')
@@ -289,7 +289,7 @@ class Admin extends BaseController
     public function downloadCandidateDocuments(int $candidateId)
     {
         if (! $this->requireAdmin()) {
-            return redirect()->to('/login');
+            return $this->redirectGuestToHome();
         }
 
         $db = db_connect();

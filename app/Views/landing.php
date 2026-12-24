@@ -13,7 +13,6 @@
             <strong>09 Desember s.d. 23 Desember 2026</strong>
         </p>
         <div class="hero-actions">
-            <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar Sekarang</a>
             <a href="#pengumuman" class="btn btn-secondary">Lihat Pengumuman</a>
         </div>
     </div>
@@ -241,7 +240,6 @@
                 dengan ukuran maksimal <strong>2 MB</strong> per dokumen.<br>
                 Pengisian DRH tersimpan otomatis dan dokumen dapat diunggah secara bertahap.</p>
         </div>
-        <a href="<?= base_url('register') ?>" class="btn btn-secondary">Mulai Pendaftaran</a>
     </div>
 </section>
 

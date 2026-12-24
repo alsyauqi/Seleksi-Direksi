@@ -23,29 +23,27 @@
                 </span>
             </a>
             
-            <!-- Mobile Menu Toggle -->
-            <button type="button" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" data-mobile-menu-toggle>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-            
-            <div class="nav-links" data-nav-links>
-                <?php if(session()->get('role') == 'admin'): ?>
-                    <span class="nav-role-badge">Panitia</span>
-                    <a href="<?= base_url('admin') ?>">Dashboard Panitia</a>
-                    <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
-                <?php elseif(session()->get('role') == 'candidate'): ?>
-                    <span class="nav-role-badge">Kandidat</span>
-                    <a href="<?= base_url('candidate') ?>">Dashboard Saya</a>
-                    <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
-                <?php else: ?>
-                    <a href="<?= base_url('login') ?>" class="btn btn-primary">Masuk</a>
-                    <a href="<?= base_url('register') ?>" class="btn btn-outline">Daftar</a>
-                <?php endif; ?>
-            </div>
+            <?php if (in_array(session()->get('role'), ['admin', 'candidate'], true)): ?>
+                <button type="button" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" data-mobile-menu-toggle>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <div class="nav-links" data-nav-links>
+                    <?php if (session()->get('role') === 'admin'): ?>
+                        <span class="nav-role-badge">Panitia</span>
+                        <a href="<?= base_url('admin') ?>">Dashboard Panitia</a>
+                        <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
+                    <?php else: ?>
+                        <span class="nav-role-badge">Kandidat</span>
+                        <a href="<?= base_url('candidate') ?>">Dashboard Saya</a>
+                        <a href="<?= base_url('logout') ?>" class="btn btn-outline">Keluar</a>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
         </nav>
 
         <?php if (session()->getFlashdata('success')): ?>

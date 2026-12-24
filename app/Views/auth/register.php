@@ -45,8 +45,7 @@
         </form>
 
         <div class="auth-footer">
-            <span>Sudah punya akun?</span>
-            <a href="<?= base_url('login') ?>">Masuk</a>
+            <a href="<?= base_url('/') ?>">Kembali ke beranda</a>
         </div>
     </div>
     

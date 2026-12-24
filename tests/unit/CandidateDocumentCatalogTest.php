@@ -22,7 +22,7 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
         $documents = CandidateDocumentCatalog::all();
 
         $this->assertSame(['jpg'], $documents[3]['extensions']);
-        $this->assertSame('Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;', $documents[3]['display_name']);
+        $this->assertSame('Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG', $documents[3]['display_name']);
         foreach ($documents as $key => $document) {
             if ($key !== 3) {
                 $this->assertSame(['pdf'], $document['extensions'] ?? ['pdf']);
@@ -42,9 +42,9 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
         $this->assertSame('PAKTA INTEGRITAS.docx', $documents[13]['file']);
         $this->assertSame('Surat Pernyataan Keabsahan Dokumen.docx', $documents[14]['file']);
         $this->assertSame('Daftar Riwayat Hidup.pdf', $documents[15]['file']);
-        $this->assertNull($documents[16]['file']);
+        $this->assertSame('SURAT IZIN MENGIKUTI SELEKSI DEWAN DIREKSI.docx', $documents[16]['file']);
 
-        foreach ([$documents[10]['file'], $documents[12]['file'], $documents[11]['file'], $documents[13]['file'], $documents[14]['file']] as $file) {
+        foreach ([$documents[10]['file'], $documents[12]['file'], $documents[11]['file'], $documents[13]['file'], $documents[14]['file'], $documents[16]['file']] as $file) {
             $this->assertFileExists(FCPATH . $file);
         }
     }
@@ -58,26 +58,26 @@ final class CandidateDocumentCatalogTest extends CIUnitTestCase
         );
 
         $this->assertSame([
-            'Kartu Tanda Penduduk (KTP) dengan format PDF;',
-            'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF;',
-            'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG;',
-            'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF;',
-            'Daftar Riwayat Hidup (DRH) dengan format PDF;',
+            'Kartu Tanda Penduduk (KTP) dengan format PDF',
+            'Nomor Pokok Wajib Pajak (NPWP) dengan format PDF',
+            'Pas foto berwarna terbaru ukuran 4 × 6 cm berlatar belakang merah dengan format JPG',
+            'Ijazah asli pendidikan terakhir dan copy ijazah yang dilegalisir dengan format PDF',
+            'Daftar Riwayat Hidup (DRH) dengan format PDF',
             'Surat Keterangan Kesehatan (digabung menjadi 1 file dengan format PDF) yang terdiri atas:',
-            'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF;',
-            'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
-            'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF;',
-            'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000;',
-            'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
-            'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000;',
-            'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000;',
-            'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000;',
-            'Surat izin atasan langsung bagi pelamar ASN.',
+            'Surat Keterangan Catatan Kepolisian (SKCK) yang masih berlaku dan diterbitkan oleh Kepolisian Daerah (Polda) dengan format PDF',
+            'SK Pangkat Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
+            'SK Jabatan Terakhir (bagi Pegawai Negeri Sipil yang mendaftar) dengan format PDF',
+            'Surat Pernyataan bersedia bekerja penuh waktu yang ditandatangani di atas materai Rp10.000 dengan format PDF',
+            'Surat Pernyataan tidak menjadi anggota partai politik dan atau bersedia mengundurkan diri saat diangkat menjadi Dewan Direksi yang ditandatangani yang bersangkutan di atas materai Rp10.000 dengan format PDF',
+            'Surat Pernyataan tidak terkait dengan kepemilikan dan kepengurusan media massa langsung ataupun tidak langsung yang ditandatangani yang bersangkutan di atas materai Rp10.000 dengan format PDF',
+            'Pakta Integritas sebagai bentuk pernyataan kesetiaan kepada Pancasila dan Undang-Undang Dasar 1945 serta berdedikasi untuk mempertahankan kesatuan dan persatuan bangsa, yang ditandatangani oleh yang bersangkutan di atas materai Rp10.000 dengan format PDF',
+            'Surat Pernyataan bersedia mengundurkan diri apabila di kemudian hari ditemukan dokumen yang disampaikan terbukti tidak benar, yang ditandatangani di atas materai Rp10.000 dengan format PDF',
+            'Surat izin atasan langsung bagi pelamar ASN dengan format PDF',
         ], array_values($names));
         $this->assertSame([
             'Surat Keterangan Sehat Jasmani;',
             'Surat Keterangan Sehat Rohani; dan',
-            'Surat Keterangan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B;',
+            'Surat Keterangan Bebas Narkotika, yang diterbitkan Rumah Sakit Pemerintah paling rendah Tipe B',
         ], $documents[5]['sub_items']);
     }
 
