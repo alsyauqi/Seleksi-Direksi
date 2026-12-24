@@ -18,12 +18,28 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
                 'nik' => '1234567890123456',
                 'revision_count' => 1,
                 'is_complete' => true,
+                'is_complete_unverified' => false,
                 'is_complete_suitable' => false,
                 'is_complete_unsuitable' => true,
                 'progress' => 100,
                 'uploaded_count' => 1,
                 'document_total' => 1,
                 'created_at' => '2026-12-12 10:00:00',
+            ], [
+                'id' => 2,
+                'position' => 'Direktur',
+                'fullname' => 'Kandidat Belum Diverifikasi',
+                'email' => 'belum@example.test',
+                'nik' => '1234567890123457',
+                'revision_count' => 0,
+                'is_complete' => true,
+                'is_complete_unverified' => true,
+                'is_complete_suitable' => false,
+                'is_complete_unsuitable' => false,
+                'progress' => 100,
+                'uploaded_count' => 1,
+                'document_total' => 1,
+                'created_at' => '2026-12-12 11:00:00',
             ]],
             'selected' => [
                 'id' => 1,
@@ -64,6 +80,8 @@ final class AdminReviewDisplayTest extends CIUnitTestCase
         $this->assertStringContainsString('Dokumen yang dilampirkan belum sesuai.', $html);
         $this->assertStringContainsString('Terdaftar 12/12/2026 10:00', $html);
         $this->assertStringContainsString('filter_status" value="complete_revision"', $html);
+        $this->assertStringContainsString('value="complete_unverified"', $html);
+        $this->assertStringContainsString('data-candidate-status="complete complete_unverified"', $html);
         $this->assertStringContainsString('Lengkap sesuai', $html);
     }
 }

@@ -174,6 +174,7 @@ $candidateFilterQuery = http_build_query([
                                 <option value="all" <?= $filters['status'] === 'all' ? 'selected' : '' ?>>Semua status</option>
                                 <option value="complete" <?= $filters['status'] === 'complete' ? 'selected' : '' ?>>Sudah lengkap</option>
                                 <option value="incomplete" <?= $filters['status'] === 'incomplete' ? 'selected' : '' ?>>Belum lengkap</option>
+                                <option value="complete_unverified" <?= $filters['status'] === 'complete_unverified' ? 'selected' : '' ?>>Lengkap belum diverifikasi</option>
                                 <option value="complete_revision" <?= $filters['status'] === 'complete_revision' ? 'selected' : '' ?>>Lengkap tidak sesuai</option>
                                 <option value="complete_approved" <?= $filters['status'] === 'complete_approved' ? 'selected' : '' ?>>Lengkap sesuai</option>
                             </select>
@@ -200,6 +201,7 @@ $candidateFilterQuery = http_build_query([
                            data-candidate-search-item="<?= esc($candidate['fullname'] . ' ' . $candidate['email'] . ' ' . $candidate['nik']) ?>"
                            data-candidate-status="<?= esc(implode(' ', array_filter([
                                $candidate['is_complete'] ? 'complete' : 'incomplete',
+                               $candidate['is_complete_unverified'] ? 'complete_unverified' : '',
                                $candidate['is_complete_unsuitable'] ? 'complete_revision' : '',
                                $candidate['is_complete_suitable'] ? 'complete_approved' : '',
                            ]))) ?>"

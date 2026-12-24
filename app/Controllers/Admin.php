@@ -64,7 +64,7 @@ class Admin extends BaseController
             ];
         }
 
-        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_revision', 'complete_approved'];
+        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_unverified', 'complete_revision', 'complete_approved'];
         $filterStatus = (string) $this->request->getGet('filter_status');
         if (! in_array($filterStatus, $filterStatuses, true)) {
             $filterStatus = 'all';
@@ -191,7 +191,7 @@ class Admin extends BaseController
         $documentKey = (int) $this->request->getPost('document_key');
         $action = (string) $this->request->getPost('action');
         $note = trim((string) $this->request->getPost('review_note'));
-        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_revision', 'complete_approved'];
+        $filterStatuses = ['all', 'complete', 'incomplete', 'complete_unverified', 'complete_revision', 'complete_approved'];
         $filterStatus = (string) $this->request->getPost('filter_status');
         if (! in_array($filterStatus, $filterStatuses, true)) {
             $filterStatus = 'all';
